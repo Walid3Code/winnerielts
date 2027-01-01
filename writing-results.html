@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Writing | Winner IELTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="writing.css">
+<style>.sec{margin:22px 0 10px;color:var(--navy)}.item{margin-bottom:14px}.item h3{margin:0 0 6px;color:var(--navy)}.meta{font-size:.9rem;display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px}
+.band{display:inline-block;background:var(--navy);color:var(--gold-l);font-weight:800;border-radius:10px;padding:6px 14px;font-size:1.1rem}
+details summary{cursor:pointer;font-weight:700;color:var(--sapphire);margin:8px 0}</style></head><body>
+<div id="app"></div>
+<script src="writing-config.js"></script><script src="writing-tests.js"></script><script src="writing-common.js"></script>
+<script>
+(function(){
+var app=document.getElementById("app");
+function ask(){app.innerHTML=WR.header()+'<div class="wrap"><div id="idh"></div></div>';
+  WR.identityForm(document.getElementById("idh"),{title:"My writing",text:"Enter the name and phone/email you used for the exam to see your own exams, answers and feedback.",button:"Show my writing",done:load});}
+function load(id){
+  if(!WR.configured()){app.innerHTML=WR.header()+'<div class="wrap"><div class="msg info" style="margin-top:20px">Writing exams are not switched on yet.</div></div>';return;}
+  app.innerHTML=WR.header()+'<div class="wrap"><div class="card" style="margin-top:20px">Loading&hellip;</div></div>';
+  WR.api({action:"mine",name:id.name,contact:id.contact}).then(function(r){
+    if(!r.ok){WR.clearId();ask();return;}
+    var subIds={};r.submissions.forEach(function(s){subIds[s.submissionId]=1;});
+    var prog=r.sessions.filter(function(s){return s.status==="In progress"&&!s.expired;});
+    var h='<div class="wrap" style="padding-bottom:48px"><h1 style="color:var(--navy);margin:22px 0 4px">My writing</h1><p style="margin:0">Signed in as <strong>'+WR.esc(id.name)+'</strong> · <a href="#" id="sw">Not you?</a></p>';
+    h+='<h2 class="sec">Unfinished exams</h2>';
+    if(!prog.length)h+='<div class="card">No unfinished exams.</div>';
+    prog.forEach(function(s){var left=s.deadline-r.serverNow;h+='<div class="card item"><h3>'+WR.esc(s.testTitle)+' <span class="badge b-prog">In progress</span></h3><div class="meta"><span>Started '+WR.fmtDate(s.startMs)+'</span><span>Time left: '+WR.fmtClock(left)+'</span></div><a class="btn gold" href="writing-exam.html?test='+encodeURIComponent(s.testId)+'">Continue exam</a></div>';});
+    h+='<h2 class="sec">Completed exams</h2>';
+    if(!r.submissions.length)h+='<div class="card">No completed exams yet. <a href="writing-partial.html">Start a writing test</a>.</div>';
+    r.submissions.slice().reverse().forEach(function(s){
+      h+='<div class="card item"><h3>'+WR.esc(s.testTitle)+' <span class="badge b-done">'+WR.esc(s.status)+'</span></h3><div class="meta"><span>Submitted: '+WR.esc(s.submittedAt)+'</span><span>Time taken: '+WR.esc(s.timeTaken)+'</span><span>Task 1: '+s.task1Words+' words</span><span>Task 2: '+s.task2Words+' words</span></div>'+
+      '<details><summary>My answers</summary><strong>Task 1</strong><pre class="ans">'+WR.esc(s.t1||"(blank)")+'</pre><strong>Task 2</strong><pre class="ans">'+WR.esc(s.t2||"(blank)")+'</pre></details>'+
+      (s.released?'<div class="msg info" style="margin-top:6px"><div>Teacher feedback</div>'+(s.band?'<div style="margin:6px 0"><span class="band">Band '+WR.esc(s.band)+'</span></div>':'')+'<div style="white-space:pre-wrap;font-weight:500">'+WR.esc(s.feedback||"")+'</div></div>':'<div class="hint">Feedback and score: not released yet.</div>')+'</div>';
+    });
+    app.innerHTML=WR.header()+h+'</div>';
+    document.getElementById("sw").onclick=function(e){e.preventDefault();WR.clearId();ask();};
+  }).catch(function(){app.innerHTML=WR.header()+'<div class="wrap"><div class="msg err" style="margin-top:20px">Cannot reach the server. Please check your connection. <button class="btn" onclick="location.reload()">Try again</button></div></div>';});
+}
+var id=WR.getId();if(id)load(id);else ask();
+})();
+</script></body></html>

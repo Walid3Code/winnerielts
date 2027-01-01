@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Exam | Winner IELTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="writing.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#fff}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--navy);color:#fff;border-bottom:4px solid var(--sapphire);display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:62px;flex-wrap:wrap}
+.bar .ttl{font-weight:800;flex:1;min-width:120px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.7rem;letter-spacing:.02em;padding:4px 16px;border-radius:10px;background:#fff;color:var(--navy);min-width:112px;text-align:center}
+.timer.t10{background:#FFE7A3;color:#5A3D00}.timer.t5{background:#FFC98A;color:#6B2E00}.timer.t1{background:var(--crimson);color:#fff}
+.lbl{font-size:.7rem;display:block;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;text-align:center}
+.sv{font-size:.85rem;min-width:110px}.sv.bad{color:#FFB3B3;font-weight:800}
+.tabs{position:fixed;top:66px;left:0;right:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 16px 0}
+.tab{border:0;background:#EEF1F8;color:var(--navy);font:700 .95rem var(--font);padding:11px 22px;border-radius:10px 10px 0 0;cursor:pointer}
+.tab[aria-selected=true]{background:var(--sapphire);color:#fff}
+.tab .c{font-weight:600;opacity:.85;margin-left:8px;font-size:.85rem}
+.banner{position:fixed;top:122px;left:50%;transform:translateX(-50%);z-index:60;background:#FFF3D6;color:#5A3D00;border:2px solid #E9B94A;border-radius:12px;padding:12px 18px;font-weight:700;max-width:92vw;display:flex;gap:14px;align-items:center}
+.banner.red{background:#FDECEC;color:#9B1C1C;border-color:var(--crimson)}
+.banner button{border:0;background:transparent;font:800 1.1rem var(--font);cursor:pointer;color:inherit}
+main{flex:1;padding-top:122px;display:flex;min-height:0}
+.pane{display:grid;grid-template-columns:minmax(260px,5fr) 6fr;gap:0;width:100%;height:calc(100vh - 122px)}
+.q{overflow:auto;padding:20px clamp(14px,2vw,28px);border-right:1px solid var(--line);background:#FAFBFE}
+.q h2{margin:0 0 8px;color:var(--navy);font-size:1.15rem}
+.q .p{white-space:pre-wrap;margin:0 0 14px}
+.q img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.q .need{font-size:.9rem;font-weight:700;color:var(--sapphire)}
+.ed{display:flex;flex-direction:column;padding:16px clamp(14px,2vw,28px);min-height:0}
+.ed textarea{flex:1;min-height:260px;resize:none;font-size:1.08rem;line-height:1.65;padding:16px}
+.ed textarea[readonly]{background:#F3F5FA}
+.wcount{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;color:var(--navy);flex-wrap:wrap;gap:8px}
+.wc-ok{color:var(--ok)}.wc-low{color:#B45309}
+.foot{display:none}
+.center{max-width:720px;margin:0 auto;padding:24px 16px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:16px 0}.kv dt{font-weight:700;color:var(--navy)}.kv dd{margin:0;word-break:break-word}
+@media(max-width:820px){
+  .pane{grid-template-columns:1fr;height:auto}
+  .q{max-height:38vh;border-right:0;border-bottom:1px solid var(--line)}
+  .ed textarea{min-height:46vh}
+  body{display:block;height:auto}.bar{position:sticky}.tabs{position:sticky;top:var(--bt,110px)}main{padding-top:0;display:block}
+  .bar .ttl{flex-basis:100%;order:-1}.timer{font-size:1.4rem;min-width:96px}
+  .banner{top:var(--bt2,170px)}
+  .q{max-height:34vh}
+}
+</style></head><body>
+<div id="app"></div>
+<script src="writing-config.js"></script><script src="writing-tests.js"></script><script src="writing-common.js"></script>
+<script>
+(function(){
+var app=document.getElementById("app"), q=new URLSearchParams(location.search), T=WR.test(q.get("test")||"");
+var MIN={1:150,2:250};
+var S={id:null,deadline:0,offset:0,t1:"",t2:"",rev:0,dirty:false,saving:false,locked:false,tab:1,ident:null,submitting:false,timers:[],warned:{}};
+
+function msgPage(h,p,extra){app.innerHTML=WR.header()+'<div class="center"><div class="card"><h2 style="margin-top:0;color:var(--navy)">'+h+'</h2><p>'+p+'</p>'+(extra||'<a class="btn" href="writing-partial.html">Back to Writing tests</a>')+'</div></div>';}
+if(!T||T.status!=="available"){msgPage("Test not found","This writing test is not available. Please choose a test from the list.");return;}
+if(!WR.configured()){msgPage("Not switched on yet","The teacher still needs to connect the Google Sheet before exams can start. See WRITING-SETUP.md.");return;}
+var ident=WR.getId();
+if(ident)begin(ident);else{app.innerHTML=WR.header()+'<div id="idh"></div>';WR.identityForm(document.getElementById("idh"),{title:T.title,text:"Enter your details to begin. You will have 60 minutes. The timer starts when you press the button and keeps running even if you close this page.",button:"Start the exam",done:begin});}
+
+function begin(id){
+  S.ident=id;
+  app.innerHTML=WR.header()+'<div class="center"><div class="card">Loading your exam&hellip;</div></div>';
+  WR.api({action:"start",testId:T.id,testTitle:T.title,name:id.name,contact:id.contact}).then(function(r){
+    if(!r.ok){WR.clearId();if(r.error==="identity"){app.innerHTML=WR.header()+'<div id="idh"></div>';WR.identityForm(document.getElementById("idh"),{title:T.title,text:r.message,button:"Start the exam",done:begin});return;}msgPage("Could not start","Something went wrong ("+WR.esc(r.error||"error")+"). Please try again.");return;}
+    var st=r.state;S.id=st.sessionId;S.offset=st.serverNow-Date.now();S.deadline=st.deadline;S.rev=st.rev||0;S.t1=st.t1;S.t2=st.t2;
+    if(st.status!=="In progress"){WR.ls.set("wr_done_"+T.id,"1");S.id=st.sessionId;showDone(st.submission||{});return;}
+    var d=null;try{d=JSON.parse(WR.ls.get("wr_draft_"+S.id)||"null");}catch(e){}
+    if(d&&(d.rev||0)>(st.rev||0)&&(d.t1!==S.t1||d.t2!==S.t2)){S.t1=d.t1;S.t2=d.t2;S.rev=Math.max(S.rev,d.rev||0);S.dirty=true;}
+    var pend=null;try{pend=JSON.parse(WR.ls.get("wr_pending_"+S.id)||"null");}catch(e){}
+    drawExam();
+    if(pend){S.t1=pend.t1;S.t2=pend.t2;fill();lock();submitNow(!!pend.auto,true);}
+  }).catch(function(e){
+    msgPage("Cannot connect","We could not reach the exam server. Check your internet connection and try again. Nothing has been lost.",'<button class="btn" onclick="location.reload()">Try again</button>');
+  });
+}
+
+function drawExam(){
+  app.innerHTML='<div class="bar"><a class="logo" href="writing-partial.html" onclick="return false" aria-label="Winner IELTS"><span class="w">Winner</span><span class="i">IELTS</span></a>'+
+   '<div class="ttl">'+WR.esc(T.title)+' · Academic Writing<div style="font-weight:600;font-size:.8rem;opacity:.8">'+WR.esc(S.ident.name)+'</div></div>'+
+   '<div class="sv" id="sv" role="status" aria-live="polite">Saved</div>'+
+   '<div><span class="lbl">Time left</span><div class="timer" id="tm" role="timer" aria-label="Time remaining">60:00</div></div>'+
+   '<button class="btn gold" id="subBtn">Submit Examination</button></div>'+
+   '<div class="tabs" role="tablist"><button class="tab" role="tab" id="tab1" aria-selected="true">Task 1<span class="c" id="c1">0 words</span></button><button class="tab" role="tab" id="tab2" aria-selected="false">Task 2<span class="c" id="c2">0 words</span></button></div>'+
+   '<div id="bn"></div><main><div class="pane"><section class="q" id="qp" aria-label="Question"></section><section class="ed" aria-label="Answer"><textarea id="ta" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Your answer"></textarea><div class="wcount"><span id="wc"></span><span class="hint" id="wh"></span></div></section></div></main><div id="dlg"></div>';
+  document.getElementById("tab1").onclick=function(){setTab(1)};document.getElementById("tab2").onclick=function(){setTab(2)};
+  document.getElementById("subBtn").onclick=confirmSubmit;
+  var ta=document.getElementById("ta");
+  ta.addEventListener("input",function(){S["t"+S.tab]=ta.value;S.rev=Math.max(S.rev+1,Date.now());S.dirty=true;draft();counts();setSv("Unsaved changes");});
+  ta.addEventListener("blur",function(){save();});
+  ["paste","drop"].forEach(function(){});
+  window.addEventListener("beforeunload",function(){if(S.dirty&&!S.locked)beacon();});
+  document.addEventListener("visibilitychange",function(){if(document.hidden&&!S.locked)save();});
+  window.addEventListener("online",function(){if(S.pendingSubmit)submitNow(S.pendingAuto,true);else save();});
+  var bt=document.querySelector(".bar").offsetHeight;document.documentElement.style.setProperty("--bt",bt+"px");document.documentElement.style.setProperty("--bt2",(bt+50)+"px");
+  setTab(1);tick();S.timers.push(setInterval(tick,500));S.timers.push(setInterval(function(){if(S.dirty&&!S.locked)save();},5000));
+}
+function setTab(n){
+  var ta=document.getElementById("ta");if(!ta)return;
+  if(S.inited)S["t"+S.tab]=ta.value;S.inited=true;S.tab=n;
+  [1,2].forEach(function(i){document.getElementById("tab"+i).setAttribute("aria-selected",i===n?"true":"false");});
+  var t=T["task"+n];
+  document.getElementById("qp").innerHTML='<h2>Writing Task '+n+'</h2><p class="need">You should spend about '+(n===1?20:40)+' minutes on this task. Write at least '+MIN[n]+' words.</p><p class="p">'+WR.esc(t.prompt)+'</p>'+(n===1&&t.image?'<img src="'+WR.esc(t.image)+'" alt="'+WR.esc(t.alt||"Task 1 chart")+'">':'');
+  fill();counts();
+  if(!S.locked)ta.focus();
+}
+function fill(){var ta=document.getElementById("ta");if(ta)ta.value=S["t"+S.tab];}
+function counts(){
+  var w1=WR.words(S.t1),w2=WR.words(S.t2),w=S.tab===1?w1:w2,m=MIN[S.tab];
+  document.getElementById("c1").textContent=w1+" words";document.getElementById("c2").textContent=w2+" words";
+  var el=document.getElementById("wc");el.innerHTML='Words: <span class="'+(w>=m?"wc-ok":"wc-low")+'">'+w+'</span>';
+  document.getElementById("wh").textContent=w>=m?"Minimum reached":"Minimum "+m+" words ("+(m-w)+" to go)";
+}
+function setSv(t,bad){var e=document.getElementById("sv");if(e){e.textContent=t;e.className="sv"+(bad?" bad":"");}}
+function draft(){WR.ls.set("wr_draft_"+S.id,JSON.stringify({t1:S.t1,t2:S.t2,rev:S.rev,ts:Date.now()}));}
+function remaining(){return S.deadline-(Date.now()+S.offset);}
+function tick(){
+  var r=remaining(),tm=document.getElementById("tm");if(!tm)return;
+  tm.textContent=WR.fmtClock(r);
+  tm.className="timer"+(r<=60000?" t1":r<=300000?" t5":r<=600000?" t10":"");
+  [[600000,10],[300000,5],[60000,1]].forEach(function(x){if(r<=x[0]&&r>0&&!S.warned[x[1]]&&!S.locked){S.warned[x[1]]=1;banner(x[1]);}});
+  if(r<=0&&!S.locked&&!S.submitting){submitNow(true);}
+}
+function banner(m){
+  var b=document.getElementById("bn");if(!b)return;
+  b.innerHTML='<div class="banner'+(m===1?" red":"")+'" role="alert"><span>'+(m===1?"Only 1 minute left! Your exam will be submitted automatically.":m+" minutes remaining.")+'</span><button aria-label="Dismiss">&times;</button></div>';
+  b.querySelector("button").onclick=function(){b.innerHTML="";};
+  setTimeout(function(){if(b)b.innerHTML="";},m===1?20000:9000);
+}
+function payload(){S["t"+S.tab]=document.getElementById("ta")?document.getElementById("ta").value:S["t"+S.tab];return {sessionId:S.id,t1:S.t1,t2:S.t2,rev:S.rev};}
+function save(){
+  if(S.locked||S.saving||!S.id)return Promise.resolve();
+  if(!S.dirty&&S.savedOnce)return Promise.resolve();
+  var p=payload();p.action="save";S.saving=true;setSv("Saving…");var sent=S.rev;
+  return WR.api(p,15000).then(function(r){
+    S.saving=false;
+    if(r.locked){S.locked=true;handleLocked(r.state);return;}
+    if(r.ok){S.offset=r.serverNow-Date.now();if(S.rev===sent)S.dirty=false;S.savedOnce=true;setSv(S.dirty?"Unsaved changes":"Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"}));}
+    else setSv("Save failed – retrying",true);
+  }).catch(function(){S.saving=false;setSv("Save failed – retrying",true);});
+}
+function beacon(){try{var p=payload();p.action="save";navigator.sendBeacon(window.WRITING_API,new Blob([JSON.stringify(p)],{type:"text/plain;charset=utf-8"}));}catch(e){}}
+function lock(){S.locked=true;S.timers.forEach(clearInterval);S.timers=[];var ta=document.getElementById("ta");if(ta)ta.readOnly=true;var b=document.getElementById("subBtn");if(b)b.disabled=true;}
+function handleLocked(st){lock();WR.ls.set("wr_done_"+T.id,"1");showDone((st&&st.submission)||{});}
+
+function confirmSubmit(){
+  if(S.locked||S.submitting)return;
+  S["t"+S.tab]=document.getElementById("ta").value;
+  var w1=WR.words(S.t1),w2=WR.words(S.t2),warn=[];
+  if(w1<MIN[1])warn.push("Task 1 has "+w1+" words (minimum "+MIN[1]+").");if(w2<MIN[2])warn.push("Task 2 has "+w2+" words (minimum "+MIN[2]+").");
+  var d=document.getElementById("dlg");
+  d.innerHTML='<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="dh"><div class="dialog"><h2 id="dh">Submit your examination?</h2><p>Task 1: <strong>'+w1+'</strong> words · Task 2: <strong>'+w2+'</strong> words · Time left: <strong>'+WR.fmtClock(remaining())+'</strong></p>'+
+   (warn.length?'<div class="msg err">'+warn.map(WR.esc).join("<br>")+'</div>':'')+'<p>After you submit you cannot change your answers.</p><div class="row"><button class="btn ghost" id="no">Keep writing</button><button class="btn danger" id="yes">Yes, submit</button></div></div></div>';
+  document.getElementById("no").onclick=function(){d.innerHTML="";};
+  document.getElementById("yes").onclick=function(){d.innerHTML="";submitNow(false);};
+  document.getElementById("no").focus();
+}
+function submitNow(auto,retry){
+  if(S.submitting&&!retry)return;
+  S.submitting=true;S.pendingAuto=auto;lock();
+  var p=payload();p.action="submit";p.auto=!!auto;
+  WR.ls.set("wr_pending_"+S.id,JSON.stringify({t1:S.t1,t2:S.t2,auto:!!auto}));
+  setSv("Submitting…");
+  clearTimeout(S.retryT);
+  WR.api(p,25000).then(function(r){
+    if(r&&r.ok){S.pendingSubmit=false;WR.ls.del("wr_pending_"+S.id);WR.ls.del("wr_draft_"+S.id);WR.ls.set("wr_done_"+T.id,"1");showDone(r.submission||{});}
+    else throw {type:"srv"};
+  }).catch(function(){
+    S.pendingSubmit=true;setSv("Waiting to sync…",true);
+    var b=document.getElementById("bn");if(b)b.innerHTML='<div class="banner red" role="alert"><span>Connection problem. Your answers are safe and will be sent automatically. Keep this page open.</span></div>';
+    S.retryT=setTimeout(function(){submitNow(auto,true);},10000);
+  });
+}
+function showDone(sub){
+  S.timers.forEach(clearInterval);S.locked=true;
+  var w1=sub.task1Words!=null?sub.task1Words:WR.words(S.t1),w2=sub.task2Words!=null?sub.task2Words:WR.words(S.t2);
+  app.innerHTML=WR.header()+'<div class="center"><div class="card"><div class="msg ok" style="margin-top:0">Your examination has been submitted and saved.</div><h2 style="color:var(--navy);margin:0">'+WR.esc(T.title)+'</h2>'+
+   '<dl class="kv"><dt>Student</dt><dd>'+WR.esc(S.ident?S.ident.name:"")+'</dd><dt>Submission ID</dt><dd id="sid">'+WR.esc(sub.submissionId||S.id||"")+'</dd><dt>Submitted</dt><dd>'+WR.esc(sub.submittedAt||"")+'</dd><dt>Time taken</dt><dd>'+WR.esc(sub.timeTaken||"")+'</dd>'+
+   '<dt>Task 1 words</dt><dd>'+w1+'</dd><dt>Task 2 words</dt><dd>'+w2+'</dd><dt>Status</dt><dd id="sst">'+WR.esc(sub.status||"Submitted")+'</dd><dt>Sync</dt><dd>Saved to the teacher\'s Google Sheet</dd></dl>'+
+   '<p>Your teacher will review your writing. Feedback and your band score will appear under <strong>My writing</strong> once released.</p><a class="btn" href="writing-results.html">View my writing</a> <a class="btn ghost" href="writing-partial.html">Back to Writing tests</a></div></div>';
+}
+})();
+</script></body></html>

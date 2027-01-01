@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Partial | Winner IELTS</title>
+<meta name="description" content="Timed IELTS Academic Writing tests from Winner IELTS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="writing.css">
+<style>
+body{background:#fff}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,56px) 16px 8px}
+.hero h1{margin:0;font-size:clamp(2rem,1.3rem+3vw,3.4rem);line-height:1.1;letter-spacing:-.03em;color:var(--navy)}.hero h1 span{color:var(--crimson)}
+.hero p{max-width:62ch;font-size:1.1rem}
+.crumbs{margin:0 0 14px;font-size:.9rem}.crumbs a{font-weight:600;text-decoration:none}
+.plist{list-style:none;margin:0 auto 56px;max-width:1100px;padding:clamp(14px,2.4vw,28px);background:#FBF4F6;border-radius:24px;display:grid;gap:14px}
+.pitem{display:flex;align-items:center;gap:clamp(12px,2vw,20px);background:#fff;border-radius:16px;padding:14px clamp(14px,2vw,22px);box-shadow:0 1px 3px rgba(16,28,58,.08)}
+.pnum{flex:none;width:52px;height:52px;border-radius:12px;background:var(--sapphire);color:#fff;font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
+.pinfo{flex:1;min-width:0}.pinfo h2{margin:0;font-size:1.2rem;color:var(--navy)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.9rem;align-items:center}
+.pitem .btn{flex:none}
+.wrapx{padding:0 16px}
+.notice{max-width:1100px;margin:0 auto 14px}
+footer{background:var(--navy);color:rgba(255,255,255,.8);text-align:center;padding:26px 16px;font-size:.9rem;border-top:4px solid var(--sapphire)}
+@media(max-width:560px){.pitem{flex-wrap:wrap}.pinfo{flex-basis:calc(100% - 70px)}.pitem .btn{width:100%}}
+</style></head><body>
+<script src="writing-common.js"></script>
+<script>document.write(WR.header())</script>
+<main>
+<section class="hero"><p class="crumbs"><a href="partial-skills.html">&larr; Back to Partial Test</a></p>
+<h1>Writing <span>Partial</span></h1><p>Sit a full timed IELTS Academic Writing exam: Task 1 and Task 2 in 60 minutes. Your answers are saved automatically and your teacher can review them.</p></section>
+<div class="wrapx"><div class="notice" id="notice"></div><ol class="plist" id="plist"></ol></div>
+</main>
+<footer>&copy; 2026 Fahim Hossain Walid. All rights reserved. &nbsp;·&nbsp; <a href="writing-admin.html" rel="nofollow" style="color:inherit;opacity:.7">Teacher</a></footer>
+<script src="writing-config.js"></script><script src="writing-tests.js"></script>
+<script>
+(function(){
+  var list=document.getElementById("plist"), note=document.getElementById("notice"), mine={};
+  function render(){
+    list.innerHTML="";
+    (window.WRITING_TESTS||[]).forEach(function(t){
+      var li=document.createElement("li");li.className="pitem";
+      var st=mine[t.id], badge, action;
+      if(t.status!=="available"){badge='<span class="badge b-up">Upcoming</span>';action='<span class="btn ghost" aria-disabled="true" style="opacity:.6;cursor:default">Coming soon</span>';}
+      else if(st==="done"||WR.ls.get("wr_done_"+t.id)&&st===undefined){badge='<span class="badge b-done">Completed</span>';action='<a class="btn ghost" href="writing-results.html">View my answer</a>';}
+      else if(st==="prog"){badge='<span class="badge b-prog">In progress</span>';action='<a class="btn gold" href="writing-exam.html?test='+encodeURIComponent(t.id)+'">Continue test</a>';}
+      else{badge='<span class="badge b-av">Available</span>';action='<a class="btn" href="writing-exam.html?test='+encodeURIComponent(t.id)+'" aria-label="Start '+WR.esc(t.title)+'">Start test</a>';}
+      li.innerHTML='<span class="pnum" aria-hidden="true">'+t.no+'</span><div class="pinfo"><h2>'+WR.esc(t.title)+'</h2><div class="meta"><strong>IELTS Academic Writing</strong><span>Task 1 '+(t.status==="available"?"&#10003;":"&ndash;")+'</span><span>Task 2 '+(t.status==="available"?"&#10003;":"&ndash;")+'</span><span>60 minutes</span>'+badge+'</div></div>'+action;
+      list.appendChild(li);
+    });
+  }
+  render();
+  if(!WR.configured()){note.innerHTML='<div class="msg info">Writing exams are not switched on yet: the teacher still needs to connect the Google Sheet (see WRITING-SETUP.md).</div>';}
+  var id=WR.getId();
+  if(id&&WR.configured()){WR.api({action:"mine",name:id.name,contact:id.contact},15000).then(function(r){
+    if(!r.ok)return;
+    r.sessions.forEach(function(s){mine[s.testId]=s.status==="In progress"&&!s.expired?"prog":"done";if(mine[s.testId]==="done")WR.ls.set("wr_done_"+s.testId,"1");});
+    render();}).catch(function(){});}
+})();
+</script></body></html>

@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winner IELTS Reading Test 14</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* Layout: full Academic Reading paper. Part tabs under the header, passage left, questions right, 40-question navigator along the bottom. Stacks on phones. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #17222C;
+  --muted: #5B6B79;
+  --line: #D5DCE3;
+  --accent: #1D5C88;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --hl: #FFE58F;
+  --good: #1B7549;
+  --good-soft: #E0F2E8;
+  --bad: #B0352D;
+  --bad-soft: #FBE6E4;
+  --warn: #9A5A00;
+  --brand-a: #8A5800;
+  --brand-b: #D2A02F;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pfs: 18px;
+  --exam: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, select { font: inherit; color: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand { margin: 0; display: flex; align-items: baseline; gap: 12px; line-height: 1; }
+.brand .w { font: italic 700 38px/1.1 "Playfair Display", Georgia, "Times New Roman", serif; padding-right: 4px; color: var(--brand-a); background: linear-gradient(115deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .i { font: 600 15px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.rule { width: 64px; height: 2px; margin: 8px 0 7px; background: linear-gradient(90deg, var(--brand-a), transparent); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer { font: 500 22px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 5.2em; text-align: center; }
+.timer.low { color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 12px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+.btn:hover { border-color: var(--accent); }
+.btn.icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-within, .fill:focus-visible, .sel:focus-visible, .chip:focus-visible, .tab:focus-visible, .plabel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+.pop[hidden] { display: none; }
+.pop button { border: 0; background: transparent; color: var(--bg); padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.pop button:hover { background: rgba(127,127,127,.28); }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop .sw { width: 12px; height: 12px; border-radius: 3px; background: #FFE58F; }
+.pop .x { font-size: 15px; line-height: 1; opacity: .85; }
+
+/* full screen focus mode: only Exit and the timer stay in the top bar */
+.btn.fs { display: inline-flex; align-items: center; gap: 8px; }
+.btn.exit { display: none; align-items: center; gap: 8px; font-weight: 600; }
+body.focus header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+body.focus .brandbox, body.focus .tabs, body.focus #smaller, body.focus #larger, body.focus #timerBtn, body.focus #focusBtn { display: none; }
+body.focus .btn.exit { display: inline-flex; justify-self: start; }
+body.focus .tools { justify-self: center; }
+body.focus .app { padding-block: 8px; gap: 8px; }
+
+/* part tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; line-height: 1.2; }
+.tab small { font: 500 12px var(--mono); margin-left: 8px; opacity: .8; font-variant-numeric: tabular-nums; }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* panes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; }
+#paneQ { font-size: calc(var(--pfs) - 1px); }
+.pane { font-family: var(--exam); font-size: var(--pfs); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: auto; padding: 22px 26px; }
+.passage h2 { margin: 0 0 4px; font: 700 1.4em/1.25 var(--exam); text-wrap: balance; }
+.passage .sub { margin: 0 0 18px; color: var(--muted); font-size: .89em; font-style: italic; }
+.para { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 0 6px; margin-bottom: 14px; }
+.pl { font: 700 .95em/2.1 var(--exam); color: var(--accent); }
+.para p { margin: 0; font: 400 1em/1.7 var(--exam); max-width: 68ch; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 2px; }
+
+/* questions */
+.group { margin-bottom: 26px; }
+.group h3 { margin: 0 0 4px; font-size: 1.12em; font-weight: 700; }
+.instr { margin: 0 0 14px; color: var(--muted); font-size: .94em; max-width: 62ch; }
+.instr b { color: var(--ink); font-weight: 600; }
+.lst { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--bg); }
+.lst > b { display: block; margin-bottom: 4px; }
+.li { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 6px; }
+.rn { font-weight: 700; color: var(--accent); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; color: var(--muted); }
+.ex b { color: var(--ink); }
+.ex em { font-size: .82em; }
+.q { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 12px 10px; margin: 0 -10px; border-radius: 8px; }
+.qn { font: 700 1em/1.5 var(--exam); color: var(--accent); }
+.stem { margin: 0 0 8px; }
+.stem.inline { margin: 0; }
+.opts { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; cursor: pointer; }
+.opt:hover > span:not(.ol) { color: var(--accent); }
+.opt input { margin: 4px 0 0; accent-color: var(--accent); }
+.opt:has(input:checked) > span:not(.ol) { color: var(--accent); }
+.opt .ol { font: 700 1em/1.5 var(--exam); color: var(--muted); }
+.fill { font: inherit; width: 11em; max-width: 100%; padding: 3px 8px; border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 4px 4px 0 0; margin: 0 3px; }
+.sel { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 6.5em; max-width: 100%; margin-left: 8px; }
+.stem:not(.inline) + .sel { margin-left: 0; }
+.fb { grid-column: 2; margin-top: 8px; font-size: .94em; display: none; }
+.fb .ans { font-weight: 600; }
+.fb .why { color: var(--muted); display: block; margin-top: 2px; max-width: 62ch; }
+.review .fb { display: block; }
+.q[data-state="ok"] { background: var(--good-soft); }
+.q[data-state="bad"], .q[data-state="blank"] { background: var(--bad-soft); }
+.q[data-state="ok"] .qn { color: var(--good); }
+.q[data-state="bad"] .qn, .q[data-state="blank"] .qn { color: var(--bad); }
+.opt.is-answer > span:not(.ol) { color: var(--good); font-weight: 600; }
+.opt.is-wrong > span:not(.ol) { color: var(--bad); text-decoration: line-through; }
+.review .opt, .review .fill { pointer-events: none; }
+
+/* summary completion with a word list */
+.sumbox { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface); }
+.sumhead { margin: 0 0 6px; font-weight: 700; }
+.tblwrap { overflow-x: auto; }
+.qtbl { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.qtbl th, .qtbl td { border: 1px solid var(--line); padding: 8px 9px; overflow-wrap: anywhere; text-align: left; vertical-align: middle; }
+.qtbl th { background: var(--accent-soft); font-weight: 600; }
+.celltext { margin: 0; line-height: 2; }
+.celltext .blank { white-space: normal; }
+.celltext .blank .fill { width: 6.8em; }
+.sumtext { margin: 0; line-height: 2.2; max-width: 68ch; }
+.blank { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 3px; white-space: nowrap; }
+.blank .qn { font-size: .95em; }
+.blank .sel { margin-left: 0; min-width: 5.5em; padding: 2px 6px; }
+.blank[data-state="ok"] .sel { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .sel, .blank[data-state="blank"] .sel { border-color: var(--bad); background: var(--bad-soft); }
+.blank .fill { width: 9em; }
+.blank[data-state="ok"] .fill { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .fill, .blank[data-state="blank"] .fill { border-color: var(--bad); background: var(--bad-soft); }
+.q.sumrev { display: none; }
+.review .q.sumrev { display: grid; }
+
+/* result */
+.result { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; background: var(--bg); }
+.review .result { display: block; }
+.result .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 500 36px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.band { font-size: 1em; font-weight: 700; }
+.result p { margin: 8px 0 0; color: var(--muted); font-size: .82em; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.rows div { border-top: 1px solid var(--line); padding-top: 6px; font-size: .82em; color: var(--muted); }
+.rows b { display: block; font: 500 16px/1.4 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* footer navigator */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px; }
+.ngroup { flex: none; display: flex; align-items: center; gap: 6px; }
+.plabel { border: 0; background: none; font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 4px 2px; }
+.chip { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: 500 13px/1 var(--mono); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.chip.bad { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* matching grid: statements down the side, letters across the top */
+.mgrid { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; background: var(--surface); }
+.mgrid .mrow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 40px); align-items: stretch; border-top: 1px solid var(--line); }
+.mgrid .q.mrow { margin: 0; padding: 0; border-radius: 0; }
+.mgrid .mhead { background: var(--bg); border-top: 0; padding: 10px 0; align-items: center; }
+.mgrid .mhead b { text-align: center; font-size: .9em; }
+.mtxt { padding: 12px; }
+.mnum { display: inline-block; border: 1.5px solid var(--ink); padding: 0 4px; margin-right: 6px; font: 600 .9em/1.4 var(--mono); }
+.mcell { position: relative; display: grid; place-items: center; min-height: 46px; border-left: 1px solid var(--line); cursor: pointer; }
+.mcell input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.mcell i { width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--surface); }
+.mcell input:checked + i { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+.mcell input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mcell.is-answer i { border-color: var(--good); background: radial-gradient(var(--good) 45%, transparent 50%); }
+.mcell.is-wrong i { border-color: var(--bad); background: radial-gradient(var(--bad) 45%, transparent 50%); }
+.mgrid .mrow .fb { grid-column: 1 / -1; padding: 0 12px 10px; }
+@media (max-width: 560px) { .mgrid .mrow { grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 34px); } }
+
+/* drag and drop: headings and word lists */
+.dnd-list .dhint { margin: 2px 0 10px; font-style: italic; font-size: .82em; color: var(--muted); }
+.hitem { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: center; gap: 0 6px; padding: 9px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dnd-list[data-kind="word"] .hitems { display: flex; flex-wrap: wrap; gap: 8px; }
+.dnd-list[data-kind="word"] .hitem { grid-template-columns: auto auto; gap: 0 8px; margin: 0; padding: 6px 12px; }
+.hitem:hover { border-color: var(--accent); }
+.hitem:focus-visible, .hzone:focus-visible, .slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hitem.picked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.hitem.used { opacity: .3; cursor: default; pointer-events: none; }
+.hitem.dragging, .hzone.dragging, .slot.dragging { opacity: .4; }
+.ghost { position: fixed; z-index: 1000; pointer-events: none; max-width: 320px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: .95em; }
+body.dragging, body.dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+.hzone { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 8px; margin: 14px 0 6px; border: 2px dashed var(--muted); border-radius: 6px; background: var(--surface); user-select: none; -webkit-user-select: none; font-size: 15px; }
+.hzone .zn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 3px; font: 600 15px/1 var(--mono); color: var(--ink); }
+.hzone .ph { font-style: italic; font-size: .82em; color: var(--muted); }
+.hzone.over, .slot.over { border-color: var(--accent); background: var(--accent-soft); }
+.hzone.filled { border-style: solid; border-color: var(--accent); cursor: grab; touch-action: none; }
+.hzone .zr { flex: none; min-width: 2em; font-weight: 700; color: var(--accent); }
+.hzone .zt { flex: 1; min-width: 0; font-family: var(--ui); }
+.hzone .zx { flex: none; margin-left: auto; padding: 0 8px; font-size: 1.3em; line-height: 1; color: var(--muted); cursor: pointer; }
+.hzone[data-state="ok"] { border-color: var(--good); background: var(--good-soft); }
+.hzone[data-state="bad"], .hzone[data-state="blank"] { border-color: var(--bad); background: var(--bad-soft); }
+.slot { display: inline-block; min-width: 8em; padding: 1px 10px; border: 2px dashed var(--muted); border-radius: 6px; vertical-align: baseline; line-height: 1.7; user-select: none; -webkit-user-select: none; background: var(--surface); }
+.slot.filled { border-style: solid; border-color: var(--accent); background: var(--accent-soft); cursor: grab; touch-action: none; }
+.slot .sph { font-style: italic; font-size: .85em; color: var(--muted); }
+.slot .sv i { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 5px; }
+.blank.dnd .sel { display: none; }
+.blank[data-state="ok"] .slot { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .slot, .blank[data-state="blank"] .slot { border-color: var(--bad); background: var(--bad-soft); }
+.dndrow { display: none; }
+.review .dndrow { display: grid; }
+.dndrow .sel { display: none; }
+/* bottom bar: three part buttons, numbers only for the open part */
+.tabs { display: none; }
+.ngroup:not(.active) .chip { display: none; }
+.plabel { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 14px; color: var(--ink); font: 600 13px/1.2 var(--ui); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.plabel small { margin-left: 7px; font: 500 11px var(--mono); opacity: .75; font-variant-numeric: tabular-nums; }
+.ngroup.active .plabel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 899px) {
+  main { display: block; overflow: auto; }
+  .pane { overflow: visible; margin-bottom: 12px; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="w">Winner</span><span class="i">IELTS</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Academic Reading · Test 14 · 40 questions · 60 minutes</p>
+    </div>
+    <button class="btn exit" id="exitBtn" type="button" title="Exit full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+    <div class="tools">
+      <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="btn" id="larger" type="button" aria-label="Larger text">A+</button>
+      <div class="timer" id="timer" role="timer" aria-live="off">60:00</div>
+      <button class="btn icon" id="timerBtn" type="button" aria-label="Start timer" title="Start timer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <button class="btn fs" id="focusBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test parts"></div>
+
+  <main id="main">
+    <section class="pane passage" id="paneP" aria-label="Reading passage"></section>
+    <section class="pane" id="paneQ" aria-label="Questions">
+      <div class="result" id="result" tabindex="-1"></div>
+      <div id="qparts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+    <span class="count" id="count">0 of 40 answered</span>
+    <button class="btn primary" id="submit" type="button">Submit test</button>
+    <button class="btn" id="retry" type="button" hidden>Try again</button>
+  </footer>
+</div>
+
+<script>
+//#core-start
+const TFNG = ['True', 'False', 'Not Given'];
+const YNNG = ['Yes', 'No', 'Not Given'];
+const TFNG_INSTR = 'Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.';
+
+const PARTS = [
+ {
+  "title": "Can animals count?",
+  "range": [
+   1,
+   13
+  ],
+  "passage": [
+   [
+    "A",
+    "Brannon. Humans can do this with ease – providing the ratio is big enough – but do other animals share this ability? In one experiment, rhesus monkeys and university students examined two sets of geometrical objects that appeared briefly on a computer monitor. They had to decide which set contained more objects. Both groups performed successfully but, importantly, Brannon’s team found that monkeys, like humans, make more errors when two sets of objects are close in number. ‘The students’ performance ends up looking just like a monkey’s. It’s practically identical,’ she says."
+   ],
+   [
+    "B",
+    "Humans and monkeys are mammals, in the animal family known as primates. These are not the only animals whose numerical capacities rely on ratio, however. The same seems to apply to some amphibians. Psychologist Claudia Uller’s team tempted salamanders with two sets of fruit flies held in clear tubes. In a series of trials, the researchers noted which tube the salamanders scampered towards, reasoning that if they could recognize the number, they would head for the larger number. The salamanders successfully discriminated between tubes containing 8 and 16 flies respectively, but not between 3 and 4, 4 and 6, or 8 and 12. So it seems that for the salamanders to discriminate between two numbers, the larger must be at least twice as big as the smaller. However, they could differentiate between 2 and 3 flies just as well as between 1 and 2 flies, suggesting they recognize small numbers differently from larger numbers."
+   ],
+   [
+    "C",
+    "Further support for this theory comes from studies of mosquitofish, which instinctively join the biggest shoal they can. A team at the University of Padova found that while mosquito fish can tell the difference between a group containing 3 shoal-mates and a group containing 4, they did not show a preference between groups of 4 and 5. The team also found that mosquitofish can discriminate between numbers up to 16, but only if the ratio between the fish in each shoal was greater than 2:1. This indicates that the fish, like salamanders, possess both the approximate and precise number systems found in more intelligent animals such as infant humans and other primates."
+   ],
+   [
+    "D",
+    "While these findings are highly suggestive, some critics argue that the animals might be relying on other factors to complete the tasks, without considering the number itself. ‘Any study that’s claiming an animal is capable of representing number should also be controlling for other factors,’ says Brannon. Experiments have confirmed that primates can indeed perform numerical feats without extra clues, but what about the more primitive animals? To consider this possibility, the mosquitofish tests were repeated, this time using varying geometrical shapes in place of fish. The team arranged these shapes so that they had the same overall surface area and luminance even though they contained a different number of objects. Across hundreds of trials on 14 different fish, the team found they consistently discriminated 2 objects from 3. The team is now testing whether mosquito fish can also distinguish 3 geometric objects from 4."
+   ],
+   [
+    "E",
+    "Even more primitive organisms may share this ability. Entomologist Jurgen Tautz sent a group of bees down a corridor, at the end of which lay two chambers – one which contained sugar water, which they like, while the other was empty. To test the bees’ numeracy, the team marked each chamber with a different number of geometrical shapes – between 2 and 6. The bees quickly learned to match the number of shapes with the correct chamber. Like the salamanders and fish, there was a limit to the bees’ mathematical prowess – they could differentiate up to 4 shapes, but failed with 5 or 6 shapes."
+   ],
+   [
+    "F",
+    "These studies still do not show whether animals learn to count through training, or whether they are born with the skills already intact. If the latter is true, it would suggest there was a strong evolutionary advantage to a mathematical mind. Proof that this may be the case has emerged from an experiment testing the mathematical ability of three- and four-day-old chicks. Like mosquitofish, chicks prefer to be around as many of their siblings as possible, so they will always head towards a larger number of their kin. If chicks spend their first few days surrounded by certain objects, they become attached to these objects as if they were family. Researchers placed each chick in the middle of a platform and showed it two groups of balls of paper. Next, they hid the two piles behind screens, changed the quantities and revealed them to the chick. This forced the chick to perform simple computations to decide which side now contained the biggest number of its ‘brothers’. Without any prior coaching, the chicks scuttled to the larger quantity at a rate well above chance. ‘They were doing some very simple arithmetic,’ claim the researchers."
+   ],
+   [
+    "G",
+    "Why these skills evolved is not hard to imagine since it would help almost any animal forage for food. Animals on the prowl for sustenance must constantly decide which tree has the most fruit, or which patch of flowers will contain the most nectar. There are also other, less obvious, advantages of numeracy. In one compelling example, researchers in America found that female coots appear to calculate how many eggs they have laid – and add any in the nest laid by an intruder – before making any decisions about adding to them. Exactly how ancient these skills are is difficult to determine, however. Only by studying the numerical abilities of more and more creatures using standardized procedures can we hope to understand the basic preconditions for the evolution of number."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "sumfill",
+    "instr": "Complete the table below. Choose <b>NO MORE THAN THREE WORDS</b> from the passage for each answer.",
+    "heading": "Complete the table",
+    "cols": [
+     "Subjects",
+     "Experiment",
+     "Results"
+    ],
+    "rows": [
+     [
+      "rhesus monkeys and humans",
+      "looked at two sets of geometrical objects on a computer screen",
+      "performance of the two groups is almost [[1]]"
+     ],
+     [
+      "chicks",
+      "chose between two sets of [[2]] which are altered",
+      "chicks can do calculations in order to choose a larger group"
+     ],
+     [
+      "coots",
+      "the behaviour of [[3]] birds was observed",
+      "the bird seems to have the ability to count eggs"
+     ],
+     [
+      "salamanders",
+      "offered clear tubes containing different quantities of [[4]]",
+      "salamanders distinguish between numbers over four if the bigger number is at least two times larger"
+     ],
+     [
+      "[[5]]",
+      "shown real shoals and later artificial ones of geometrical shapes; these are used to check the influence of total [[6]] and brightness",
+      "subjects know the difference between two and three and possibly three and four, but not between four and five"
+     ],
+     [
+      "bees",
+      "had to learn where [[7]] was stored",
+      "could soon choose the correct place"
+     ]
+    ],
+    "text": "",
+    "qs": [
+     {
+      "n": 1,
+      "accept": [
+       "identical"
+      ],
+      "show": "identical",
+      "why": "Paragraph A: the students’ performance is ‘practically identical’ to the monkeys’."
+     },
+     {
+      "n": 2,
+      "accept": [
+       "balls of paper"
+      ],
+      "show": "balls of paper",
+      "why": "Paragraph F: each chick was shown two groups of balls of paper, which were then hidden and altered."
+     },
+     {
+      "n": 3,
+      "accept": [
+       "female"
+      ],
+      "show": "female",
+      "why": "Paragraph G: researchers found that female coots appear to calculate how many eggs they have laid."
+     },
+     {
+      "n": 4,
+      "accept": [
+       "fruit flies",
+       "fruit fly",
+       "flies"
+      ],
+      "show": "fruit flies",
+      "why": "Paragraph B: the salamanders were offered two sets of fruit flies held in clear tubes."
+     },
+     {
+      "n": 5,
+      "accept": [
+       "mosquitofish",
+       "mosquito fish"
+      ],
+      "show": "mosquitofish",
+      "why": "Paragraphs C and D: mosquitofish were shown real shoals, then geometrical shapes, and could tell 2 from 3 and possibly 3 from 4 but not 4 from 5."
+     },
+     {
+      "n": 6,
+      "accept": [
+       "surface area"
+      ],
+      "show": "surface area",
+      "why": "Paragraph D: the shapes had the same overall surface area and luminance (brightness)."
+     },
+     {
+      "n": 7,
+      "accept": [
+       "sugar water"
+      ],
+      "show": "sugar water",
+      "why": "Paragraph E: the bees had to learn which chamber contained sugar water."
+     }
+    ]
+   },
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.",
+    "qs": [
+     {
+      "n": 8,
+      "text": "Primates are better at identifying the larger of two numbers if one is much bigger than the other.",
+      "answer": "True",
+      "why": "Paragraph A: monkeys and humans make more errors when two sets are close in number, so a big difference makes the task easier."
+     },
+     {
+      "n": 9,
+      "text": "Jurgen Tautz trained the insects in his experiment to recognize the shapes of individual numbers.",
+      "answer": "False",
+      "why": "Paragraph E: the bees learned to match the number of shapes, not the shapes of numerals."
+     },
+     {
+      "n": 10,
+      "text": "The research involving young chicks took place over two separate days.",
+      "answer": "Not Given",
+      "why": "Paragraph F: the chicks were three or four days old, but nothing is said about how long the research took."
+     },
+     {
+      "n": 11,
+      "text": "The experiment with chicks suggests that some numerical ability exists in newborn animals.",
+      "answer": "True",
+      "why": "Paragraph F: without any prior coaching, the young chicks chose the larger quantity at a rate well above chance."
+     },
+     {
+      "n": 12,
+      "text": "Researchers have experimented by altering quantities of nectar or fruit available to certain wild animals.",
+      "answer": "Not Given",
+      "why": "Paragraph G mentions fruit and nectar only as foraging choices; no such experiment is described."
+     },
+     {
+      "n": 13,
+      "text": "When assessing the number of eggs in their nest, coots take into account those of other birds.",
+      "answer": "True",
+      "why": "Paragraph G: coots add any eggs laid in the nest by an intruder to their own count."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Is it time to halt the rising tide of plastic packaging?",
+  "range": [
+   14,
+   26
+  ],
+  "passage": [
+   [
+    "A",
+    "Close up, plastic packaging can be a marvellous thing. Those who make a living from it call it a forgotten infrastructure that allows modern urban life to exist. Plastics have helped society defy natural limits such as the seasons, the rotting of food and the distance most of us live from where our food is produced. And yet we do not like it. Partly we do not like waste, but plastic waste, with its hydrocarbon roots and industrial manufacture, is especially galling. In 2008, the UK, for example, produced around two million tonnes of plastic waste, twice as much as in the early 1990s. The very qualities of plastic – its cheapness, its indestructible aura – make it a reproachful symbol of an unsustainable way of life."
+   ],
+   [
+    "B",
+    "The facts, however, do not justify our unease. All plastics are, at least theoretically, recyclable. Plastic packaging makes up just 6 to 7 per cent of the contents of British dustbins by weight and less than 3 per cent of landfills. Supermarkets and brands, which are under pressure to reduce the quantity of packaging of all types that they use, are finding good environmental reasons to turn to plastic: it is lighter, so requires less energy for transportation than glass, for example; it requires relatively little energy to produce, and it is often re-usable. An Austrian study found that if plastic packaging were removed from the supply chain, another packaging would have to increase fourfold to make up for it. So are we just wrong about plastic packaging?"
+   ],
+   [
+    "C",
+    "Is it time to stop worrying and learn to love the disposable plastic wrapping around sandwiches? Certainly, there are bigger targets for environmental savings such as improving household insulation and energy emissions. Naturally, the plastics industry is keen to point them out. What’s more, concern over plastic packaging has produced a squall of conflicting initiatives from retailers, manufacturers, and local authorities. It’s a squall that dies down and then blows harder from one month to the next. ‘It is being left to the individual conscience and supermarkets playing the market,’ says Tim Lang, a professor specializing in food policy. ‘It’s a mess.’"
+   ],
+   [
+    "D",
+    "Dick Searle of the Packaging Federation points out that societies without sophisticated packaging lose half their food before it reaches consumers and that in the UK, waste in supply chains is about 3 per cent. In India, it is more than 50 per cent. The difference comes later: the British throw out 30 per cent of the food they buy – an environmental cost in terms of emissions equivalent to a fifth of the cars on their roads. Packagers agree that cardboard, metals, and glass all have their good points, but there’s nothing quite like plastic. With more than 20 families of polymers to choose from and then sometimes blend, packaging designers and manufacturers have a limitless variety of qualities to play with."
+   ],
+   [
+    "E",
+    "But if there is one law of plastic that, in environmental terms at least, prevails over all others, it is this: a little goes a long way. This means, first, that plastic is relatively cheap to use – it represents just over one-third of the UK packaging market by value but it wraps more than half the total number of items bought. Second, it means that even though plastic encases about 53 per cent of products bought, it only makes up 20 per cent by weight of the packaging consumed. And in the packaging equation, weight is the main issue because the heavier something is, the more energy you expend moving it around. Because of this, righteous indignation against plastic can look foolish."
+   ],
+   [
+    "F",
+    "One store commissioned a study to find precise data on which had a less environmental impact: selling apples loose or ready-wrapped. Helene Roberts, head of packaging, explains that in fact, they found apples in fours on a tray covered by plastic film needed 27 per cent less packaging in transportation than those sold loose. Steve Kelsey, a packaging designer, finds the debate frustrating. He argues that the hunger to do something quickly is diverting effort away from more complicated questions about how you truly alter supply chains. Rather than further reducing the weight of a plastic bottle, more thought should be given to how packaging can be recycled. Helene Roberts explains that their greatest packaging reduction came when the company switched to reusable plastic crates and stopped consuming 62,000 tonnes of cardboard boxes every year."
+   ],
+   [
+    "G",
+    "Plastic packaging is important, and it might provide a way of thinking about broader questions of sustainability. To target plastic on its own is to evade the complexity of the issues. There seems to be a universal eagerness to condemn plastic. Is this due to an inability to make the general changes in society that are really required? ‘Plastic as a lightweight food wrapper is now built-in as the logical thing,’ Lang says. ‘Does that make it an environmentally sound system of packaging? It only makes sense if you have a structure such as exists now. An environmentally-driven packaging system would look completely different.’ Dick Searle put the challenge another way: ‘The amount of packaging used today is a reflection of modern life.’"
+   ]
+  ],
+  "groups": [
+   {
+    "type": "select",
+    "values": [
+     "i",
+     "ii",
+     "iii",
+     "iv",
+     "v",
+     "vi",
+     "vii",
+     "viii"
+    ],
+    "instr": "Reading Passage 2 has five paragraphs, <b>A–E</b>.<br>Choose the correct heading for each paragraph from the list of headings below.<br>Write the correct number, <b>i–viii</b>.",
+    "qs": [
+     {
+      "n": 14,
+      "text": "Paragraph A",
+      "answer": "vi",
+      "why": "Paragraph A: the heading is ‘An irrational anxiety’ (vi), as given in the answer key."
+     },
+     {
+      "n": 15,
+      "text": "Paragraph B",
+      "answer": "i",
+      "why": "Paragraph B: the heading is ‘A lack of consistent policy’ (i), as given in the answer key."
+     },
+     {
+      "n": 16,
+      "text": "Paragraph C",
+      "answer": "v",
+      "why": "Paragraph C: the heading is ‘A unique material’ (v), as given in the answer key."
+     },
+     {
+      "n": 17,
+      "text": "Paragraph D",
+      "answer": "iii",
+      "why": "Paragraph D: the heading is ‘The greatest advantage’ (iii), as given in the answer key."
+     },
+     {
+      "n": 18,
+      "text": "Paragraph E",
+      "answer": "vii",
+      "why": "Paragraph E: the heading is ‘Avoiding the real challenges’ (vii), as given in the answer key."
+     }
+    ],
+    "inline": true,
+    "list": [
+     [
+      "i",
+      "A lack of consistent policy"
+     ],
+     [
+      "ii",
+      "Learning from experience"
+     ],
+     [
+      "iii",
+      "The greatest advantage"
+     ],
+     [
+      "iv",
+      "The role of research"
+     ],
+     [
+      "v",
+      "A unique material"
+     ],
+     [
+      "vi",
+      "An irrational anxiety"
+     ],
+     [
+      "vii",
+      "Avoiding the real challenges"
+     ],
+     [
+      "viii",
+      "A sign of things to come"
+     ]
+    ],
+    "listTitle": "List of Headings"
+   },
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "instr": "Look at the following statements and the list of people below.<br>Match each statement to the correct person, <b>A–D</b>.<br><b>NB</b> You may use any letter more than once.",
+    "qs": [
+     {
+      "n": 19,
+      "text": "A comparison of two approaches to packaging revealed an interesting result.",
+      "answer": "C",
+      "why": "Paragraph F: Helene Roberts describes the store’s study of loose against wrapped apples."
+     },
+     {
+      "n": 20,
+      "text": "People are expected to do the right thing.",
+      "answer": "A",
+      "why": "Paragraph C: Tim Lang says it is ‘being left to the individual conscience’."
+     },
+     {
+      "n": 21,
+      "text": "Most food reaches UK shops in good condition.",
+      "answer": "B",
+      "why": "Paragraph D: Dick Searle says waste in UK supply chains is only about 3 per cent."
+     },
+     {
+      "n": 22,
+      "text": "Complex issues are ignored in the search for speedy solutions.",
+      "answer": "D",
+      "why": "Paragraph F: Steve Kelsey says the hunger to do something quickly diverts effort from the complicated questions."
+     },
+     {
+      "n": 23,
+      "text": "It is merely because of the way societies operate that using plastic seems valid.",
+      "answer": "A",
+      "why": "Paragraph G: Tim Lang says plastic wrap only makes sense because of the structure that exists now."
+     }
+    ],
+    "list": [
+     [
+      "A",
+      "Tim Lang"
+     ],
+     [
+      "B",
+      "Dick Searle"
+     ],
+     [
+      "C",
+      "Helene Roberts"
+     ],
+     [
+      "D",
+      "Steve Kelsey"
+     ]
+    ],
+    "listTitle": "People"
+   },
+   {
+    "type": "sumfill",
+    "instr": "Complete the summary below. Write <b>NO MORE THAN ONE WORD</b> from the text for each answer.",
+    "heading": "A revolutionary material",
+    "text": "Plastic packaging has changed the way we consume food. However, we instinctively dislike it partly because it is the product of [[24]] processes, but also because it seems to be [[25]] so we feel it is wasteful. Nevertheless, it is thanks to plastic that for many people their choice of food is no longer restricted by the [[26]] in which it is available or the location of its source.",
+    "qs": [
+     {
+      "n": 24,
+      "accept": [
+       "industrial"
+      ],
+      "show": "industrial",
+      "why": "Paragraph A: plastic waste has ‘hydrocarbon roots and industrial manufacture’."
+     },
+     {
+      "n": 25,
+      "accept": [
+       "indestructible"
+      ],
+      "show": "indestructible",
+      "why": "Paragraph A: its cheapness and ‘indestructible aura’ make it a symbol of an unsustainable way of life."
+     },
+     {
+      "n": 26,
+      "accept": [
+       "seasons"
+      ],
+      "show": "seasons",
+      "why": "Paragraph A: plastics have helped society defy natural limits such as the seasons."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The growth of intelligence",
+  "range": [
+   27,
+   40
+  ],
+  "passage": [
+   [
+    "A",
+    "No one doubts that intelligence develops as children grow older. Yet the concept of intelligence has proved both quite difficult to define in unambiguous terms and unexpectedly controversial in some respects. Although at one level, there seem to be almost as many definitions of intelligence as people who have tried to define it, there is broad agreement on two key features. That is, intelligence involves the capacity not only to learn from experience but also to adapt to one’s environment. However, we cannot leave the concept there. Before turning to what is known about the development of intelligence, it is necessary to consider whether we are considering the growth of one or many skills. That question has been tackled in rather different ways by psychometricians and by developmentalists."
+   ],
+   [
+    "B",
+    "The former group has examined the issue by determining how children’s abilities on a wide range of tasks correlate or go together. Statistical techniques have been used to find out whether the patterns are best explained by one broad underlying capacity, general intelligence, or by a set of multiple, relatively separate, special skills in domains such as verbal and visuospatial ability. While it cannot be claimed that everyone agrees on what the results mean, most people now accept that for practical purposes it is reasonable to suppose that both are involved. In brief, the evidence in favour of some kind of general intellectual capacity is that people who are superior (or inferior) on one type of task tend also to be superior (or inferior) on others. Moreover, general measures of intelligence tend to have considerable powers to predict a person’s performance on a wide range of tasks requiring special skills. Nevertheless, it is plain that it is not at all uncommon for individuals to be very good at some sorts of a task and yet quite poor at some others. Furthermore, the influences that affect verbal skills are not quite the same as those that affect other skills."
+   ],
+   [
+    "C",
+    "This approach to investigating intelligence is based on the nature of the task involved but studies of age-related changes show that this is not the only, or necessarily the most important, approach. For instance, some decades ago, Horn and Cattell argued for differentiation between what they termed ‘fluid’ and ‘crystallized’ intelligence. Fluid abilities are best assessed by tests that require mental manipulation of abstract symbols. Crystallized abilities, by contrast, reflect knowledge of the environment in which we live and past experience of similar tasks; they may be assessed by tests of comprehension and information. It seems that fluid abilities peak in early adult life, whereas crystallized abilities increase up to advanced old age."
+   ],
+   [
+    "D",
+    "Developmental studies also show that the interconnection between different skills varies with age. Thus in the first year of life interest in perceptual patterns is a major contributor to cognitive abilities, whereas verbal abilities are more important later on. These findings seemed to suggest a substantial lack of continuity between infancy and middle childhood. However, it is important to realize that the apparent discontinuity will vary according to which of the cognitive skills were assessed in infancy. It has been found that tests of coping with novelty do predict later intelligence. These findings reinforce the view that young children’s intellectual performance needs to be assessed from their interest in and curiosity about the environment, and the extent to which this is applied to new situations, as well as by standardized intelligence testing."
+   ],
+   [
+    "E",
+    "These psychometric approaches have focused on children’s increase in cognitive skills as they grow older. Piaget brought about a revolution in the approach to cognitive development through his arguments (backed up by observations) that the focus should be on the thinking processes involved rather than on levels of cognitive achievement. These ideas of Piaget gave rise to an immense body of research and it would be true to say that subsequent thinking has been heavily dependent on his genius in opening up new ways of thinking about cognitive development. Nevertheless, most of his concepts have had to be so radically revised, or rejected, that his theory no longer provides an appropriate basis for thinking about cognitive development. To appreciate why that is so, we need to focus on some rather different elements of Piaget’s theorizing."
+   ],
+   [
+    "F",
+    "The first element, which has stood the test of time, is his view that the child is an active agent of learning and of the importance of this activity in cognitive development. Numerous studies have shown how infants actively scan their environment; how they prefer patterned to non-patterned objects, how they choose novel over familiar stimuli, and how they explore their environment as if to see how it works. Children’s questions and comments vividly illustrate the ways in which they are constantly constructing schemes of what they know and trying out their ideas of how to fit new knowledge into those schemes or deciding that the schemes need modification. Moreover, a variety of studies have shown that active experiences have a greater effect on learning than comparable passive experiences. However, a second element concerns the notion that development proceeds through a series of separate stages that have to be gone through step-by-step, in a set order, each of which is characterized by a particular cognitive structure. That has turned out to be a rather misleading way of thinking about cognitive development, although it is not wholly wrong."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.",
+    "qs": [
+     {
+      "n": 27,
+      "text": "Most researchers accept that one feature of intelligence is the ability to",
+      "options": [
+       "change our behaviour according to our situation.",
+       "react to others’ behaviour patterns.",
+       "experiment with environmental features.",
+       "cope with unexpected setbacks."
+      ],
+      "answer": "A",
+      "why": "Paragraph A: there is broad agreement that intelligence involves the capacity to adapt to one’s environment."
+     },
+     {
+      "n": 28,
+      "text": "What have psychometricians used statistics for?",
+      "options": [
+       "to find out if cooperative tasks are a useful tool in measuring certain skills",
+       "to explore whether several abilities are involved in the development of intelligence",
+       "to demonstrate that mathematical models can predict test results for different skills",
+       "to discover whether common sense is fundamental to developing children’s abilities"
+      ],
+      "answer": "B",
+      "why": "Paragraph B: statistical techniques were used to see whether one general capacity or several separate skills best explain the patterns."
+     },
+     {
+      "n": 29,
+      "text": "Why are Horn and Cattell mentioned?",
+      "options": [
+       "They disagreed about the interpretation of different intelligence tests.",
+       "Their research concerned both linguistic and mathematical abilities.",
+       "They were the first to prove that intelligence can be measured by testing a range of special skills.",
+       "Their work was an example of research into how people’s cognitive skills vary with age."
+      ],
+      "answer": "D",
+      "why": "Paragraph C: their fluid and crystallized abilities are used as an example of age-related change."
+     },
+     {
+      "n": 30,
+      "text": "What was innovative about Piaget’s research?",
+      "options": [
+       "He refused to accept that children developed according to a set pattern.",
+       "He emphasized the way children thought more than how well they did in tests.",
+       "He used visually appealing materials instead of traditional intelligence tests.",
+       "He studied children of all ages and levels of intelligence."
+      ],
+      "answer": "B",
+      "why": "Paragraph E: Piaget argued that the focus should be on thinking processes rather than levels of achievement."
+     }
+    ]
+   },
+   {
+    "type": "radio",
+    "opts": [
+     "Yes",
+     "No",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the views of the writer in Reading Passage 3? Choose <b>Yes</b> if the statement agrees with the views of the writer,<br><b>No</b> if the statement contradicts the views of the writer,<br>or <b>Not Given</b> if it is impossible to say what the writer thinks about this.",
+    "qs": [
+     {
+      "n": 31,
+      "text": "A surprising number of academics have come to the same conclusion about what the term intelligence means.",
+      "answer": "No",
+      "why": "Paragraph A: there are almost as many definitions as people who have tried to define it."
+     },
+     {
+      "n": 32,
+      "text": "A general test of intelligence is unlikely to indicate the level of performance in every type of task.",
+      "answer": "Yes",
+      "why": "Paragraph B: individuals can be very good at some tasks and quite poor at others."
+     },
+     {
+      "n": 33,
+      "text": "The elderly perform less well on comprehension tests than young adults.",
+      "answer": "No",
+      "why": "Paragraph C: crystallized abilities, assessed by comprehension tests, increase up to advanced old age."
+     },
+     {
+      "n": 34,
+      "text": "We must take into account which skills are tested when comparing intelligence at different ages.",
+      "answer": "Yes",
+      "why": "Paragraph D: the apparent discontinuity varies according to which cognitive skills were assessed in infancy."
+     },
+     {
+      "n": 35,
+      "text": "Piaget’s work influenced theoretical studies more than practical research.",
+      "answer": "Not Given",
+      "why": "Paragraph E says his work gave rise to a large body of research, but does not compare theoretical and practical research."
+     },
+     {
+      "n": 36,
+      "text": "Piaget’s emphasis on active learning has been discredited by later researchers.",
+      "answer": "No",
+      "why": "Paragraph F: his view of the child as an active agent of learning has stood the test of time."
+     }
+    ]
+   },
+   {
+    "type": "summary",
+    "instr": "Complete the summary using the list of words, <b>A–I</b>, below. Write the correct letter, <b>A–I</b>.",
+    "heading": "Summary",
+    "text": "Researchers investigating the development of intelligence have shown that [[37]] skills become more significant with age. One good predictor of [[38]] intelligence is the degree to which small children are [[39]] about their surroundings and how much interest they show on finding themselves in a [[40]] setting.",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I"
+    ],
+    "list": [
+     [
+      "A",
+      "adult"
+     ],
+     [
+      "B",
+      "practical"
+     ],
+     [
+      "C",
+      "verbal"
+     ],
+     [
+      "D",
+      "spatial"
+     ],
+     [
+      "E",
+      "inquisitive"
+     ],
+     [
+      "F",
+      "uncertain"
+     ],
+     [
+      "G",
+      "academic"
+     ],
+     [
+      "H",
+      "plentiful"
+     ],
+     [
+      "I",
+      "unfamiliar"
+     ]
+    ],
+    "listTitle": "List of Words",
+    "qs": [
+     {
+      "n": 37,
+      "answer": "C",
+      "why": "Paragraph D: verbal abilities are more important later on."
+     },
+     {
+      "n": 38,
+      "answer": "A",
+      "why": "Paragraph D: tests of coping with novelty predict later (adult) intelligence."
+     },
+     {
+      "n": 39,
+      "answer": "E",
+      "why": "Paragraph D: children’s curiosity about the environment is a useful guide."
+     },
+     {
+      "n": 40,
+      "answer": "I",
+      "why": "Paragraph D: interest on meeting new (unfamiliar) situations."
+     }
+    ]
+   }
+  ]
+ }
+];
+
+const ALL = PARTS.flatMap((p, pi) => p.groups.flatMap(g => g.qs.map(q => Object.assign({}, q, { type: g.type, part: pi, group: g }))));
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[.,;:!?"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(q, given) {
+  const g = norm(given);
+  if (!g) return false;
+  if (q.type === 'fill' || q.type === 'sumfill') return q.accept.some(a => norm(a) === g);
+  return norm(q.answer) === g;
+}
+function shownAnswer(q) {
+  if (q.type === 'fill' || q.type === 'sumfill') return q.show;
+  if (q.type === 'mcq') return q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)];
+  if ((q.type === 'select' || q.type === 'summary') && q.group.list) { const hit = q.group.list.find(x => x[0] === q.answer); return q.answer + '. ' + (hit ? hit[1] : ''); }
+  return q.answer;
+}
+function bandFor(raw, total) {
+  const s = Math.round(raw / total * 40);
+  const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (const [min, b] of t) if (s >= min) return b;
+  return 2;
+}
+function gradeAll(answers) {
+  return ALL.map(q => {
+    const given = answers[q.n] || '';
+    const state = !norm(given) ? 'blank' : (isCorrect(q, given) ? 'ok' : 'bad');
+    return { n: q.n, state, part: q.part };
+  });
+}
+//#core-end
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(kid => { if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid)); });
+    }
+    return e;
+  }
+
+  const answers = {};
+  const DND = [], DNDOF = {};
+  let reviewing = false, confirmBlank = false, activePart = 0;
+  const TOTAL = ALL.length;
+  const paneP = $('#paneP'), paneQ = $('#paneQ'), qParts = $('#qparts');
+  const passBodies = [], passOrig = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* passages */
+  PARTS.forEach((p, pi) => {
+    const body = h('div', { class: 'pbody' });
+    p.passage.forEach(([id, text]) => body.append(h('div', { class: 'para', id: 'p' + pi + id }, h('span', { class: 'pl', text: id }), h('p', { text }))));
+    paneP.append(h('div', { class: 'ppart', id: 'pass' + pi, hidden: pi !== 0 },
+      h('h2', { text: p.title }),
+      h('p', { class: 'sub', text: 'You should spend about 20 minutes on Questions ' + p.range[0] + '–' + p.range[1] + ', which are based on Reading Passage ' + (pi + 1) + ' below.' }),
+      body));
+    passBodies[pi] = body; passOrig[pi] = body.innerHTML;
+  });
+
+  /* questions */
+  function setAnswer(n, v) {
+    answers[n] = v; confirmBlank = false;
+    $('#submit').textContent = 'Submit test';
+    refreshProgress();
+  }
+  PARTS.forEach((p, pi) => {
+    const wrap = h('div', { class: 'qpart', id: 'qp' + pi, hidden: pi !== 0 });
+    p.groups.forEach(g => {
+      const nums = g.qs.map(q => q.n);
+      const dk = (g.type === 'select' && g.list && /heading/i.test(g.listTitle || '')) ? 'head' : (g.type === 'summary' && g.list ? 'word' : null);
+      let gid = -1;
+      if (dk) { gid = DND.length; DND.push({ kind: dk, pi, list: g.list, qs: nums.slice() }); nums.forEach(n => { DNDOF[n] = gid; }); }
+      const sec = h('section', { class: 'group' },
+        h('h3', { text: nums.length > 1 ? 'Questions ' + nums[0] + '–' + nums[nums.length - 1] : 'Question ' + nums[0] }),
+        h('p', { class: 'instr', html: g.instr }));
+      if (dk) {
+        sec.append(h('div', { class: 'lst dnd-list', 'data-kind': dk }, h('b', { text: g.listTitle || 'List of Headings' }),
+          h('p', { class: 'dhint', text: dk === 'head' ? 'Drag a heading onto a paragraph, or click a heading and then a box.' : 'Drag a word into a gap in the summary, or click a word and then a gap.' }),
+          h('div', { class: 'hitems' }, g.list.map(([v, t]) => h('div', { class: 'hitem', role: 'button', tabindex: '0', 'aria-pressed': 'false', 'data-g': String(gid), 'data-v': v }, h('span', { class: 'rn', text: v }), h('span', { text: t }))))));
+      } else if (g.list) {
+        sec.append(h('div', { class: 'lst' }, h('b', { text: g.listTitle || 'List of Headings' }),
+          g.list.map(([v, t]) => h('div', { class: 'li' }, h('span', { class: 'rn', text: v }), h('span', { text: t })))));
+      }
+      if (g.example) sec.append(h('div', { class: 'ex' }, h('span', { text: g.example.text }), h('b', { text: g.example.value }), h('em', { text: '(example)' })));
+      if (g.type === 'summary' || g.type === 'sumfill') {
+        const mkPara = (seg, cls) => { const para = h('p', { class: cls || 'sumtext' });
+        seg.split(/\[\[(\d+)\]\]/).forEach((chunk, i) => {
+          if (i % 2 === 0) { if (chunk) para.append(chunk); return; }
+          const bn = +chunk;
+          const bsel = g.type === 'sumfill' ? h('input', { class: 'fill', type: 'text', id: 'q' + bn, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + bn, oninput: (e) => setAnswer(bn, e.target.value) }) : h('select', { class: 'sel', id: 'q' + bn, 'aria-label': 'Answer for question ' + bn, onchange: (e) => setAnswer(bn, e.target.value) },
+            h('option', { value: '', text: 'Choose' }),
+            g.values.map(v => h('option', { value: v, text: v + '. ' + ((g.list.find(x => x[0] === v) || [])[1] || '') })));
+          para.append(h('span', { class: 'blank' + (dk === 'word' ? ' dnd' : ''), id: 'blank' + bn }, h('b', { class: 'qn', text: String(bn) }), bsel, dk === 'word' ? h('span', { class: 'slot', id: 'slot' + bn, 'data-n': String(bn), role: 'button', tabindex: '0', 'aria-label': 'Gap ' + bn }) : null));
+        }); return para; };
+        const paras = g.rows ? null : g.text.split('\n\n').map(seg => mkPara(seg));
+        const tbl = g.rows ? h('div', { class: 'tblwrap' }, h('table', { class: 'qtbl' }, h('thead', {}, h('tr', {}, g.cols.map(c => h('th', { text: c })))), h('tbody', {}, g.rows.map(r => h('tr', {}, r.map(c => h('td', {}, mkPara(c, 'celltext')))))))) : null;
+        sec.append(h('div', { class: 'sumbox' }, g.heading ? h('p', { class: 'sumhead', text: g.heading }) : null, g.rows ? tbl : paras));
+      }
+      if (g.type === 'select' && g.list && !dk && !g.inline && g.values.length <= 8) {
+        const grid = h('div', { class: 'mgrid', style: '--cols:' + g.values.length });
+        grid.append(h('div', { class: 'mrow mhead' }, h('span'), g.values.map(v => h('b', { text: v }))));
+        g.qs.forEach(q => {
+          grid.append(h('div', { class: 'q mrow', id: 'item' + q.n, 'data-n': q.n, role: 'radiogroup', 'aria-label': 'Question ' + q.n },
+            h('div', { class: 'mtxt' }, h('span', { class: 'mnum', text: String(q.n) }), q.text),
+            g.values.map(v => h('label', { class: 'mcell', 'data-v': v }, h('input', { type: 'radio', name: 'q' + q.n, value: v, id: 'q' + q.n + '_' + v, 'aria-label': v, onchange: () => setAnswer(q.n, v) }), h('i'))),
+            h('div', { class: 'fb' })));
+        });
+        sec.append(grid); wrap.append(sec); return;
+      }
+      g.qs.forEach(q => {
+        if (g.type === 'summary' || g.type === 'sumfill') {
+          sec.append(h('div', { class: 'q sumrev', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), h('div', { class: 'qbody' }, h('p', { class: 'stem', text: 'Blank ' + q.n })), h('div', { class: 'fb' })));
+          return;
+        }
+        const body = h('div', { class: 'qbody' });
+        if (g.type === 'radio') {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          g.opts.forEach(o => {
+            opts.append(h('label', { class: 'opt', 'data-v': o },
+              h('input', { type: 'radio', name: 'q' + q.n, value: o, id: 'q' + q.n + '_' + o.replace(' ', ''), onchange: () => setAnswer(q.n, o) }),
+              h('span', { text: o })));
+          });
+          body.append(opts);
+        } else if (g.type === 'fill') {
+          const parts = q.text.split('___');
+          const input = h('input', { class: 'fill', type: 'text', id: 'q' + q.n, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + q.n, oninput: (e) => setAnswer(q.n, e.target.value) });
+          if (parts.length === 1) { input.style.display = 'block'; input.style.marginTop = '8px'; body.append(h('p', { class: 'stem', text: q.text }), input); }
+          else body.append(h('p', { class: 'stem' }, parts[0], input, parts[1]));
+        } else if (g.type === 'select') {
+          const sel = h('select', { class: 'sel', id: 'q' + q.n, 'aria-label': 'Answer for question ' + q.n, onchange: (e) => setAnswer(q.n, e.target.value) },
+            h('option', { value: '', text: 'Choose' }), g.values.map(v => h('option', { value: v, text: v })));
+          if (g.inline) body.append(h('p', { class: 'stem inline' }, q.text, sel));
+          else body.append(h('p', { class: 'stem', text: q.text }), sel);
+        } else {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          q.options.forEach((t, i) => {
+            const L = 'ABCD'[i];
+            opts.append(h('label', { class: 'opt', 'data-v': L },
+              h('input', { type: 'radio', name: 'q' + q.n, value: L, id: 'q' + q.n + '_' + L, onchange: () => setAnswer(q.n, L) }),
+              h('span', { class: 'ol', text: L }), h('span', { text: t })));
+          });
+          body.append(opts);
+        }
+        sec.append(h('div', { class: 'q' + (dk === 'head' ? ' dndrow' : ''), id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), body, h('div', { class: 'fb' })));
+      });
+      wrap.append(sec);
+    });
+    qParts.append(wrap);
+  });
+
+
+  /* drag and drop: zones in the passage for headings, gaps in the summary for word lists */
+  DND.forEach((d, gid) => {
+    if (d.kind !== 'head') return;
+    d.qs.forEach(n => {
+      const q = ALL.find(x => x.n === n);
+      const letter = String(q.text || '').replace(/^\s*Paragraph\s+/i, '').trim();
+      const target = document.getElementById('p' + d.pi + letter);
+      if (target) target.before(h('div', { class: 'hzone', id: 'zone' + n, 'data-n': String(n), role: 'button', tabindex: '0', 'aria-label': 'Heading box for question ' + n }));
+    });
+    passOrig[d.pi] = passBodies[d.pi].innerHTML;
+  });
+  let selVal = null, drag = null, suppress = false, dragTimer = null, lastPt = { x: 0, y: 0 };
+  const slotEl = (n) => document.getElementById(DND[DNDOF[n]].kind === 'head' ? 'zone' + n : 'slot' + n);
+  function putDnd(gid, n, v) {
+    if (reviewing) return;
+    const d = DND[gid];
+    if (v) d.qs.forEach(m => { if (m !== n && answers[m] === v) { const o = document.getElementById('q' + m); if (o) o.value = ''; answers[m] = ''; } });
+    const sel = document.getElementById('q' + n); if (sel) sel.value = v || '';
+    setAnswer(n, v || '');
+    paintDnd();
+  }
+  function paintDnd() {
+    DND.forEach((d, gid) => {
+      const used = {}; d.qs.forEach(n => { if (answers[n]) used[answers[n]] = true; });
+      document.querySelectorAll('.hitem[data-g="' + gid + '"]').forEach(it => {
+        const v = it.getAttribute('data-v'), picked = !!selVal && selVal.gid === gid && selVal.v === v;
+        it.classList.toggle('used', !!used[v]); it.classList.toggle('picked', picked); it.setAttribute('aria-pressed', String(picked));
+      });
+      d.qs.forEach(n => {
+        const el = slotEl(n); if (!el) return;
+        const v = answers[n], label = v ? ((d.list.find(x => x[0] === v) || [v, ''])[1]) : '';
+        el.classList.toggle('filled', !!v); el.textContent = '';
+        if (d.kind === 'head') {
+          el.append(h('span', { class: 'zn', text: String(n) }));
+          if (v) { el.append(h('span', { class: 'zr', text: v }), h('span', { class: 'zt', text: label })); if (!reviewing) el.append(h('span', { class: 'zx', 'aria-label': 'Remove heading', text: '×' })); }
+          else el.append(h('span', { class: 'zt ph', text: 'Drop heading here' }));
+        } else {
+          el.append(v ? h('span', { class: 'sv' }, h('i', { text: v + '.' }), label) : h('span', { class: 'sph', text: 'drop here' }));
+        }
+      });
+    });
+  }
+  function dropTarget(x, y, gid) {
+    const t = document.elementFromPoint(x, y); const z = t && t.closest('.hzone, .slot');
+    return z && DNDOF[+z.getAttribute('data-n')] === gid ? z : null;
+  }
+  function endDrag() {
+    if (dragTimer) { clearInterval(dragTimer); dragTimer = null; }
+    if (drag && drag.ghost) drag.ghost.remove();
+    document.body.classList.remove('dragging');
+    document.querySelectorAll('.over, .dragging').forEach(e => e.classList.remove('over', 'dragging'));
+    drag = null;
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (reviewing || (e.button !== undefined && e.button > 0)) return;
+    const it = e.target.closest('.hitem, .hzone.filled, .slot.filled'); if (!it || e.target.closest('.zx')) return;
+    let gid, v, from = null;
+    if (it.classList.contains('hitem')) { gid = +it.getAttribute('data-g'); v = it.getAttribute('data-v'); }
+    else { const n = +it.getAttribute('data-n'); gid = DNDOF[n]; v = answers[n]; from = n; }
+    drag = { gid, v, from, x: e.clientX, y: e.clientY, ghost: null, el: it, moved: false };
+    lastPt = { x: e.clientX, y: e.clientY };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    lastPt = { x: e.clientX, y: e.clientY };
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      drag.moved = true; hidePop();
+      const d = DND[drag.gid], label = (d.list.find(x => x[0] === drag.v) || [drag.v, ''])[1];
+      drag.ghost = h('div', { class: 'ghost' }, h('b', { text: drag.v + '  ' }), label); document.body.append(drag.ghost);
+      document.body.classList.add('dragging'); drag.el.classList.add('dragging');
+      dragTimer = setInterval(() => {
+        const t = document.elementFromPoint(lastPt.x, lastPt.y), pane = t && t.closest('.pane, main'); if (!pane) return;
+        const r = pane.getBoundingClientRect();
+        if (lastPt.y < r.top + 50) pane.scrollTop -= 14; else if (lastPt.y > r.bottom - 50) pane.scrollTop += 14;
+      }, 30);
+    }
+    e.preventDefault();
+    drag.ghost.style.left = (e.clientX + 10) + 'px'; drag.ghost.style.top = (e.clientY + 10) + 'px';
+    document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+    const z = dropTarget(e.clientX, e.clientY, drag.gid); if (z) z.classList.add('over');
+  }, { passive: false });
+  function finishDrag(e, cancelled) {
+    if (!drag) return;
+    const moved = drag.moved, g = drag;
+    if (moved && !cancelled) {
+      const z = dropTarget(e.clientX, e.clientY, g.gid);
+      if (z) putDnd(g.gid, +z.getAttribute('data-n'), g.v);
+      else if (g.from !== null) putDnd(g.gid, g.from, '');
+      suppress = true; setTimeout(() => { suppress = false; }, 0);
+    }
+    endDrag();
+  }
+  document.addEventListener('pointerup', (e) => finishDrag(e, false));
+  document.addEventListener('pointercancel', (e) => finishDrag(e, true));
+  document.addEventListener('click', (e) => {
+    if (suppress || reviewing) return;
+    const x = e.target.closest('.zx');
+    if (x) { const z = x.closest('.hzone'); putDnd(DNDOF[+z.getAttribute('data-n')], +z.getAttribute('data-n'), ''); return; }
+    const it = e.target.closest('.hitem');
+    if (it) {
+      const gid = +it.getAttribute('data-g'), v = it.getAttribute('data-v');
+      selVal = (selVal && selVal.gid === gid && selVal.v === v) ? null : { gid, v }; paintDnd(); return;
+    }
+    const z = e.target.closest('.hzone, .slot');
+    if (z) {
+      const n = +z.getAttribute('data-n'), gid = DNDOF[n];
+      if (selVal && selVal.gid === gid) { putDnd(gid, n, selVal.v); selVal = null; paintDnd(); }
+      else if (answers[n]) putDnd(gid, n, '');
+      return;
+    }
+    if (selVal) { selVal = null; paintDnd(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.hitem, .hzone, .slot')) { e.preventDefault(); e.target.click(); }
+  });
+  paintDnd();
+
+  /* tabs and navigator */
+  const tabs = [], groups = [], chips = {};
+  PARTS.forEach((p, pi) => {
+    const tab = h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': pi === 0 ? 'true' : 'false', onclick: () => showPart(pi) },
+      'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) }));
+    tabs.push(tab); $('#tabs').append(tab);
+    const grp = h('div', { class: 'ngroup' + (pi === 0 ? ' active' : '') }, h('button', { class: 'plabel', type: 'button', onclick: () => showPart(pi) }, 'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) })));
+    ALL.filter(q => q.part === pi).forEach(q => {
+      const c = h('button', { class: 'chip', type: 'button', text: String(q.n), 'aria-label': 'Go to question ' + q.n,
+        onclick: () => {
+          showPart(pi);
+          const el = (DNDOF[q.n] !== undefined ? slotEl(q.n) : null) || $('#blank' + q.n) || $('#item' + q.n);
+          el.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+          const f = el.querySelector('input, select'); if (f) f.focus({ preventScroll: true });
+        } });
+      chips[q.n] = c; grp.append(c);
+    });
+    groups.push(grp); $('#nav').append(grp);
+  });
+
+  function showPart(i) {
+    activePart = i;
+    PARTS.forEach((p, pi) => {
+      $('#pass' + pi).hidden = pi !== i; $('#qp' + pi).hidden = pi !== i;
+      tabs[pi].setAttribute('aria-selected', String(pi === i));
+      groups[pi].classList.toggle('active', pi === i);
+    });
+    paneP.scrollTop = 0; paneQ.scrollTop = 0; $('#main').scrollTop = 0;
+    hidePop();
+  }
+
+  function partTotal(pi) { return PARTS[pi].range[1] - PARTS[pi].range[0] + 1; }
+  function refreshProgress() {
+    let done = 0; const per = PARTS.map(() => 0);
+    ALL.forEach(q => {
+      const has = norm(answers[q.n]) !== '';
+      if (has) { done++; per[q.part]++; }
+      if (!reviewing) chips[q.n].className = 'chip' + (has ? ' done' : '');
+    });
+    if (!reviewing) tabs.forEach((t, pi) => { const tx = per[pi] + '/' + partTotal(pi); t.querySelector('small').textContent = tx; groups[pi].querySelector('.plabel small').textContent = tx; });
+    $('#count').textContent = done + ' of ' + TOTAL + ' answered';
+    return done;
+  }
+
+  /* timer */
+  const LIMIT = 60 * 60;
+  let remaining = LIMIT, tick = null, started = false;
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function paintTimer() {
+    const t = $('#timer'); t.textContent = fmt(remaining);
+    t.classList.toggle('low', remaining <= 600 && started && !reviewing);
+  }
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  function setTimerIcon(running) {
+    const b = $('#timerBtn');
+    b.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    const label = running ? 'Pause timer' : (started ? 'Resume timer' : 'Start timer');
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function runTimer() {
+    stopTimer(); started = true;
+    tick = setInterval(() => {
+      remaining = Math.max(0, remaining - 1); paintTimer();
+      if (remaining === 0) { stopTimer(); submit(true); }
+    }, 1000);
+    setTimerIcon(true);
+  }
+  $('#timerBtn').addEventListener('click', () => {
+    if (reviewing) return;
+    if (tick) { stopTimer(); setTimerIcon(false); } else { runTimer(); }
+  });
+  paintTimer();
+
+  /* highlighter: select words in the passage, then pick Highlight or Clear from the popup */
+  const pop = h('div', { class: 'pop', id: 'pop', role: 'toolbar', 'aria-label': 'Text options', hidden: true },
+    h('button', { type: 'button', id: 'popHl' }, h('span', { class: 'sw' }), 'Highlight'),
+    h('button', { type: 'button', id: 'popClr' }, h('span', { class: 'x', 'aria-hidden': 'true', text: '✕' }), 'Clear'));
+  document.body.append(pop);
+  let lastRange = null, popTimer = null;
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  function hidePop() { pop.hidden = true; lastRange = null; }
+  function inSelectable(node) {
+    const el = node.nodeType === 1 ? node : node.parentNode;
+    return paneP.contains(el) || (paneQ.contains(el) && !el.closest('.result'));
+  }
+  function passageSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const r = sel.getRangeAt(0);
+    if (!inSelectable(r.commonAncestorContainer)) return null;
+    if (!r.toString().trim()) return null;
+    return r;
+  }
+  function placePop(r) {
+    const rect = r.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth, ht = pop.offsetHeight;
+    let top = coarse.matches ? rect.bottom + 14 : rect.top - ht - 8;
+    if (top < 8) top = rect.bottom + 8;
+    if (top + ht > window.innerHeight - 8) top = Math.max(8, rect.top - ht - 8);
+    let left = rect.left + rect.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function refreshPop() {
+    if (reviewing) { hidePop(); return; }
+    const r = passageSelection();
+    if (!r) { if (!pop.contains(document.activeElement)) hidePop(); return; }
+    lastRange = r.cloneRange();
+    placePop(r);
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(popTimer); popTimer = setTimeout(refreshPop, 140); });
+  window.addEventListener('scroll', () => { if (!pop.hidden) { const r = passageSelection() || lastRange; if (r) placePop(r); } }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden && lastRange) placePop(lastRange); });
+  pop.addEventListener('mousedown', (e) => e.preventDefault());
+
+  function passageTextNodes(range) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out = []; let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const par = n.parentNode;
+      if (par.closest('mark.hl')) continue;
+      const okPassage = par.closest('.para p');
+      const okQuestion = par.closest('#paneQ .group') && !par.closest('.qn, .fb, select, option, button');
+      if (!okPassage && !okQuestion) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function highlightRange(range) {
+    passageTextNodes(range).forEach(node => {
+      let s = 0, e = node.nodeValue.length;
+      if (node === range.startContainer) s = range.startOffset;
+      if (node === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const r = document.createRange(); r.setStart(node, s); r.setEnd(node, e);
+      const m = document.createElement('mark'); m.className = 'hl';
+      r.surroundContents(m);
+    });
+  }
+  function clearRange(range) {
+    document.querySelectorAll('#paneP mark.hl, #paneQ mark.hl').forEach(m => {
+      if (!range.intersectsNode(m)) return;
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+  }
+  function act(fn) {
+    const r = passageSelection() || lastRange;
+    if (r) { try { fn(r.cloneRange()); } catch (e) { /* selection no longer valid */ } }
+    const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    hidePop();
+  }
+  $('#popHl').addEventListener('click', () => act(highlightRange));
+  $('#popClr').addEventListener('click', () => act(clearRange));
+
+  /* text size */
+  function size(d) {
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--pfs'), 10) || 18;
+    document.documentElement.style.setProperty('--pfs', Math.min(28, Math.max(14, cur + 2 * d)) + 'px');
+  }
+  $('#smaller').addEventListener('click', () => size(-1));
+  $('#larger').addEventListener('click', () => size(1));
+
+  /* submit and review */
+  function submit(force) {
+    if (reviewing) return;
+    const done = refreshProgress();
+    if (!force && done < TOTAL && !confirmBlank) {
+      confirmBlank = true;
+      $('#submit').textContent = 'Submit with ' + (TOTAL - done) + ' blank';
+      return;
+    }
+    stopTimer(); reviewing = true; hidePop();
+    const res = gradeAll(answers);
+    let right = 0; const perPart = PARTS.map(() => 0);
+    res.forEach(r => {
+      const q = ALL.find(x => x.n === r.n);
+      if (r.state === 'ok') { right++; perPart[q.part]++; }
+      const item = $('#item' + r.n);
+      item.setAttribute('data-state', r.state);
+      const blankEl = $('#blank' + r.n);
+      if (DNDOF[r.n] !== undefined) { const zz = slotEl(r.n); if (zz) zz.setAttribute('data-state', r.state); }
+      if (blankEl) { blankEl.setAttribute('data-state', r.state); blankEl.querySelectorAll('select, input').forEach(i => { i.disabled = true; }); }
+      chips[r.n].className = 'chip ' + (r.state === 'ok' ? 'ok' : 'bad');
+      const fb = item.querySelector('.fb'); fb.textContent = '';
+      const mine = answers[q.n];
+      const head = r.state === 'ok' ? 'Correct.' : (r.state === 'blank' ? 'No answer.' : 'Your answer: ' + mine + '.');
+      fb.append(h('span', { class: 'ans', text: head + (r.state === 'ok' ? '' : ' Correct answer: ' + shownAnswer(q)) }), h('span', { class: 'why', text: q.why }));
+      item.querySelectorAll('.opt').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('.mcell').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('input, select').forEach(i => { i.disabled = true; });
+    });
+    tabs.forEach((t, pi) => { const tx = perPart[pi] + '/' + partTotal(pi); t.querySelector('small').textContent = tx; groups[pi].querySelector('.plabel small').textContent = tx; });
+    const band = bandFor(right, TOTAL);
+    const used = started ? fmt(LIMIT - remaining) : '—';
+    const rs = $('#result'); rs.textContent = '';
+    rs.append(
+      h('div', { class: 'score' }, h('span', { class: 'big', text: right + '/' + TOTAL }), h('span', { class: 'band', text: 'Estimated band ' + band.toFixed(1) })),
+      h('p', { text: 'The band reads your raw score, scaled to 40 marks, against the usual Academic Reading table. Official conversion tables differ a little between test versions, so treat it as a guide. Use the Part tabs to review every question with its explanation.' }),
+      h('div', { class: 'rows' },
+        PARTS.map((p, pi) => h('div', {}, 'Part ' + (pi + 1), h('b', { text: perPart[pi] + ' of ' + partTotal(pi) }))),
+        h('div', {}, 'Time used', h('b', { text: used + ' of 60:00' }))));
+    document.body.classList.add('review'); paneQ.classList.add('review'); selVal = null; paintDnd();
+    $('#submit').hidden = true; $('#retry').hidden = false;
+    $('#timerBtn').disabled = true; paintTimer();
+    paneQ.scrollTop = 0; rs.scrollIntoView({ block: 'start' }); rs.focus({ preventScroll: true });
+  }
+  $('#submit').addEventListener('click', () => submit(false));
+
+  $('#retry').addEventListener('click', () => {
+    reviewing = false; confirmBlank = false; started = false; remaining = LIMIT; stopTimer();
+    Object.keys(answers).forEach(k => delete answers[k]);
+    paneQ.classList.remove('review'); document.body.classList.remove('review');
+    document.querySelectorAll('.q').forEach(it => { it.removeAttribute('data-state'); it.querySelector('.fb').textContent = ''; });
+    document.querySelectorAll('.blank').forEach(b => b.removeAttribute('data-state'));
+    selVal = null;
+    document.querySelectorAll('.opt, .mcell').forEach(o => o.classList.remove('is-answer', 'is-wrong'));
+    document.querySelectorAll('.q input, .q select, .blank select, .blank input').forEach(i => {
+      i.disabled = false;
+      if (i.type === 'radio') i.checked = false; else i.value = '';
+    });
+    passBodies.forEach((b, i) => { b.innerHTML = passOrig[i]; });
+    paneQ.querySelectorAll('mark.hl').forEach(m => { const par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+    $('#submit').hidden = false; $('#submit').textContent = 'Submit test'; $('#retry').hidden = true;
+    $('#timerBtn').disabled = false; setTimerIcon(false); hidePop();
+    paintDnd(); paintTimer(); refreshProgress(); showPart(0); window.scrollTo(0, 0);
+  });
+
+  /* full screen focus mode: Exit button and timer only. Starts the timer if it has not started. */
+  let usedFs = false;
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    hidePop();
+    if (on) {
+      if (!started && !reviewing && remaining > 0) runTimer();
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          usedFs = true;
+          const p = req.call(el);
+          if (p && p.catch) p.catch(() => { usedFs = false; });
+        } catch (e) { usedFs = false; }
+      }
+    } else {
+      usedFs = false;
+      if (inFs()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  $('#focusBtn').addEventListener('click', () => setFocus(true));
+  $('#exitBtn').addEventListener('click', () => setFocus(false));
+  function onFsChange() { if (usedFs && !inFs() && document.body.classList.contains('focus')) setFocus(false); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('focus')) setFocus(false); });
+
+  refreshProgress();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Writing Admin | Winner IELTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="writing.css">
+<style>.bt{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+tr.sel{background:#EEF3FF}tr.click{cursor:pointer}</style></head><body>
+<div id="app"></div>
+<script src="writing-config.js"></script><script src="writing-common.js"></script>
+<script>
+(function(){
+var app=document.getElementById("app"),KEY="",DATA=null,sel=null;
+function sget(){try{return sessionStorage.getItem("wr_admin_key")||""}catch(e){return""}}
+function sset(v){try{sessionStorage.setItem("wr_admin_key",v)}catch(e){}}
+function login(err){app.innerHTML=WR.header()+'<form class="card" id="lf" style="max-width:420px;margin:30px auto"><h2 style="margin-top:0;color:var(--navy)">Teacher access</h2><div class="field"><label for="k">Teacher key</label><input id="k" type="password" autocomplete="current-password"><div class="hint">The key you set as ADMIN_KEY in the Apps Script.</div></div>'+(err?'<div class="msg err">'+WR.esc(err)+'</div>':'')+'<button class="btn">Open dashboard</button></form>';
+  document.getElementById("lf").onsubmit=function(e){e.preventDefault();KEY=document.getElementById("k").value;load();};}
+function load(){
+  if(!WR.configured()){app.innerHTML=WR.header()+'<div class="wrap"><div class="msg info" style="margin-top:20px">Paste the Web app URL into writing-config.js first.</div></div>';return;}
+  app.innerHTML=WR.header()+'<div class="wrap"><div class="card" style="margin-top:20px">Loading&hellip;</div></div>';
+  WR.api({action:"admin_list",key:KEY},40000).then(function(r){
+    if(!r.ok){sset("");login(r.error==="wrong_key"?"Wrong key.":"The teacher key is not set up in the script yet.");return;}
+    sset(KEY);DATA=r;draw();
+  }).catch(function(){app.innerHTML=WR.header()+'<div class="wrap"><div class="msg err" style="margin-top:20px">Cannot reach the server. <button class="btn" id="rt">Try again</button></div></div>';document.getElementById("rt").onclick=load;});
+}
+function csv(){
+  var head=["Submission ID","Student Name","Test ID","Test Title","Task 1 Answer","Task 1 Word Count","Task 2 Answer","Task 2 Word Count","Submission Time","Time Taken","Submission Status","Band Score","Teacher Feedback","Feedback Released","Student Contact"];
+  function c(v){v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+  var rows=[head.map(c).join(",")];
+  DATA.submissions.forEach(function(s){rows.push([s.submissionId,s.name,s.testId,s.testTitle,s.t1,s.w1,s.t2,s.w2,s.submittedAt,s.timeTaken,s.status,s.band,s.feedback,s.released,s.contact].map(c).join(","));});
+  var b=new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="writing-submissions.csv";document.body.appendChild(a);a.click();a.remove();
+}
+function draw(){
+  var h='<div class="wrap" style="padding-bottom:48px"><h1 style="color:var(--navy);margin:22px 0 4px">Writing dashboard</h1><div class="bt"><a class="btn gold" id="sheet" target="_blank" rel="noopener" href="'+WR.esc(DATA.sheetUrl)+'">Open Google Sheet</a><button class="btn ghost" id="exp">Export CSV</button><button class="btn ghost" id="ref">Refresh</button><button class="btn ghost" id="fin">Collect expired exams</button><button class="btn ghost" id="out">Log out</button></div>';
+  if(DATA.inProgress.length){h+='<div class="msg info">In progress now: '+DATA.inProgress.map(function(p){return WR.esc(p.name)+' ('+WR.esc(p.testTitle)+', '+WR.fmtClock(p.deadline-DATA.serverNow)+' left)';}).join("; ")+'</div>';}
+  h+='<div class="card"><div class="field" style="max-width:340px"><label for="flt">Search name, contact or test</label><input id="flt" type="text"></div><div class="scroll"><table class="tbl"><thead><tr><th>Student</th><th>Test</th><th>Submitted</th><th>Words</th><th>Status</th><th>Band</th><th>Released</th></tr></thead><tbody id="tb"></tbody></table></div></div><div id="det"></div></div>';
+  app.innerHTML=WR.header()+h;
+  document.getElementById("exp").onclick=csv;document.getElementById("ref").onclick=load;document.getElementById("out").onclick=function(){sset("");KEY="";login();};
+  document.getElementById("fin").onclick=function(){WR.api({action:"admin_finalize",key:KEY},40000).then(function(r){load();});};
+  document.getElementById("flt").oninput=rows;rows();if(sel)detail(sel);
+}
+function rows(){
+  var f=(document.getElementById("flt").value||"").toLowerCase(),tb=document.getElementById("tb"),n=0;tb.innerHTML="";
+  DATA.submissions.slice().reverse().forEach(function(s){
+    if(f&&(s.name+" "+s.contact+" "+s.testTitle).toLowerCase().indexOf(f)<0)return;n++;
+    var tr=document.createElement("tr");tr.className="click"+(sel===s.submissionId?" sel":"");tr.tabIndex=0;
+    tr.innerHTML='<td>'+WR.esc(s.name)+'<div class="hint">'+WR.esc(s.contact)+'</div></td><td>'+WR.esc(s.testTitle)+'</td><td>'+WR.esc(s.submittedAt)+'</td><td>'+s.w1+' / '+s.w2+'</td><td>'+WR.esc(s.status)+'</td><td>'+WR.esc(s.band)+'</td><td>'+WR.esc(s.released)+'</td>';
+    tr.onclick=tr.onkeydown=function(e){if(e.type==="keydown"&&e.key!=="Enter")return;sel=s.submissionId;rows();detail(sel);document.getElementById("det").scrollIntoView({behavior:"smooth"});};
+    tb.appendChild(tr);
+  });
+  if(!n)tb.innerHTML='<tr><td colspan="7">No submissions yet.</td></tr>';
+}
+function detail(id){
+  var s=DATA.submissions.filter(function(x){return x.submissionId===id})[0];if(!s)return;
+  document.getElementById("det").innerHTML='<div class="card" style="margin-top:16px"><h2 style="margin-top:0;color:var(--navy)">'+WR.esc(s.name)+' · '+WR.esc(s.testTitle)+'</h2><div class="hint">Submission ID '+WR.esc(s.submissionId)+' · '+WR.esc(s.submittedAt)+' · '+WR.esc(s.timeTaken)+' · '+WR.esc(s.status)+'</div>'+
+   '<div class="two"><div><strong>Task 1 ('+s.w1+' words)</strong><pre class="ans">'+WR.esc(s.t1||"(blank)")+'</pre></div><div><strong>Task 2 ('+s.w2+' words)</strong><pre class="ans">'+WR.esc(s.t2||"(blank)")+'</pre></div></div>'+
+   '<form id="ff"><div class="field" style="max-width:160px"><label for="bd">Band score</label><input id="bd" type="text" maxlength="10" value="'+WR.esc(s.band)+'" placeholder="e.g. 6.5"></div><div class="field"><label for="fb">Feedback for the student</label><textarea id="fb" rows="6">'+WR.esc(s.feedback)+'</textarea></div><label style="font-weight:600"><input type="checkbox" id="rl"'+(s.released==="Yes"?" checked":"")+'> Release score and feedback to the student</label><div id="fm"></div><div class="bt"><button class="btn">Save feedback</button></div></form></div>';
+  document.getElementById("ff").onsubmit=function(e){e.preventDefault();var m=document.getElementById("fm");m.innerHTML='<div class="msg info">Saving…</div>';
+    WR.api({action:"admin_feedback",key:KEY,submissionId:id,band:document.getElementById("bd").value,feedback:document.getElementById("fb").value,release:document.getElementById("rl").checked}).then(function(r){
+      if(r.ok){s.band=document.getElementById("bd").value;s.feedback=document.getElementById("fb").value;s.released=document.getElementById("rl").checked?"Yes":"No";rows();m.innerHTML='<div class="msg ok">Saved.</div>';}else m.innerHTML='<div class="msg err">Could not save ('+WR.esc(r.error)+').</div>';
+    }).catch(function(){m.innerHTML='<div class="msg err">Network problem: not saved. Try again.</div>';});};
+}
+KEY=sget();if(KEY)load();else login();
+})();
+</script></body></html>

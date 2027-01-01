@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIMS English | IELTS Academic Reading Test 8</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* Layout: full Academic Reading paper. Part tabs under the header, passage left, questions right, 40-question navigator along the bottom. Stacks on phones. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #17222C;
+  --muted: #5B6B79;
+  --line: #D5DCE3;
+  --accent: #1D5C88;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --hl: #FFE58F;
+  --good: #1B7549;
+  --good-soft: #E0F2E8;
+  --bad: #B0352D;
+  --bad-soft: #FBE6E4;
+  --warn: #9A5A00;
+  --brand-a: #8A5800;
+  --brand-b: #D2A02F;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pfs: 18px;
+  --exam: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, select { font: inherit; color: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand { margin: 0; display: flex; align-items: baseline; gap: 12px; line-height: 1; }
+.brand .w { font: italic 700 38px/1.1 "Playfair Display", Georgia, "Times New Roman", serif; padding-right: 4px; color: var(--brand-a); background: linear-gradient(115deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .i { font: 600 15px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.rule { width: 64px; height: 2px; margin: 8px 0 7px; background: linear-gradient(90deg, var(--brand-a), transparent); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer { font: 500 22px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 5.2em; text-align: center; }
+.timer.low { color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 12px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+.btn:hover { border-color: var(--accent); }
+.btn.icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-within, .fill:focus-visible, .sel:focus-visible, .chip:focus-visible, .tab:focus-visible, .plabel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+.pop[hidden] { display: none; }
+.pop button { border: 0; background: transparent; color: var(--bg); padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.pop button:hover { background: rgba(127,127,127,.28); }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop .sw { width: 12px; height: 12px; border-radius: 3px; background: #FFE58F; }
+.pop .x { font-size: 15px; line-height: 1; opacity: .85; }
+
+/* full screen focus mode: only Exit and the timer stay in the top bar */
+.btn.fs { display: inline-flex; align-items: center; gap: 8px; }
+.btn.exit { display: none; align-items: center; gap: 8px; font-weight: 600; }
+body.focus header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+body.focus .brandbox, body.focus .tabs, body.focus #smaller, body.focus #larger, body.focus #timerBtn, body.focus #focusBtn { display: none; }
+body.focus .btn.exit { display: inline-flex; justify-self: start; }
+body.focus .tools { justify-self: center; }
+body.focus .app { padding-block: 8px; gap: 8px; }
+
+/* part tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; line-height: 1.2; }
+.tab small { font: 500 12px var(--mono); margin-left: 8px; opacity: .8; font-variant-numeric: tabular-nums; }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* panes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; }
+#paneQ { font-size: calc(var(--pfs) - 1px); }
+.pane { font-family: var(--exam); font-size: var(--pfs); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: auto; padding: 22px 26px; }
+.passage h2 { margin: 0 0 4px; font: 700 1.4em/1.25 var(--exam); text-wrap: balance; }
+.passage .sub { margin: 0 0 18px; color: var(--muted); font-size: .89em; font-style: italic; }
+.para { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 0 6px; margin-bottom: 14px; }
+.para.no-label { display: block; }
+.pl { font: 700 .95em/2.1 var(--exam); color: var(--accent); }
+.para p { margin: 0; font: 400 1em/1.7 var(--exam); max-width: 68ch; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 2px; }
+
+/* questions */
+.group { margin-bottom: 26px; }
+.group h3 { margin: 0 0 4px; font-size: 1.12em; font-weight: 700; }
+.instr { margin: 0 0 14px; color: var(--muted); font-size: .94em; max-width: 62ch; }
+.instr b { color: var(--ink); font-weight: 600; }
+.lst { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--bg); }
+.lst > b { display: block; margin-bottom: 4px; }
+.li { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 6px; }
+.rn { font-weight: 700; color: var(--accent); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; color: var(--muted); }
+.ex b { color: var(--ink); }
+.ex em { font-size: .82em; }
+.q { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 12px 10px; margin: 0 -10px; border-radius: 8px; }
+.qn { font: 700 1em/1.5 var(--exam); color: var(--accent); }
+.stem { margin: 0 0 8px; }
+.stem.inline { margin: 0; }
+.opts { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; cursor: pointer; }
+.opt:hover > span:not(.ol) { color: var(--accent); }
+.opt input { margin: 4px 0 0; accent-color: var(--accent); }
+.opt:has(input:checked) > span:not(.ol) { color: var(--accent); }
+.opt .ol { font: 700 1em/1.5 var(--exam); color: var(--muted); }
+.fill { font: inherit; width: 11em; max-width: 100%; padding: 3px 8px; border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 4px 4px 0 0; margin: 0 3px; }
+.sel { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 6.5em; max-width: 100%; margin-left: 8px; }
+.stem:not(.inline) + .sel { margin-left: 0; }
+.fb { grid-column: 2; margin-top: 8px; font-size: .94em; display: none; }
+.fb .ans { font-weight: 600; }
+.fb .why { color: var(--muted); display: block; margin-top: 2px; max-width: 62ch; }
+.review .fb { display: block; }
+.q[data-state="ok"] { background: var(--good-soft); }
+.q[data-state="bad"], .q[data-state="blank"] { background: var(--bad-soft); }
+.q[data-state="ok"] .qn { color: var(--good); }
+.q[data-state="bad"] .qn, .q[data-state="blank"] .qn { color: var(--bad); }
+.opt.is-answer > span:not(.ol) { color: var(--good); font-weight: 600; }
+.opt.is-wrong > span:not(.ol) { color: var(--bad); text-decoration: line-through; }
+.review .opt, .review .fill { pointer-events: none; }
+
+/* summary completion with a word list */
+.sumbox { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface); }
+.sumhead { margin: 0 0 6px; font-weight: 700; }
+.tblwrap { overflow-x: auto; }
+.qtbl { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.qtbl th, .qtbl td { border: 1px solid var(--line); padding: 8px 9px; overflow-wrap: anywhere; text-align: left; vertical-align: middle; }
+.qtbl th { background: var(--accent-soft); font-weight: 600; }
+.celltext { margin: 0; line-height: 2; }
+.celltext .blank { white-space: normal; }
+.celltext .blank .fill { width: 6.8em; }
+.sumtext { margin: 0; line-height: 2.2; max-width: 68ch; }
+.blank { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 3px; white-space: nowrap; }
+.blank .qn { font-size: .95em; }
+.blank .sel { margin-left: 0; min-width: 5.5em; padding: 2px 6px; }
+.blank[data-state="ok"] .sel { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .sel, .blank[data-state="blank"] .sel { border-color: var(--bad); background: var(--bad-soft); }
+.blank .fill { width: 9em; }
+.blank[data-state="ok"] .fill { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .fill, .blank[data-state="blank"] .fill { border-color: var(--bad); background: var(--bad-soft); }
+.q.sumrev { display: none; }
+.review .q.sumrev { display: grid; }
+
+/* result */
+.result { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; background: var(--bg); }
+.review .result { display: block; }
+.result .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 500 36px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.band { font-size: 1em; font-weight: 700; }
+.result p { margin: 8px 0 0; color: var(--muted); font-size: .82em; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.rows div { border-top: 1px solid var(--line); padding-top: 6px; font-size: .82em; color: var(--muted); }
+.rows b { display: block; font: 500 16px/1.4 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* footer navigator */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px; }
+.ngroup { flex: none; display: flex; align-items: center; gap: 6px; }
+.plabel { border: 0; background: none; font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 4px 2px; }
+.chip { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: 500 13px/1 var(--mono); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.chip.bad { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* matching grid: statements down the side, letters across the top */
+.mgrid { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; background: var(--surface); }
+.mgrid .mrow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 40px); align-items: stretch; border-top: 1px solid var(--line); }
+.mgrid .q.mrow { margin: 0; padding: 0; border-radius: 0; }
+.mgrid .mhead { background: var(--bg); border-top: 0; padding: 10px 0; align-items: center; }
+.mgrid .mhead b { text-align: center; font-size: .9em; }
+.mtxt { padding: 12px; }
+.mnum { display: inline-block; border: 1.5px solid var(--ink); padding: 0 4px; margin-right: 6px; font: 600 .9em/1.4 var(--mono); }
+.mcell { position: relative; display: grid; place-items: center; min-height: 46px; border-left: 1px solid var(--line); cursor: pointer; }
+.mcell input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.mcell i { width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--surface); }
+.mcell input:checked + i { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+.mcell input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mcell.is-answer i { border-color: var(--good); background: radial-gradient(var(--good) 45%, transparent 50%); }
+.mcell.is-wrong i { border-color: var(--bad); background: radial-gradient(var(--bad) 45%, transparent 50%); }
+.mgrid .mrow .fb { grid-column: 1 / -1; padding: 0 12px 10px; }
+@media (max-width: 560px) { .mgrid .mrow { grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 34px); } }
+
+/* drag and drop: headings and word lists */
+.dnd-list .dhint { margin: 2px 0 10px; font-style: italic; font-size: .82em; color: var(--muted); }
+.hitem { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: center; gap: 0 6px; padding: 9px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dnd-list[data-kind="word"] .hitems { display: flex; flex-wrap: wrap; gap: 8px; }
+.dnd-list[data-kind="word"] .hitem { grid-template-columns: auto auto; gap: 0 8px; margin: 0; padding: 6px 12px; }
+.hitem:hover { border-color: var(--accent); }
+.hitem:focus-visible, .hzone:focus-visible, .slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hitem.picked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.hitem.used { opacity: .3; cursor: default; pointer-events: none; }
+.hitem.dragging, .hzone.dragging, .slot.dragging { opacity: .4; }
+.ghost { position: fixed; z-index: 1000; pointer-events: none; max-width: 320px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: .95em; }
+body.dragging, body.dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+.hzone { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 8px; margin: 14px 0 6px; border: 2px dashed var(--muted); border-radius: 6px; background: var(--surface); user-select: none; -webkit-user-select: none; font-size: 15px; }
+.hzone .zn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 3px; font: 600 15px/1 var(--mono); color: var(--ink); }
+.hzone .ph { font-style: italic; font-size: .82em; color: var(--muted); }
+.hzone.over, .slot.over { border-color: var(--accent); background: var(--accent-soft); }
+.hzone.filled { border-style: solid; border-color: var(--accent); cursor: grab; touch-action: none; }
+.hzone .zr { flex: none; min-width: 2em; font-weight: 700; color: var(--accent); }
+.hzone .zt { flex: 1; min-width: 0; font-family: var(--ui); }
+.hzone .zx { flex: none; margin-left: auto; padding: 0 8px; font-size: 1.3em; line-height: 1; color: var(--muted); cursor: pointer; }
+.hzone[data-state="ok"] { border-color: var(--good); background: var(--good-soft); }
+.hzone[data-state="bad"], .hzone[data-state="blank"] { border-color: var(--bad); background: var(--bad-soft); }
+.slot { display: inline-block; min-width: 8em; padding: 1px 10px; border: 2px dashed var(--muted); border-radius: 6px; vertical-align: baseline; line-height: 1.7; user-select: none; -webkit-user-select: none; background: var(--surface); }
+.slot.filled { border-style: solid; border-color: var(--accent); background: var(--accent-soft); cursor: grab; touch-action: none; }
+.slot .sph { font-style: italic; font-size: .85em; color: var(--muted); }
+.slot .sv i { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 5px; }
+.blank.dnd .sel { display: none; }
+.blank[data-state="ok"] .slot { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .slot, .blank[data-state="blank"] .slot { border-color: var(--bad); background: var(--bad-soft); }
+.dndrow { display: none; }
+.review .dndrow { display: grid; }
+.dndrow .sel { display: none; }
+/* bottom bar: three part buttons, numbers only for the open part */
+.tabs { display: none; }
+.ngroup:not(.active) .chip { display: none; }
+.plabel { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 14px; color: var(--ink); font: 600 13px/1.2 var(--ui); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.plabel small { margin-left: 7px; font: 500 11px var(--mono); opacity: .75; font-variant-numeric: tabular-nums; }
+.ngroup.active .plabel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 899px) {
+  main { display: block; overflow: auto; }
+  .pane { overflow: visible; margin-bottom: 12px; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* AIMS English Reading conventions: three part controls in the bottom bar; only the open part shows question numbers. */
+.tabs { display: none !important; }
+footer { flex-wrap: wrap; }
+.nav {
+  order: 0;
+  flex: 1 1 auto;
+  flex-basis: auto;
+  min-width: 0;
+  gap: 10px;
+}
+
+#count, #submit, #retry {
+  order: 1;
+  flex-shrink: 0;
+}
+.ngroup { gap: 5px; }
+.ngroup:not(.active) .chip { display: none; }
+.plabel { padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); white-space: nowrap; }
+.ngroup.active .plabel { background: var(--accent); color: white; border-color: var(--accent); }
+.ngroup .chip { width: 31px; height: 31px; }
+@media (max-width: 680px) {
+  footer { gap: 8px; }
+  .nav { overflow-x: auto; padding-bottom: 4px; }
+  .ngroup { gap: 4px; }
+  .ngroup .chip { width: 29px; height: 29px; }
+  #count, #submit, #retry {
+    order: 1;
+    flex-shrink: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="w">Winner</span><span class="i">IELTS</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Academic Reading · Test 8 · 40 questions · 60 minutes</p>
+    </div>
+    <button class="btn exit" id="exitBtn" type="button" title="Exit full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+    <div class="tools">
+      <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="btn" id="larger" type="button" aria-label="Larger text">A+</button>
+      <div class="timer" id="timer" role="timer" aria-live="off">60:00</div>
+      <button class="btn icon" id="timerBtn" type="button" aria-label="Start timer" title="Start timer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <button class="btn fs" id="focusBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test parts"></div>
+
+  <main id="main">
+    <section class="pane passage" id="paneP" aria-label="Reading passage"></section>
+    <section class="pane" id="paneQ" aria-label="Questions">
+      <div class="result" id="result" tabindex="-1"></div>
+      <div id="qparts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+    <span class="count" id="count">0 of 40 answered</span>
+    <button class="btn primary" id="submit" type="button">Submit test</button>
+    <button class="btn" id="retry" type="button" hidden>Try again</button>
+  </footer>
+</div>
+
+<script>
+//#core-start
+const TFNG = ['True', 'False', 'Not Given'];
+const YNNG = ['Yes', 'No', 'Not Given'];
+const TFNG_INSTR = 'Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.';
+
+const PARTS =[
+  {
+    "title": "The History of Bicycle",
+    "range": [
+      1,
+      13
+    ],
+    "passage": [
+      [
+        "A",
+        "The bicycle was not invented by one individual or in one country. It took nearly 100 years and many individuals for the modern bicycle to be born. By the end of those 100 years, bicycles had revolutionised the way people travel from place to place."
+      ],
+      [
+        "B",
+        "Bicycles first appeared in Scotland in the early 1800s, and were called velocipedes. These early bicycles had two wheels, but they had no pedals. The rider sat on a pillow and walked his feet along the ground to move his velocipede forward."
+      ],
+      [
+        "C",
+        "Soon a French inventor added pedals to the front wheel. Instead of walking their vehicles, riders used their feet to run the pedals. However, pedalling was hard because velocipedes were very heavy. The framework was made of solid steel tubes and the wooden wheels were covered with steel. Even so, velocipedes were popular among rich young men, who raced them in Paris parks."
+      ],
+      [
+        "D",
+        "Because of the velocipedes were so hard to ride, no one thought about using them for transportation. People didn’t ride velocipedes to the market or to their jobs. Instead, people thought velocipedes were just toys."
+      ],
+      [
+        "E",
+        "Around 1870, American manufacturers saw that velocipedes were very popular overseas. They began building velocipedes, too, but with one difference. They made the frameworks from hollow steel tubes. This alteration made velocipedes much lighter, but riders still had to work hard to pedal just a short distance. In addition, roads were bumpy so steering was difficult. In fact, most riders preferred indoor tracks where they could rent a velocipede for a small fee and take riding lessons."
+      ],
+      [
+        "F",
+        "Subsequent changes by British engineers altered the wheels to make pedalling more efficient. They saw that when a rider turned the pedals once, the front wheel turned once. If the front wheel was small, the bicycle travelled just a small distance with each turn. They reasoned that if the front wheel were larger, the bicycle would travel a greater distance. So they designed a bicycle with a giant front wheel. They made the rear wheel small. Its primary purpose was to help the rider balance. Balancing was hard because the rider had to sit high above the giant front wheel in order to reach the pedals. This meant he was in danger of falling off the bicycle and injuring himself if he lost his balance. Despite this inherent danger, “high-wheelers” became very popular in England."
+      ],
+      [
+        "G",
+        "American manufacturers once again tried to design a better bicycle. Their goal was to make a safer bicycle. They substituted a small wheel for the giant front wheel and put the driving mechanism in a larger rear to wheel. It would be impossible for a rider to pedal the rear wheel, so engineers designed a system of foot levers. By pressing first the right one and then the left, the rider moved a long metal bar up and down. This bar turned the rear axle. This axle turned the rear wheel and the bicycle minimised the dangers inherent in bicycle riding, more and more people began using bicycles in their daily activities."
+      ],
+      [
+        "H",
+        "The British altered the design one last time. They made the two wheels equal in size and created a mechanism that uses a chain to turn the rear wheel. With this final change, the modern bicycle was born."
+      ],
+      [
+        "I",
+        "Subsequent improvements, such as brakes, rubber tires, and lights were added to make bicycles more comfortable to ride. By 1900, bicycle riding had become very popular with men and women of all ages. Bicycles revolutionised the way people worldwide ride bicycles for transportation, enjoyment, sport, and exercise."
+      ]
+    ],
+    "groups": [
+      {
+        "type": "sumfill",
+        "instr": "Complete the sentences. Choose <b>NO MORE THAN THREE WORDS</b> from the passage for each answer.",
+        "text": "The modern bicycle took nearly [[1]] years to develop. Early velocipedes had no [[2]]. People regarded them as [[3]]. American manufacturers noticed their popularity [[4]] and made frameworks from [[5]]. The safer bicycle design used a rear [[6]].",
+        "qs": [
+          {
+            "n": 1,
+            "accept": [
+              "hundred",
+              "100"
+            ],
+            "show": "hundred",
+            "why": "The opening paragraph says it took nearly 100 years."
+          },
+          {
+            "n": 2,
+            "accept": [
+              "pedals"
+            ],
+            "show": "pedals",
+            "why": "The early velocipedes had no pedals."
+          },
+          {
+            "n": 3,
+            "accept": [
+              "toys"
+            ],
+            "show": "toys",
+            "why": "People thought velocipedes were just toys."
+          },
+          {
+            "n": 4,
+            "accept": [
+              "overseas"
+            ],
+            "show": "overseas",
+            "why": "American manufacturers saw that velocipedes were popular overseas."
+          },
+          {
+            "n": 5,
+            "accept": [
+              "hollow steel tubes"
+            ],
+            "show": "hollow steel tubes",
+            "why": "The lighter frameworks were made from hollow steel tubes."
+          },
+          {
+            "n": 6,
+            "accept": [
+              "axle"
+            ],
+            "show": "axle",
+            "why": "The safer design used a rear axle to turn the rear wheel."
+          }
+        ]
+      },
+      {
+        "type": "radio",
+        "opts": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "instr": "Do the following statements agree with the information in Reading Passage 1?<br><b>TRUE</b> if the statement agrees with the information.<br><b>FALSE</b> if the statement contradicts the information.<br><b>NOT GIVEN</b> if there is no information on this.",
+        "qs": [
+          {
+            "n": 7,
+            "text": "The bicycle was invented by Americans only.",
+            "answer": "False",
+            "why": "The passage describes contributions from inventors and engineers in Scotland, France, Britain and America."
+          },
+          {
+            "n": 8,
+            "text": "It was too hard to ride the velocipedes due to their heaviness.",
+            "answer": "True",
+            "why": "The passage says pedalling was hard because velocipedes were very heavy."
+          },
+          {
+            "n": 9,
+            "text": "The alteration of velocipedes made the life of people much more easy.",
+            "answer": "Not Given",
+            "why": "The passage describes design changes but does not make this general claim."
+          },
+          {
+            "n": 10,
+            "text": "The changes by British inventors altered the wheels to make pedalling more efficient.",
+            "answer": "True",
+            "why": "The passage explicitly says British engineers altered the wheels to make pedalling more efficient."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "instr": "Complete the sentences. Choose <b>NO MORE THAN THREE WORDS</b> from the passage for each answer.",
+        "qs": [
+          {
+            "n": 11,
+            "text": "The British inventors concluded that if the front wheel were large in ___, the bicycle would travel a comparatively long distance.",
+            "accept": [
+              "size"
+            ],
+            "show": "size",
+            "why": "The passage says a larger front wheel would allow the bicycle to travel a greater distance."
+          },
+          {
+            "n": 12,
+            "text": "American engineers designed a system of ___, driven by pressing first the right and then the left lever.",
+            "accept": [
+              "foot levers"
+            ],
+            "show": "foot levers",
+            "why": "The safer design used a system of foot levers."
+          },
+          {
+            "n": 13,
+            "text": "The final alteration used a ___ to turn the rear wheel.",
+            "accept": [
+              "chain"
+            ],
+            "show": "chain",
+            "why": "The modern bicycle uses a chain to turn the rear wheel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Segway into the Future",
+    "range": [
+      14,
+      27
+    ],
+    "passage": [
+      [
+        "A",
+        "Will the electric vehicle known as the Segway alter the ways that individuals get around? Dean Kamer, the inventor of the Segway, believes that this revolutionary vehicle will someday substitute for the bicycles and automobiles that now crowd our cities. When he introduced the Segway in 2001, he believed it would change our lives."
+      ],
+      [
+        "B",
+        "Although the Segway uses up-to-the-minute technology, it looks very ordinary. The metal framework of the Segway consists of a platform where an individual stands. Attached to the front of the platform is a tall post with handles for the driver to hold. On each side of the platform is a wide, rubber wheel. Except for these two wheels, there are no mechanical parts on the Segway. It has no engine, no brakes, no pedal power, no gears, and no steering wheel. Instead it uses a computer system that imitates the ability of humans to keep their balance."
+      ],
+      [
+        "C",
+        "This system seems to move to the driver’s thoughts. For example, when the driver thinks “Go forward”, the Segway moves forwards, and when the driver thinks, “Stop”, it stops. The Segway is not really responding to the driver’s thoughts, but to the tiny changes in balance that the driver makes as he prepares his body to move forward or to stop. For example, when the driver thinks about moving forward, he actually leans slightly forward, and when he thinks of stopping or slowing, the driver leans slightly back."
+      ],
+      [
+        "D",
+        "The Segway is powered by batteries that allow it to travel about 17 miles on one battery charge. It is designed for short-range, low-speed operation. It has three speed settings. The slowest is the setting for learning, with speeds of up to 6 miles per hour. Next is the sidewalk setting, with speeds of up to 9 miles per hour. The highest setting allows the driver to travel up to 12.5 miles per hour in open, flat areas. At all three speed settings, the Segway can go wherever a person can walk, both indoors and outdoors."
+      ],
+      [
+        "E",
+        "Workers who must walk a lot in their jobs might be the primary users of Segways. For example, police officers could drive Segways to patrol city streets, and mail carriers could drive from house to house to deliver letters and packages. Farmers could quickly inspect distant fields and barns, and rangers, or parks. Security guards could protect neighbourhoods or large buildings."
+      ],
+      [
+        "F",
+        "Any task requiring a lot of walking could be made easier. In cities, shoppers could leave their cars at home and ride Segway from store to store. Also, people who cannot comfortably walk due to age, illness, or injury could minimise their walking but still be able to go many places on a Segway."
+      ],
+      [
+        "G",
+        "Why is it, then, that our job sites, parks, and shopping centres have not been subsequently filled with Segways since they were introduced in 2001? Why hasn’t the expected revolution taken place? Studies have shown that Segways can help workers get more done in a shorter time. This saves money. Engineers admire Segways as a technological marvel."
+      ],
+      [
+        "H",
+        "Business, government agencies, and individuals, however, have been unwilling to accept the Segway. Yes, there have been some successes. In a few cities, for example, mail carriers drive Segway on their routes, and police officers patrol on Segways. San Francisco, California, and Florence, Italy, are among several cities in the world that offer tours on Segways for a small fee. Occasionally you will see golfers riding Segways around golf courses. Throughout the world more than 150 security agencies use Segways, and China has recently entered the overseas market. These examples are encouraging, but can hardly be called a revolution."
+      ],
+      [
+        "I",
+        "The primary reason seems to be that people have an inherent fear of doing something new. They fear others will laugh at them for buying a “toy”. They fear losing control of the vehicle. They fear being injured. They fear not knowing the rules for using a Segway. They fear making people angry if they ride on the sidewalk. All these fears and others have kept sales low."
+      ],
+      [
+        "J",
+        "The inventor explained why people have been slow to accept the Segway. He said, “We didn’t realise that although technology moves very quickly, people’s mind-set changes very slowly.” Perhaps a hundred years from now millions of people around the world will be riding Segways."
+      ]
+    ],
+    "groups": [
+      {
+        "type": "radio",
+        "opts": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "instr": "Do the following statements agree with the information in Reading Passage 2?<br><b>TRUE</b> if the statement agrees with the information.<br><b>FALSE</b> if the statement contradicts the information.<br><b>NOT GIVEN</b> if there is no information on this.",        "qs": [
+          {
+            "n": 14,
+            "text": "The Segway’s framework consists of a platform and a post with handles.",
+            "answer": "True",
+            "why": "The passage describes a platform and a tall post with handles."
+          },
+          {
+            "n": 15,
+            "text": "The driver can alter the direction of the Segway by leaning to the left or right.",
+            "answer": "Not Given",
+            "why": "The passage explains leaning forward and backward, not left and right."
+          },
+          {
+            "n": 16,
+            "text": "The Segway was primarily designed for students to make their travel more comfortable.",
+            "answer": "Not Given",
+            "why": "The passage describes short-range, low-speed operation but does not identify students as its primary users."
+          }
+        ]
+      },
+      {
+        "type": "mcq",
+        "instr": "Choose the correct letter, A, B, C or D.",
+        "qs": [
+          {
+            "n": 17,
+            "text": "Why is the Segway suitable for people who have difficulty moving around?",
+            "options": [
+              "They can leave their cars at home and ride from store to store.",
+              "They can deliver letters and packages.",
+              "They can inspect distant fields and barns.",
+              "It can minimise the amount of walking."
+            ],
+            "answer": "D",
+            "why": "The passage says people who cannot comfortably walk can minimise their walking while still going places."
+          },
+          {
+            "n": 18,
+            "text": "Why have people been slow to accept the Segway?",
+            "options": [
+              "It wastes too much money.",
+              "People have various kinds of fears.",
+              "It is too hard to manage.",
+              "People do not want to replace existing vehicles."
+            ],
+            "answer": "B",
+            "why": "The passage lists fears about ridicule, losing control, injury and using sidewalks."
+          },
+          {
+            "n": 19,
+            "text": "What did Dean Kamen mean by saying that people’s mind-set changes very slowly?",
+            "options": [
+              "People cannot accept innovation immediately.",
+              "Cyclists cannot accept other vehicles.",
+              "People cannot get accustomed to new transport because of fear.",
+              "People’s ideas and attitudes cannot be changed quickly."
+            ],
+            "answer": "D",
+            "why": "Mind-set refers to the ideas and attitudes with which a person approaches a situation."
+          }
+        ]
+      },
+      {
+        "type": "sumfill",
+        "instr": "Complete the sentences. Choose <b>NO MORE THAN THREE WORDS</b> from the passage for each answer.",
+        "text": "Although the Segway uses modern technology, it has a very [[20]] appearance. It has no [[21]], but it has a [[22]] with wide rubber wheels. It is powered by [[23]]. Potential users include [[24]], mail carriers, farmers and security guards. It can also help people who experience difficulties because of their [[25]]. The main reason for its limited acceptance is an inherent [[26]] of new things. The inventor says people’s [[27]] changes slowly.",
+        "qs": [
+          {
+            "n": 20,
+            "accept": [
+              "ordinary"
+            ],
+            "show": "ordinary",
+            "why": "The passage says the Segway looks very ordinary."
+          },
+          {
+            "n": 21,
+            "accept": [
+              "steering wheel"
+            ],
+            "show": "steering wheel",
+            "why": "The Segway has no steering wheel."
+          },
+          {
+            "n": 22,
+            "accept": [
+              "platform"
+            ],
+            "show": "platform",
+            "why": "The framework consists of a platform."
+          },
+          {
+            "n": 23,
+            "accept": [
+              "batteries"
+            ],
+            "show": "batteries",
+            "why": "The Segway is powered by batteries."
+          },
+          {
+            "n": 24,
+            "accept": [
+              "police officers"
+            ],
+            "show": "police officers",
+            "why": "Police officers are given as an example of potential users."
+          },
+          {
+            "n": 25,
+            "accept": [
+              "age, injury",
+              "injury, age",
+              "age injury",
+              "injury age"
+            ],
+            "show": "age, injury",
+            "why": "The passage mentions age, illness or injury. The supplied answer key gives age and injury."
+          },
+          {
+            "n": 26,
+            "accept": [
+              "fear"
+            ],
+            "show": "fear",
+            "why": "The passage identifies an inherent fear of doing something new."
+          },
+          {
+            "n": 27,
+            "accept": [
+              "mind-set",
+              "mindset"
+            ],
+            "show": "mind-set",
+            "why": "The inventor says people’s mind-set changes very slowly."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Meaning of Volunteering",
+    "range": [
+      28,
+      40
+    ],
+    "passage": [
+      [
+        "A",
+        "Volunteering, as some people consider mistakenly is a plethora of people from all walks of life as well as activities, but data from the other side of the world suggest otherwise. For example, a survey on who participated in volunteering by the Office for National Statistics (ONS) in the United Kingdom (UK) showed that people in higher income households are more likely than others to volunteer. In England and Wales, 57% of adults with gross annual household incomes of ?75.000 or more, have volunteered formally in the 12 months prior to the survey date. They were almost twice more likely to have done so than those living in households with as annual income under ?10.000."
+      ],
+      [
+        "B",
+        "As well as having high household incomes, volunteers also tend to have higher academic qualifications, be in higher socio-economic groups and be in employment. Among people with a degree or postgraduate qualification, 79 per cent had volunteered informally and 57 per cent had volunteered formally in the previous 12 months. For people with no qualifications the corresponding proportions were 52 per cent and 23 per cent at all. However, voluntary work is certainly not the exclusive preserve of the rich. Does the answer not lie perhaps in the fact that the rich tend to have money to allow them the time to be become involved in voluntary work compared to less well-off people?"
+      ],
+      [
+        "C",
+        "A breakdown in the year 2000 of the range of volunteering activities taken from The Australia Bureau of Statistics gives an idea of the scale of activities in which people are typically involved. Eleven sectors are given ranging from Community and Welfare, which accounted for just over a quarter of the total hours volunteered in Australia, to Law/Justice/Politics with 1.2 percent at the other and of the scale. Other fields included Sport/ Recreation, religious activities and education, following at 21.1 per cent, 16.9 and 14.3 per cent of the total hours. The data here also seem to point to a cohort of volunteers with expertise and experience."
+      ],
+      [
+        "D",
+        "The knock-on effect of volunteering on the lives of individuals can be profound. Voluntary work helps foster independence and imparts the ability to deal with different situations, often simultaneously, thus teaching people how to work their way through different systems. It therefore brings people into touch with the real world; and, hence, equips them for the future."
+      ],
+      [
+        "E",
+        "Initially, young adults in their late teens might not seem to have the expertise or knowledge to impart to others that say a teacher or agriculturalist or nurse would have, but they do have many skills that can help others. And in the absence of any particular talent, their energy and enthusiasm can be harnessed for the benefit of their fellow human beings, and ultimately themselves. From all this, the gain to any community no matter how many volunteers are involved is immeasurable."
+      ],
+      [
+        "F",
+        "Employers will generally look favourably on people who have shown an ability to work as part of a team. It demonstrates a willingness to learn and an independent spirit, which would be desirable qualities in any employee. So to satisfy employers’ demands for experience when applying for work, volunteering can act as a means of gaining experience that might otherwise elude would-be workers and can ultimately lead to paid employment and the desired field."
+      ],
+      [
+        "G",
+        "But what are the prerequisites for becoming a volunteer? One might immediately think of attributes like kindness, selflessness, strength of character, ability to deal with others, determination, adaptability and flexibility and a capacity to comprehend the ways of other people. While offering oneself selflessly, working as a volunteer makes further demands on the individual. It requires a strength of will, a sense of moral responsibility for one’s fellow human beings, and an ability to fit into the ethos of an organisation. But it also requires something which in no way detracts from valuable work done by volunteers and which may seem at first glance both contradictory and surprising: self-interest."
+      ],
+      [
+        "H",
+        "Organisations involved in any voluntary work have to be realistic about this. If someone, whatever the age is going to volunteer and devote their time without money, they do need to receive something from it for themselves. People who are unemployed can use volunteer work as a stepping-stone to employment or as a means of finding out whether they really like the field the plan to enter or as a way to help them find themselves."
+      ],
+      [
+        "I",
+        "It is tempting to use some form of community work as an alternative to national service or as punishment for petty criminals by making the latter for example clean up parks, wash away graffiti, work with victims of their own or other people. Those may be acceptable, but it does not constitute volunteer work, two cardinal rules of which are the willingness to volunteer without coercion and working unpaid."
+      ]
+    ],
+    "groups": [
+      {
+        "type": "select",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        "instr": "Which paragraph contains the following information? Choose the correct letter, A–I.",
+        "qs": [
+          {
+            "n": 28,
+            "text": "A description of what does not satisfy the criteria for volunteer work.",
+            "answer": "I",
+            "why": "Paragraph I explains that coerced or paid community work is not volunteering."
+          },
+          {
+            "n": 29,
+            "text": "The impact of voluntary work on the development of individuals.",
+            "answer": "D",
+            "why": "Paragraph D describes how volunteering fosters independence and equips people for the future."
+          },
+          {
+            "n": 30,
+            "text": "The requirement for both selflessness and self-interest in volunteers.",
+            "answer": "G",
+            "why": "Paragraph G discusses selflessness and the surprising requirement of self-interest."
+          },
+          {
+            "n": 31,
+            "text": "Various areas in which people volunteer.",
+            "answer": "C",
+            "why": "Paragraph C lists sectors and activities in which people volunteer."
+          },
+          {
+            "n": 32,
+            "text": "The benefit of voluntary work for the young.",
+            "answer": "E",
+            "why": "Paragraph E explains how young adults can contribute through their skills, energy and enthusiasm."
+          },
+          {
+            "n": 33,
+            "text": "A mistaken view of volunteering.",
+            "answer": "A",
+            "why": "Paragraph A challenges the mistaken idea that volunteering involves all kinds of people equally."
+          }
+        ]
+      },
+      {
+        "type": "mcq",
+        "instr": "Choose the correct letter, A, B, C or D.",
+        "qs": [
+          {
+            "n": 34,
+            "text": "The ONS survey was conducted to find out",
+            "options": [
+              "why people undertook volunteering.",
+              "how many people participated in volunteering.",
+              "how many rich people did volunteer work.",
+              "which people were involved in volunteering."
+            ],
+            "answer": "D",
+            "why": "The survey reports which groups of people were more likely to volunteer."
+          },
+          {
+            "n": 35,
+            "text": "The ONS survey found that people with university qualifications were",
+            "options": [
+              "as likely to volunteer as those with no qualifications.",
+              "more likely to volunteer than those with no qualifications.",
+              "less likely to volunteer than those with no qualifications.",
+              "the only group likely to do formal volunteer work."
+            ],
+            "answer": "B",
+            "why": "The figures show higher rates of formal and informal volunteering among degree holders."
+          },
+          {
+            "n": 36,
+            "text": "It is suggested that rich people volunteer as a result of having",
+            "options": [
+              "clearer goals.",
+              "fewer children.",
+              "more spare time.",
+              "greater guilt."
+            ],
+            "answer": "C",
+            "why": "Paragraph B suggests wealth may allow people more time to take part in voluntary work."
+          },
+          {
+            "n": 37,
+            "text": "Volunteer work benefits people by teaching them how to",
+            "options": [
+              "function in systems.",
+              "communicate clearly.",
+              "deal with failure.",
+              "overcome shyness."
+            ],
+            "answer": "A",
+            "why": "Paragraph D says volunteering teaches people to work their way through different systems."
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "listTitle": "List of sentence endings",
+        "list": [
+          [
+            "A",
+            "consider workers with volunteer work experience an asset."
+          ],
+          [
+            "B",
+            "gain a very well-paid job."
+          ],
+          [
+            "C",
+            "gain access to a job in a field of interest."
+          ],
+          [
+            "D",
+            "benefit most from volunteer work."
+          ],
+          [
+            "E",
+            "understand how people behave."
+          ],
+          [
+            "F",
+            "want much younger workers."
+          ]
+        ],
+        "instr": "Complete each sentence with the correct ending, A–F.",
+        "qs": [
+          {
+            "n": 38,
+            "text": "One of the requirements of being a volunteer is being able to",
+            "answer": "E",
+            "why": "Paragraph G says volunteers need the capacity to comprehend the ways of other people."
+          },
+          {
+            "n": 39,
+            "text": "Volunteering can be used as a way for unemployed people to",
+            "answer": "C",
+            "why": "Paragraph H says volunteering can help people find out whether they like the field they plan to enter."
+          },
+          {
+            "n": 40,
+            "text": "Employers in general tend to",
+            "answer": "A",
+            "why": "Paragraph F says employers look favourably on people with volunteering experience."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const ALL = PARTS.flatMap((p, pi) => p.groups.flatMap(g => g.qs.map(q => Object.assign({}, q, { type: g.type, part: pi, group: g }))));
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[.,;:!?"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(q, given) {
+  const g = norm(given);
+  if (!g) return false;
+  if (q.type === 'fill' || q.type === 'sumfill') return q.accept.some(a => norm(a) === g);
+  return norm(q.answer) === g;
+}
+function shownAnswer(q) {
+  if (q.type === 'fill' || q.type === 'sumfill') return q.show;
+  if (q.type === 'mcq') return q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)];
+  if ((q.type === 'select' || q.type === 'summary') && q.group.list) { const hit = q.group.list.find(x => x[0] === q.answer); return q.answer + '. ' + (hit ? hit[1] : ''); }
+  return q.answer;
+}
+function bandFor(raw, total) {
+  const s = Math.round(raw / total * 40);
+  const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (const [min, b] of t) if (s >= min) return b;
+  return 2;
+}
+function gradeAll(answers) {
+  return ALL.map(q => {
+    const given = answers[q.n] || '';
+    const state = !norm(given) ? 'blank' : (isCorrect(q, given) ? 'ok' : 'bad');
+    return { n: q.n, state, part: q.part };
+  });
+}
+//#core-end
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(kid => { if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid)); });
+    }
+    return e;
+  }
+
+  const answers = {};
+  const DND = [], DNDOF = {};
+  let reviewing = false, confirmBlank = false, activePart = 0;
+  const TOTAL = ALL.length;
+  const paneP = $('#paneP'), paneQ = $('#paneQ'), qParts = $('#qparts');
+  const passBodies = [], passOrig = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* passages */
+  PARTS.forEach((p, pi) => {
+    const body = h('div', { class: 'pbody' });
+    p.passage.forEach(([id, text]) => {
+  const para = h('div', {
+    class: pi < 2 ? 'para no-label' : 'para',
+    id: 'p' + pi + id
+  });
+
+  if (pi === 2) {
+    para.append(h('span', { class: 'pl', text: id }));
+  }
+
+  para.append(h('p', { text }));
+  body.append(para);
+});
+    paneP.append(h('div', { class: 'ppart', id: 'pass' + pi, hidden: pi !== 0 },
+      h('h2', { text: p.title }),
+      h('p', { class: 'sub', text: 'You should spend about 20 minutes on Questions ' + p.range[0] + '–' + p.range[1] + ', which are based on Reading Passage ' + (pi + 1) + ' below.' }),
+      body));
+    passBodies[pi] = body; passOrig[pi] = body.innerHTML;
+  });
+
+  /* questions */
+  function setAnswer(n, v) {
+    answers[n] = v; confirmBlank = false;
+    $('#submit').textContent = 'Submit test';
+    refreshProgress();
+  }
+  PARTS.forEach((p, pi) => {
+    const wrap = h('div', { class: 'qpart', id: 'qp' + pi, hidden: pi !== 0 });
+    p.groups.forEach(g => {
+      const nums = g.qs.map(q => q.n);
+      const dk = (g.type === 'select' && g.list && /heading/i.test(g.listTitle || '')) ? 'head' : (g.type === 'summary' && g.list ? 'word' : null);
+      let gid = -1;
+      if (dk) { gid = DND.length; DND.push({ kind: dk, pi, list: g.list, qs: nums.slice() }); nums.forEach(n => { DNDOF[n] = gid; }); }
+      const sec = h('section', { class: 'group' },
+        h('h3', { text: nums.length > 1 ? 'Questions ' + nums[0] + '–' + nums[nums.length - 1] : 'Question ' + nums[0] }),
+        h('p', { class: 'instr', html: g.instr }));
+      if (dk) {
+        sec.append(h('div', { class: 'lst dnd-list', 'data-kind': dk }, h('b', { text: g.listTitle || 'List of Headings' }),
+          h('p', { class: 'dhint', text: dk === 'head' ? 'Drag a heading onto a paragraph, or click a heading and then a box.' : 'Drag a word into a gap in the summary, or click a word and then a gap.' }),
+          h('div', { class: 'hitems' }, g.list.map(([v, t]) => h('div', { class: 'hitem', role: 'button', tabindex: '0', 'aria-pressed': 'false', 'data-g': String(gid), 'data-v': v }, h('span', { class: 'rn', text: v }), h('span', { text: t }))))));
+      } else if (g.list) {
+        sec.append(h('div', { class: 'lst' }, h('b', { text: g.listTitle || 'List of Headings' }),
+          g.list.map(([v, t]) => h('div', { class: 'li' }, h('span', { class: 'rn', text: v }), h('span', { text: t })))));
+      }
+      if (g.example) sec.append(h('div', { class: 'ex' }, h('span', { text: g.example.text }), h('b', { text: g.example.value }), h('em', { text: '(example)' })));
+      if (g.type === 'summary' || g.type === 'sumfill') {
+        const mkPara = (seg, cls) => { const para = h('p', { class: cls || 'sumtext' });
+        seg.split(/\[\[(\d+)\]\]/).forEach((chunk, i) => {
+          if (i % 2 === 0) { if (chunk) para.append(chunk); return; }
+          const bn = +chunk;
+          const bsel = g.type === 'sumfill' ? h('input', { class: 'fill', type: 'text', id: 'q' + bn, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + bn, oninput: (e) => setAnswer(bn, e.target.value) }) : h('select', { class: 'sel', id: 'q' + bn, 'aria-label': 'Answer for question ' + bn, onchange: (e) => setAnswer(bn, e.target.value) },
+            h('option', { value: '', text: 'Choose' }),
+            g.values.map(v => h('option', { value: v, text: v + '. ' + ((g.list.find(x => x[0] === v) || [])[1] || '') })));
+          para.append(h('span', { class: 'blank' + (dk === 'word' ? ' dnd' : ''), id: 'blank' + bn }, h('b', { class: 'qn', text: String(bn) }), bsel, dk === 'word' ? h('span', { class: 'slot', id: 'slot' + bn, 'data-n': String(bn), role: 'button', tabindex: '0', 'aria-label': 'Gap ' + bn }) : null));
+        }); return para; };
+        const paras = g.rows ? null : g.text.split('\n\n').map(seg => mkPara(seg));
+        const tbl = g.rows ? h('div', { class: 'tblwrap' }, h('table', { class: 'qtbl' }, h('thead', {}, h('tr', {}, g.cols.map(c => h('th', { text: c })))), h('tbody', {}, g.rows.map(r => h('tr', {}, r.map(c => h('td', {}, mkPara(c, 'celltext')))))))) : null;
+        sec.append(h('div', { class: 'sumbox' }, g.heading ? h('p', { class: 'sumhead', text: g.heading }) : null, g.rows ? tbl : paras));
+      }
+      if (g.type === 'select' && g.list && !dk && !g.inline && g.values.length <= 8) {
+        const grid = h('div', { class: 'mgrid', style: '--cols:' + g.values.length });
+        grid.append(h('div', { class: 'mrow mhead' }, h('span'), g.values.map(v => h('b', { text: v }))));
+        g.qs.forEach(q => {
+          grid.append(h('div', { class: 'q mrow', id: 'item' + q.n, 'data-n': q.n, role: 'radiogroup', 'aria-label': 'Question ' + q.n },
+            h('div', { class: 'mtxt' }, h('span', { class: 'mnum', text: String(q.n) }), q.text),
+            g.values.map(v => h('label', { class: 'mcell', 'data-v': v }, h('input', { type: 'radio', name: 'q' + q.n, value: v, id: 'q' + q.n + '_' + v, 'aria-label': v, onchange: () => setAnswer(q.n, v) }), h('i'))),
+            h('div', { class: 'fb' })));
+        });
+        sec.append(grid); wrap.append(sec); return;
+      }
+      g.qs.forEach(q => {
+        if (g.type === 'summary' || g.type === 'sumfill') {
+          sec.append(h('div', { class: 'q sumrev', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), h('div', { class: 'qbody' }, h('p', { class: 'stem', text: 'Blank ' + q.n })), h('div', { class: 'fb' })));
+          return;
+        }
+        const body = h('div', { class: 'qbody' });
+        if (g.type === 'radio') {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          g.opts.forEach(o => {
+            opts.append(h('label', { class: 'opt', 'data-v': o },
+              h('input', { type: 'radio', name: 'q' + q.n, value: o, id: 'q' + q.n + '_' + o.replace(' ', ''), onchange: () => setAnswer(q.n, o) }),
+              h('span', { text: o })));
+          });
+          body.append(opts);
+        } else if (g.type === 'fill') {
+          const parts = q.text.split('___');
+          const input = h('input', { class: 'fill', type: 'text', id: 'q' + q.n, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + q.n, oninput: (e) => setAnswer(q.n, e.target.value) });
+          if (parts.length === 1) { input.style.display = 'block'; input.style.marginTop = '8px'; body.append(h('p', { class: 'stem', text: q.text }), input); }
+          else body.append(h('p', { class: 'stem' }, parts[0], input, parts[1]));
+        } else if (g.type === 'select') {
+          const sel = h('select', { class: 'sel', id: 'q' + q.n, 'aria-label': 'Answer for question ' + q.n, onchange: (e) => setAnswer(q.n, e.target.value) },
+            h('option', { value: '', text: 'Choose' }), g.values.map(v => h('option', { value: v, text: v })));
+          if (g.inline) body.append(h('p', { class: 'stem inline' }, q.text, sel));
+          else body.append(h('p', { class: 'stem', text: q.text }), sel);
+        } else {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          q.options.forEach((t, i) => {
+            const L = 'ABCD'[i];
+            opts.append(h('label', { class: 'opt', 'data-v': L },
+              h('input', { type: 'radio', name: 'q' + q.n, value: L, id: 'q' + q.n + '_' + L, onchange: () => setAnswer(q.n, L) }),
+              h('span', { class: 'ol', text: L }), h('span', { text: t })));
+          });
+          body.append(opts);
+        }
+        sec.append(h('div', { class: 'q' + (dk === 'head' ? ' dndrow' : ''), id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), body, h('div', { class: 'fb' })));
+      });
+      wrap.append(sec);
+    });
+    qParts.append(wrap);
+  });
+
+
+  /* drag and drop: zones in the passage for headings, gaps in the summary for word lists */
+  DND.forEach((d, gid) => {
+    if (d.kind !== 'head') return;
+    d.qs.forEach(n => {
+      const q = ALL.find(x => x.n === n);
+      const letter = String(q.text || '').replace(/^\s*Paragraph\s+/i, '').trim();
+      const target = document.getElementById('p' + d.pi + letter);
+      if (target) target.before(h('div', { class: 'hzone', id: 'zone' + n, 'data-n': String(n), role: 'button', tabindex: '0', 'aria-label': 'Heading box for question ' + n }));
+    });
+    passOrig[d.pi] = passBodies[d.pi].innerHTML;
+  });
+  let selVal = null, drag = null, suppress = false, dragTimer = null, lastPt = { x: 0, y: 0 };
+  const slotEl = (n) => document.getElementById(DND[DNDOF[n]].kind === 'head' ? 'zone' + n : 'slot' + n);
+  function putDnd(gid, n, v) {
+    if (reviewing) return;
+    const d = DND[gid];
+    if (v) d.qs.forEach(m => { if (m !== n && answers[m] === v) { const o = document.getElementById('q' + m); if (o) o.value = ''; answers[m] = ''; } });
+    const sel = document.getElementById('q' + n); if (sel) sel.value = v || '';
+    setAnswer(n, v || '');
+    paintDnd();
+  }
+  function paintDnd() {
+    DND.forEach((d, gid) => {
+      const used = {}; d.qs.forEach(n => { if (answers[n]) used[answers[n]] = true; });
+      document.querySelectorAll('.hitem[data-g="' + gid + '"]').forEach(it => {
+        const v = it.getAttribute('data-v'), picked = !!selVal && selVal.gid === gid && selVal.v === v;
+        it.classList.toggle('used', !!used[v]); it.classList.toggle('picked', picked); it.setAttribute('aria-pressed', String(picked));
+      });
+      d.qs.forEach(n => {
+        const el = slotEl(n); if (!el) return;
+        const v = answers[n], label = v ? ((d.list.find(x => x[0] === v) || [v, ''])[1]) : '';
+        el.classList.toggle('filled', !!v); el.textContent = '';
+        if (d.kind === 'head') {
+          el.append(h('span', { class: 'zn', text: String(n) }));
+          if (v) { el.append(h('span', { class: 'zr', text: v }), h('span', { class: 'zt', text: label })); if (!reviewing) el.append(h('span', { class: 'zx', 'aria-label': 'Remove heading', text: '×' })); }
+          else el.append(h('span', { class: 'zt ph', text: 'Drop heading here' }));
+        } else {
+          el.append(v ? h('span', { class: 'sv' }, h('i', { text: v + '.' }), label) : h('span', { class: 'sph', text: 'drop here' }));
+        }
+      });
+    });
+  }
+  function dropTarget(x, y, gid) {
+    const t = document.elementFromPoint(x, y); const z = t && t.closest('.hzone, .slot');
+    return z && DNDOF[+z.getAttribute('data-n')] === gid ? z : null;
+  }
+  function endDrag() {
+    if (dragTimer) { clearInterval(dragTimer); dragTimer = null; }
+    if (drag && drag.ghost) drag.ghost.remove();
+    document.body.classList.remove('dragging');
+    document.querySelectorAll('.over, .dragging').forEach(e => e.classList.remove('over', 'dragging'));
+    drag = null;
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (reviewing || (e.button !== undefined && e.button > 0)) return;
+    const it = e.target.closest('.hitem, .hzone.filled, .slot.filled'); if (!it || e.target.closest('.zx')) return;
+    let gid, v, from = null;
+    if (it.classList.contains('hitem')) { gid = +it.getAttribute('data-g'); v = it.getAttribute('data-v'); }
+    else { const n = +it.getAttribute('data-n'); gid = DNDOF[n]; v = answers[n]; from = n; }
+    drag = { gid, v, from, x: e.clientX, y: e.clientY, ghost: null, el: it, moved: false };
+    lastPt = { x: e.clientX, y: e.clientY };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    lastPt = { x: e.clientX, y: e.clientY };
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      drag.moved = true; hidePop();
+      const d = DND[drag.gid], label = (d.list.find(x => x[0] === drag.v) || [drag.v, ''])[1];
+      drag.ghost = h('div', { class: 'ghost' }, h('b', { text: drag.v + '  ' }), label); document.body.append(drag.ghost);
+      document.body.classList.add('dragging'); drag.el.classList.add('dragging');
+      dragTimer = setInterval(() => {
+        const t = document.elementFromPoint(lastPt.x, lastPt.y), pane = t && t.closest('.pane, main'); if (!pane) return;
+        const r = pane.getBoundingClientRect();
+        if (lastPt.y < r.top + 50) pane.scrollTop -= 14; else if (lastPt.y > r.bottom - 50) pane.scrollTop += 14;
+      }, 30);
+    }
+    e.preventDefault();
+    drag.ghost.style.left = (e.clientX + 10) + 'px'; drag.ghost.style.top = (e.clientY + 10) + 'px';
+    document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+    const z = dropTarget(e.clientX, e.clientY, drag.gid); if (z) z.classList.add('over');
+  }, { passive: false });
+  function finishDrag(e, cancelled) {
+    if (!drag) return;
+    const moved = drag.moved, g = drag;
+    if (moved && !cancelled) {
+      const z = dropTarget(e.clientX, e.clientY, g.gid);
+      if (z) putDnd(g.gid, +z.getAttribute('data-n'), g.v);
+      else if (g.from !== null) putDnd(g.gid, g.from, '');
+      suppress = true; setTimeout(() => { suppress = false; }, 0);
+    }
+    endDrag();
+  }
+  document.addEventListener('pointerup', (e) => finishDrag(e, false));
+  document.addEventListener('pointercancel', (e) => finishDrag(e, true));
+  document.addEventListener('click', (e) => {
+    if (suppress || reviewing) return;
+    const x = e.target.closest('.zx');
+    if (x) { const z = x.closest('.hzone'); putDnd(DNDOF[+z.getAttribute('data-n')], +z.getAttribute('data-n'), ''); return; }
+    const it = e.target.closest('.hitem');
+    if (it) {
+      const gid = +it.getAttribute('data-g'), v = it.getAttribute('data-v');
+      selVal = (selVal && selVal.gid === gid && selVal.v === v) ? null : { gid, v }; paintDnd(); return;
+    }
+    const z = e.target.closest('.hzone, .slot');
+    if (z) {
+      const n = +z.getAttribute('data-n'), gid = DNDOF[n];
+      if (selVal && selVal.gid === gid) { putDnd(gid, n, selVal.v); selVal = null; paintDnd(); }
+      else if (answers[n]) putDnd(gid, n, '');
+      return;
+    }
+    if (selVal) { selVal = null; paintDnd(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.hitem, .hzone, .slot')) { e.preventDefault(); e.target.click(); }
+  });
+  paintDnd();
+
+  /* tabs and navigator */
+  const tabs = [], groups = [], chips = {};
+  PARTS.forEach((p, pi) => {
+    const tab = h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': pi === 0 ? 'true' : 'false', onclick: () => showPart(pi) },
+      'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) }));
+    tabs.push(tab); $('#tabs').append(tab);
+    const grp = h('div', { class: 'ngroup' + (pi === 0 ? ' active' : '') }, h('button', { class: 'plabel', type: 'button', onclick: () => showPart(pi) }, 'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) })));
+    ALL.filter(q => q.part === pi).forEach(q => {
+      const c = h('button', { class: 'chip', type: 'button', text: String(q.n), 'aria-label': 'Go to question ' + q.n,
+        onclick: () => {
+          showPart(pi);
+          const el = (DNDOF[q.n] !== undefined ? slotEl(q.n) : null) || $('#blank' + q.n) || $('#item' + q.n);
+          el.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+          const f = el.querySelector('input, select'); if (f) f.focus({ preventScroll: true });
+        } });
+      chips[q.n] = c; grp.append(c);
+    });
+    groups.push(grp); $('#nav').append(grp);
+  });
+
+  function showPart(i) {
+    activePart = i;
+    PARTS.forEach((p, pi) => {
+      $('#pass' + pi).hidden = pi !== i; $('#qp' + pi).hidden = pi !== i;
+      tabs[pi].setAttribute('aria-selected', String(pi === i));
+      groups[pi].classList.toggle('active', pi === i);
+    });
+    paneP.scrollTop = 0; paneQ.scrollTop = 0; $('#main').scrollTop = 0;
+    hidePop();
+  }
+
+  function partTotal(pi) { return PARTS[pi].range[1] - PARTS[pi].range[0] + 1; }
+  function refreshProgress() {
+    let done = 0; const per = PARTS.map(() => 0);
+    ALL.forEach(q => {
+      const has = norm(answers[q.n]) !== '';
+      if (has) { done++; per[q.part]++; }
+      if (!reviewing) chips[q.n].className = 'chip' + (has ? ' done' : '');
+    });
+    if (!reviewing) tabs.forEach((t, pi) => { const tx = per[pi] + '/' + partTotal(pi); t.querySelector('small').textContent = tx; groups[pi].querySelector('.plabel small').textContent = tx; });
+    $('#count').textContent = done + ' of ' + TOTAL + ' answered';
+    return done;
+  }
+
+  /* timer */
+  const LIMIT = 60 * 60;
+  let remaining = LIMIT, tick = null, started = false;
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function paintTimer() {
+    const t = $('#timer'); t.textContent = fmt(remaining);
+    t.classList.toggle('low', remaining <= 600 && started && !reviewing);
+  }
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  function setTimerIcon(running) {
+    const b = $('#timerBtn');
+    b.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    const label = running ? 'Pause timer' : (started ? 'Resume timer' : 'Start timer');
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function runTimer() {
+    stopTimer(); started = true;
+    tick = setInterval(() => {
+      remaining = Math.max(0, remaining - 1); paintTimer();
+      if (remaining === 0) { stopTimer(); submit(true); }
+    }, 1000);
+    setTimerIcon(true);
+  }
+  $('#timerBtn').addEventListener('click', () => {
+    if (reviewing) return;
+    if (tick) { stopTimer(); setTimerIcon(false); } else { runTimer(); }
+  });
+  paintTimer();
+
+  /* highlighter: select words in the passage, then pick Highlight or Clear from the popup */
+  const pop = h('div', { class: 'pop', id: 'pop', role: 'toolbar', 'aria-label': 'Text options', hidden: true },
+    h('button', { type: 'button', id: 'popHl' }, h('span', { class: 'sw' }), 'Highlight'),
+    h('button', { type: 'button', id: 'popClr' }, h('span', { class: 'x', 'aria-hidden': 'true', text: '✕' }), 'Clear'));
+  document.body.append(pop);
+  let lastRange = null, popTimer = null;
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  function hidePop() { pop.hidden = true; lastRange = null; }
+  function inSelectable(node) {
+    const el = node.nodeType === 1 ? node : node.parentNode;
+    return paneP.contains(el) || (paneQ.contains(el) && !el.closest('.result'));
+  }
+  function passageSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const r = sel.getRangeAt(0);
+    if (!inSelectable(r.commonAncestorContainer)) return null;
+    if (!r.toString().trim()) return null;
+    return r;
+  }
+  function placePop(r) {
+    const rect = r.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth, ht = pop.offsetHeight;
+    let top = coarse.matches ? rect.bottom + 14 : rect.top - ht - 8;
+    if (top < 8) top = rect.bottom + 8;
+    if (top + ht > window.innerHeight - 8) top = Math.max(8, rect.top - ht - 8);
+    let left = rect.left + rect.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function refreshPop() {
+    if (reviewing) { hidePop(); return; }
+    const r = passageSelection();
+    if (!r) { if (!pop.contains(document.activeElement)) hidePop(); return; }
+    lastRange = r.cloneRange();
+    placePop(r);
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(popTimer); popTimer = setTimeout(refreshPop, 140); });
+  window.addEventListener('scroll', () => { if (!pop.hidden) { const r = passageSelection() || lastRange; if (r) placePop(r); } }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden && lastRange) placePop(lastRange); });
+  pop.addEventListener('mousedown', (e) => e.preventDefault());
+
+  function passageTextNodes(range) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out = []; let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const par = n.parentNode;
+      if (par.closest('mark.hl')) continue;
+      const okPassage = par.closest('.para p');
+      const okQuestion = par.closest('#paneQ .group') && !par.closest('.qn, .fb, select, option, button');
+      if (!okPassage && !okQuestion) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function highlightRange(range) {
+    passageTextNodes(range).forEach(node => {
+      let s = 0, e = node.nodeValue.length;
+      if (node === range.startContainer) s = range.startOffset;
+      if (node === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const r = document.createRange(); r.setStart(node, s); r.setEnd(node, e);
+      const m = document.createElement('mark'); m.className = 'hl';
+      r.surroundContents(m);
+    });
+  }
+  function clearRange(range) {
+    document.querySelectorAll('#paneP mark.hl, #paneQ mark.hl').forEach(m => {
+      if (!range.intersectsNode(m)) return;
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+  }
+  function act(fn) {
+    const r = passageSelection() || lastRange;
+    if (r) { try { fn(r.cloneRange()); } catch (e) { /* selection no longer valid */ } }
+    const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    hidePop();
+  }
+  $('#popHl').addEventListener('click', () => act(highlightRange));
+  $('#popClr').addEventListener('click', () => act(clearRange));
+
+  /* text size */
+  function size(d) {
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--pfs'), 10) || 18;
+    document.documentElement.style.setProperty('--pfs', Math.min(28, Math.max(14, cur + 2 * d)) + 'px');
+  }
+  $('#smaller').addEventListener('click', () => size(-1));
+  $('#larger').addEventListener('click', () => size(1));
+
+  /* submit and review */
+  function submit(force) {
+    if (reviewing) return;
+    const done = refreshProgress();
+    if (!force && done < TOTAL && !confirmBlank) {
+      confirmBlank = true;
+      $('#submit').textContent = 'Submit with ' + (TOTAL - done) + ' blank';
+      return;
+    }
+    stopTimer(); reviewing = true; hidePop();
+    const res = gradeAll(answers);
+    let right = 0; const perPart = PARTS.map(() => 0);
+    res.forEach(r => {
+      const q = ALL.find(x => x.n === r.n);
+      if (r.state === 'ok') { right++; perPart[q.part]++; }
+      const item = $('#item' + r.n);
+      item.setAttribute('data-state', r.state);
+      const blankEl = $('#blank' + r.n);
+      if (DNDOF[r.n] !== undefined) { const zz = slotEl(r.n); if (zz) zz.setAttribute('data-state', r.state); }
+      if (blankEl) { blankEl.setAttribute('data-state', r.state); blankEl.querySelectorAll('select, input').forEach(i => { i.disabled = true; }); }
+      chips[r.n].className = 'chip ' + (r.state === 'ok' ? 'ok' : 'bad');
+      const fb = item.querySelector('.fb'); fb.textContent = '';
+      const mine = answers[q.n];
+      const head = r.state === 'ok' ? 'Correct.' : (r.state === 'blank' ? 'No answer.' : 'Your answer: ' + mine + '.');
+      fb.append(h('span', { class: 'ans', text: head + (r.state === 'ok' ? '' : ' Correct answer: ' + shownAnswer(q)) }), h('span', { class: 'why', text: q.why }));
+      item.querySelectorAll('.opt').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('.mcell').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('input, select').forEach(i => { i.disabled = true; });
+    });
+    tabs.forEach((t, pi) => { const tx = perPart[pi] + '/' + partTotal(pi); t.querySelector('small').textContent = tx; groups[pi].querySelector('.plabel small').textContent = tx; });
+    const band = bandFor(right, TOTAL);
+    const used = started ? fmt(LIMIT - remaining) : '—';
+    const rs = $('#result'); rs.textContent = '';
+    rs.append(
+      h('div', { class: 'score' }, h('span', { class: 'big', text: right + '/' + TOTAL }), h('span', { class: 'band', text: 'Estimated band ' + band.toFixed(1) })),
+      h('p', { text: 'The band reads your raw score, scaled to 40 marks, against the usual Academic Reading table. Official conversion tables differ a little between test versions, so treat it as a guide. Use the Part tabs to review every question with its explanation.' }),
+      h('div', { class: 'rows' },
+        PARTS.map((p, pi) => h('div', {}, 'Part ' + (pi + 1), h('b', { text: perPart[pi] + ' of ' + partTotal(pi) }))),
+        h('div', {}, 'Time used', h('b', { text: used + ' of 60:00' }))));
+    document.body.classList.add('review'); paneQ.classList.add('review'); selVal = null; paintDnd();
+    $('#submit').hidden = true; $('#retry').hidden = false;
+    $('#timerBtn').disabled = true; paintTimer();
+    paneQ.scrollTop = 0; rs.scrollIntoView({ block: 'start' }); rs.focus({ preventScroll: true });
+  }
+  $('#submit').addEventListener('click', () => submit(false));
+
+  $('#retry').addEventListener('click', () => {
+    reviewing = false; confirmBlank = false; started = false; remaining = LIMIT; stopTimer();
+    Object.keys(answers).forEach(k => delete answers[k]);
+    paneQ.classList.remove('review'); document.body.classList.remove('review');
+    document.querySelectorAll('.q').forEach(it => { it.removeAttribute('data-state'); it.querySelector('.fb').textContent = ''; });
+    document.querySelectorAll('.blank').forEach(b => b.removeAttribute('data-state'));
+    selVal = null;
+    document.querySelectorAll('.opt, .mcell').forEach(o => o.classList.remove('is-answer', 'is-wrong'));
+    document.querySelectorAll('.q input, .q select, .blank select, .blank input').forEach(i => {
+      i.disabled = false;
+      if (i.type === 'radio') i.checked = false; else i.value = '';
+    });
+    passBodies.forEach((b, i) => { b.innerHTML = passOrig[i]; });
+    paneQ.querySelectorAll('mark.hl').forEach(m => { const par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+    $('#submit').hidden = false; $('#submit').textContent = 'Submit test'; $('#retry').hidden = true;
+    $('#timerBtn').disabled = false; setTimerIcon(false); hidePop();
+    paintDnd(); paintTimer(); refreshProgress(); showPart(0); window.scrollTo(0, 0);
+  });
+
+  /* full screen focus mode: Exit button and timer only. Starts the timer if it has not started. */
+  let usedFs = false;
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    hidePop();
+    if (on) {
+      if (!started && !reviewing && remaining > 0) runTimer();
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          usedFs = true;
+          const p = req.call(el);
+          if (p && p.catch) p.catch(() => { usedFs = false; });
+        } catch (e) { usedFs = false; }
+      }
+    } else {
+      usedFs = false;
+      if (inFs()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  $('#focusBtn').addEventListener('click', () => setFocus(true));
+  $('#exitBtn').addEventListener('click', () => setFocus(false));
+  function onFsChange() { if (usedFs && !inFs() && document.body.classList.contains('focus')) setFocus(false); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('focus')) setFocus(false); });
+
+  refreshProgress();
+})();
+</script>
+<footer style='text-align:center;color:#71808d;font-size:12px;padding:6px'>AIMS English · Academic Reading Practice · Test 8</footer></body>
+</html>

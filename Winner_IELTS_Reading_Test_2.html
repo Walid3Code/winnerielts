@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winner IELTS Reading Test 7</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* Layout: full Academic Reading paper. Part tabs under the header, passage left, questions right, 40-question navigator along the bottom. Stacks on phones. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #17222C;
+  --muted: #5B6B79;
+  --line: #D5DCE3;
+  --accent: #1D5C88;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --hl: #FFE58F;
+  --good: #1B7549;
+  --good-soft: #E0F2E8;
+  --bad: #B0352D;
+  --bad-soft: #FBE6E4;
+  --warn: #9A5A00;
+  --brand-a: #8A5800;
+  --brand-b: #D2A02F;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pfs: 18px;
+  --exam: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, select { font: inherit; color: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand { margin: 0; display: flex; align-items: baseline; gap: 12px; line-height: 1; }
+.brand .w { font: italic 700 38px/1.1 "Playfair Display", Georgia, "Times New Roman", serif; padding-right: 4px; color: var(--brand-a); background: linear-gradient(115deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .i { font: 600 15px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.rule { width: 64px; height: 2px; margin: 8px 0 7px; background: linear-gradient(90deg, var(--brand-a), transparent); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer { font: 500 22px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 5.2em; text-align: center; }
+.timer.low { color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 12px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+.btn:hover { border-color: var(--accent); }
+.btn.icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-within, .fill:focus-visible, .sel:focus-visible, .chip:focus-visible, .tab:focus-visible, .plabel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+.pop[hidden] { display: none; }
+.pop button { border: 0; background: transparent; color: var(--bg); padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.pop button:hover { background: rgba(127,127,127,.28); }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop .sw { width: 12px; height: 12px; border-radius: 3px; background: #FFE58F; }
+.pop .x { font-size: 15px; line-height: 1; opacity: .85; }
+
+/* full screen focus mode: only Exit and the timer stay in the top bar */
+.btn.fs { display: inline-flex; align-items: center; gap: 8px; }
+.btn.exit { display: none; align-items: center; gap: 8px; font-weight: 600; }
+body.focus header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+body.focus .brandbox, body.focus .tabs, body.focus #smaller, body.focus #larger, body.focus #timerBtn, body.focus #focusBtn { display: none; }
+body.focus .btn.exit { display: inline-flex; justify-self: start; }
+body.focus .tools { justify-self: center; }
+body.focus .app { padding-block: 8px; gap: 8px; }
+
+/* part tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; line-height: 1.2; }
+.tab small { font: 500 12px var(--mono); margin-left: 8px; opacity: .8; font-variant-numeric: tabular-nums; }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* panes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; }
+#paneQ { font-size: calc(var(--pfs) - 1px); }
+.pane { font-family: var(--exam); font-size: var(--pfs); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: auto; padding: 22px 26px; }
+.passage h2 { margin: 0 0 4px; font: 700 1.4em/1.25 var(--exam); text-wrap: balance; }
+.passage .sub { margin: 0 0 18px; color: var(--muted); font-size: .89em; font-style: italic; }
+.para { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 0 6px; margin-bottom: 14px; }
+.pl { font: 700 .95em/2.1 var(--exam); color: var(--accent); }
+.para p { margin: 0; font: 400 1em/1.7 var(--exam); max-width: 68ch; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 2px; }
+
+/* questions */
+.group { margin-bottom: 26px; }
+.group h3 { margin: 0 0 4px; font-size: 1.12em; font-weight: 700; }
+.instr { margin: 0 0 14px; color: var(--muted); font-size: .94em; max-width: 62ch; }
+.instr b { color: var(--ink); font-weight: 600; }
+.lst { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--bg); }
+.lst > b { display: block; margin-bottom: 4px; }
+.li { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 6px; }
+.rn { font-weight: 700; color: var(--accent); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; color: var(--muted); }
+.ex b { color: var(--ink); }
+.ex em { font-size: .82em; }
+.q { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 12px 10px; margin: 0 -10px; border-radius: 8px; }
+.qn { font: 700 1em/1.5 var(--exam); color: var(--accent); }
+.stem { margin: 0 0 8px; }
+.stem.inline { margin: 0; }
+.opts { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; cursor: pointer; }
+.opt:hover > span:not(.ol) { color: var(--accent); }
+.opt input { margin: 4px 0 0; accent-color: var(--accent); }
+.opt:has(input:checked) > span:not(.ol) { color: var(--accent); }
+.opt .ol { font: 700 1em/1.5 var(--exam); color: var(--muted); }
+.fill { font: inherit; width: 11em; max-width: 100%; padding: 3px 8px; border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 4px 4px 0 0; margin: 0 3px; }
+.sel { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 6.5em; max-width: 100%; margin-left: 8px; }
+.stem:not(.inline) + .sel { margin-left: 0; }
+.fb { grid-column: 2; margin-top: 8px; font-size: .94em; display: none; }
+.fb .ans { font-weight: 600; }
+.fb .why { color: var(--muted); display: block; margin-top: 2px; max-width: 62ch; }
+.review .fb { display: block; }
+.q[data-state="ok"] { background: var(--good-soft); }
+.q[data-state="bad"], .q[data-state="blank"] { background: var(--bad-soft); }
+.q[data-state="ok"] .qn { color: var(--good); }
+.q[data-state="bad"] .qn, .q[data-state="blank"] .qn { color: var(--bad); }
+.opt.is-answer > span:not(.ol) { color: var(--good); font-weight: 600; }
+.opt.is-wrong > span:not(.ol) { color: var(--bad); text-decoration: line-through; }
+.review .opt, .review .fill { pointer-events: none; }
+
+/* summary completion with a word list */
+.sumbox { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface); }
+.sumhead { margin: 0 0 6px; font-weight: 700; }
+.tblwrap { overflow-x: auto; }
+.qtbl { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.qtbl th, .qtbl td { border: 1px solid var(--line); padding: 8px 9px; overflow-wrap: anywhere; text-align: left; vertical-align: middle; }
+.qtbl th { background: var(--accent-soft); font-weight: 600; }
+.celltext { margin: 0; line-height: 2; }
+.celltext .blank { white-space: normal; }
+.celltext .blank .fill { width: 6.8em; }
+.sumtext { margin: 0; line-height: 2.2; max-width: 68ch; }
+.blank { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 3px; white-space: nowrap; }
+.blank .qn { font-size: .95em; }
+.blank .sel { margin-left: 0; min-width: 5.5em; padding: 2px 6px; }
+.blank[data-state="ok"] .sel { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .sel, .blank[data-state="blank"] .sel { border-color: var(--bad); background: var(--bad-soft); }
+.blank .fill { width: 9em; }
+.blank[data-state="ok"] .fill { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .fill, .blank[data-state="blank"] .fill { border-color: var(--bad); background: var(--bad-soft); }
+.q.sumrev { display: none; }
+.review .q.sumrev { display: grid; }
+
+/* result */
+.result { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; background: var(--bg); }
+.review .result { display: block; }
+.result .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 500 36px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.band { font-size: 1em; font-weight: 700; }
+.result p { margin: 8px 0 0; color: var(--muted); font-size: .82em; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.rows div { border-top: 1px solid var(--line); padding-top: 6px; font-size: .82em; color: var(--muted); }
+.rows b { display: block; font: 500 16px/1.4 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* footer navigator */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px; }
+.ngroup { flex: none; display: flex; align-items: center; gap: 6px; }
+.plabel { border: 0; background: none; font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 4px 2px; }
+.chip { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: 500 13px/1 var(--mono); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.chip.bad { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* matching grid: statements down the side, letters across the top */
+.mgrid { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; background: var(--surface); }
+.mgrid .mrow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 40px); align-items: stretch; border-top: 1px solid var(--line); }
+.mgrid .q.mrow { margin: 0; padding: 0; border-radius: 0; gap: 0; }
+.mgrid .mrow { gap: 0; }
+.mgrid .mhead { background: var(--bg); border-top: 0; padding: 10px 0; align-items: center; }
+.mgrid .mhead b { text-align: center; font-size: .9em; }
+.mtxt { padding: 12px; }
+.mnum { display: inline-block; border: 1.5px solid var(--ink); padding: 0 4px; margin-right: 6px; font: 600 .9em/1.4 var(--mono); }
+.mcell { position: relative; display: grid; place-items: center; min-height: 46px; border-left: 1px solid var(--line); cursor: pointer; }
+.mcell input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.mcell i { width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--surface); }
+.mcell input:checked + i { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+.mcell input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mcell.is-answer i { border-color: var(--good); background: radial-gradient(var(--good) 45%, transparent 50%); }
+.mcell.is-wrong i { border-color: var(--bad); background: radial-gradient(var(--bad) 45%, transparent 50%); }
+.mgrid .mrow .fb { grid-column: 1 / -1; padding: 0 12px 10px; }
+@media (max-width: 560px) { .mgrid .mrow { grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 34px); } }
+
+/* drag and drop: headings and word lists */
+.dnd-list .dhint { margin: 2px 0 10px; font-style: italic; font-size: .82em; color: var(--muted); }
+.hitem { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: center; gap: 0 6px; padding: 9px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dnd-list[data-kind="word"] .hitems { display: flex; flex-wrap: wrap; gap: 8px; }
+.dnd-list[data-kind="word"] .hitem { grid-template-columns: auto auto; gap: 0 8px; margin: 0; padding: 6px 12px; }
+.hitem:hover { border-color: var(--accent); }
+.hitem:focus-visible, .hzone:focus-visible, .slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hitem.picked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.hitem.used { opacity: .3; cursor: default; pointer-events: none; }
+.hitem.dragging, .hzone.dragging, .slot.dragging { opacity: .4; }
+.ghost { position: fixed; z-index: 1000; pointer-events: none; max-width: 320px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: .95em; }
+body.dragging, body.dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+.hzone { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 8px; margin: 14px 0 6px; border: 2px dashed var(--muted); border-radius: 6px; background: var(--surface); user-select: none; -webkit-user-select: none; font-size: 15px; }
+.hzone .zn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 3px; font: 600 15px/1 var(--mono); color: var(--ink); }
+.hzone .ph { font-style: italic; font-size: .82em; color: var(--muted); }
+.hzone.over, .slot.over { border-color: var(--accent); background: var(--accent-soft); }
+.hzone.filled { border-style: solid; border-color: var(--accent); cursor: grab; touch-action: none; }
+.hzone .zr { flex: none; min-width: 2em; font-weight: 700; color: var(--accent); }
+.hzone .zt { flex: 1; min-width: 0; font-family: var(--ui); }
+.hzone .zx { flex: none; margin-left: auto; padding: 0 8px; font-size: 1.3em; line-height: 1; color: var(--muted); cursor: pointer; }
+.hzone[data-state="ok"] { border-color: var(--good); background: var(--good-soft); }
+.hzone[data-state="bad"], .hzone[data-state="blank"] { border-color: var(--bad); background: var(--bad-soft); }
+.slot { display: inline-block; min-width: 8em; padding: 1px 10px; border: 2px dashed var(--muted); border-radius: 6px; vertical-align: baseline; line-height: 1.7; user-select: none; -webkit-user-select: none; background: var(--surface); }
+.slot.filled { border-style: solid; border-color: var(--accent); background: var(--accent-soft); cursor: grab; touch-action: none; }
+.slot .sph { font-style: italic; font-size: .85em; color: var(--muted); }
+.slot .sv i { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 5px; }
+.blank.dnd .sel { display: none; }
+.blank[data-state="ok"] .slot { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .slot, .blank[data-state="blank"] .slot { border-color: var(--bad); background: var(--bad-soft); }
+.dnd-list[data-kind="end"] { position: sticky; top: 0; z-index: 6; max-height: 30vh; overflow: auto; background: var(--surface); box-shadow: 0 6px 10px -8px rgba(0,0,0,.35); }
+.dnd-list[data-kind="end"] .hitem { padding: 6px 10px; margin-bottom: 5px; font-size: .93em; }
+.slot.end { display: block; margin-top: 8px; min-height: 40px; padding: 6px 12px; line-height: 1.5; font-family: var(--ui); }
+.slot[data-state="ok"] { border-color: var(--good); background: var(--good-soft); }
+.slot[data-state="bad"], .slot[data-state="blank"] { border-color: var(--bad); background: var(--bad-soft); }
+.para.nolabel { grid-template-columns: minmax(0, 1fr); }
+.dndrow { display: none; }
+.review .dndrow { display: grid; }
+.dndrow .sel { display: none; }
+/* bottom bar: three part buttons, numbers only for the open part */
+.tabs { display: none; }
+.ngroup:not(.active) .chip { display: none; }
+.plabel { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 14px; color: var(--ink); font: 600 13px/1.2 var(--ui); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.plabel small { margin-left: 7px; font: 500 11px var(--mono); opacity: .75; font-variant-numeric: tabular-nums; }
+.ngroup.active .plabel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 899px) {
+  main { display: block; overflow: auto; }
+  .pane { overflow: visible; margin-bottom: 12px; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="w">Winner</span><span class="i">IELTS</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Academic Reading · Test 7 · 40 questions · 60 minutes</p>
+    </div>
+    <button class="btn exit" id="exitBtn" type="button" title="Exit full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+    <div class="tools">
+      <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="btn" id="larger" type="button" aria-label="Larger text">A+</button>
+      <div class="timer" id="timer" role="timer" aria-live="off">60:00</div>
+      <button class="btn icon" id="timerBtn" type="button" aria-label="Start timer" title="Start timer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <button class="btn fs" id="focusBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test parts"></div>
+
+  <main id="main">
+    <section class="pane passage" id="paneP" aria-label="Reading passage"></section>
+    <section class="pane" id="paneQ" aria-label="Questions">
+      <div class="result" id="result" tabindex="-1"></div>
+      <div id="qparts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+    <span class="count" id="count">0 of 40 answered</span>
+    <button class="btn primary" id="submit" type="button">Submit test</button>
+    <button class="btn" id="retry" type="button" hidden>Try again</button>
+  </footer>
+</div>
+
+<script>
+//#core-start
+const TFNG = ['True', 'False', 'Not Given'];
+const YNNG = ['Yes', 'No', 'Not Given'];
+const TFNG_INSTR = 'Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.';
+
+const PARTS = [
+ {
+  "title": "Glaciers",
+  "range": [
+   1,
+   15
+  ],
+  "passage": [
+   [
+    "A",
+    "Besides the earth’s oceans, glacier ice is the largest source of water on earth. A glacier is a massive stream or sheet of ice that moves underneath itself under the influence of gravity. Some glaciers travel down mountains or valleys, while others spread across a large expanse of land. Heavily glaciated regions such as Greenland and Antarctica are called continental glaciers. These two ice sheets encompass more than 95 percent of the Earth’s glacial ice. The Greenland ice sheet is almost 10,000 feet thick in some areas, and the weight of this glacier is so heavy that much of the region has been depressed below sea level. Smaller glaciers that occur at higher elevations are called alpine or valley glaciers. Another way of classifying glaciers is in terms of their internal temperature. In temperate glaciers, the ice within the glacier is near its melting point. Polar glaciers, in contrast, always maintain temperatures far below melting."
+   ],
+   [
+    "B",
+    "The majority of the earth’s glaciers are located near the poles, though glaciers exist on all continents, including Africa and Oceania. The reason glaciers are generally formed in high alpine regions is that they require cold temperatures throughout the year. In these areas where there is little opportunity for summer ablation (loss of mass), snow changes to compacted form and then crystallised ice. During periods in which melting and evaporation exceed the amount of snowfall, glaciers will retreat rather than progress. While glaciers rely heavily on snowfall, other climactic conditions including freezing rain, avalanches, and wind, contribute to their growth. One year of below average precipitation can stunt the growth of a glacier tremendously. With the rare exception of surging glaciers, a common glacier flows about 10 inches per day in the summer and 5 inches per day in the winter. The fastest glacial surge on record occurred in 1953, when the Kutiah Glacier in Pakistan grew more than 12 kilometres in three months."
+   ],
+   [
+    "C",
+    "The weight and pressure of ice accumulation causes glacier movement. Glaciers move out from under themselves, via plastic deformation and basal slippage. First, the internal flow of ice crystals begins to spread outward and downward from the thickened snow pack also known as the zone of accumulation. Next, the ice along the ground surface begins to slip in the same direction. Seasonal thawing at the base of the glacier helps to facilitate this slippage. The middle of a glacier moves faster than the sides and bottom because there is no rock to cause friction. The upper part of a glacier rides on the ice below. As a glacier moves it carves out a U-shaped valley similar to a riverbed, but with much steeper walls and a flatter bottom."
+   ],
+   [
+    "D",
+    "Besides the extraordinary rivers of ice, glacial erosion creates other unique physical features in the landscape such as horns, fjords, hanging valleys, and cirques. Most of these land-forms do not become visible until after a glacier has receded. Many are created by moraines, which occur at the sides and front of a glacier. Moraines are formed when material is picked up along the way and deposited in a new location. When many alpine glaciers occur on the same mountain, these moraines can create a horn. The Matterhorn, in the Swiss Alps is one of the most famous horns. Fjords, which are very common in Norway, are coastal valleys that fill with ocean water during a glacial retreat. Hanging valleys occur when two or more glacial valleys intersect at varying elevations. It is common for waterfalls to connect the higher and lower hanging valleys, such as in Yosemite National Park. A cirque is a large bowl-shaped valley that forms at the front of a glacier. Cirques often have a lip on their down slope that is deep enough to hold small lakes when the ice melts away."
+   ],
+   [
+    "E",
+    "Glacier movement and shape shifting typically occur over hundreds of years. While presently about 10 percent of the earth’s land is covered with glaciers, it is believed that during the last Ice Age glaciers covered approximately 32 percent of the earth’s surface. In the past century, most glaciers have been retreating rather than flowing forward. It is unknown whether this glacial activity is due to human impact or natural causes, but by studying glacier movement, and comparing climate and agricultural profiles over hundreds of years, glaciologists can begin to understand environmental issues such as global warming."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "select",
+    "values": [
+     "I",
+     "II",
+     "III",
+     "IV",
+     "V",
+     "VI",
+     "VII",
+     "VIII"
+    ],
+    "instr": "Reading Passage 1 has five paragraphs, <b>A–E</b>.<br>Choose the most suitable heading for each paragraph from the list of headings below.<br>Write the appropriate numbers, <b>I–VIII</b>. There are more headings than paragraphs, so you will not use them all.",
+    "qs": [
+     {
+      "n": 1,
+      "text": "Paragraph A",
+      "answer": "VI",
+      "why": "Paragraph A gives a comprehensive description of various types of glaciers. ‘Glacial Continents’ does not fit: Greenland is not a continent and it is not the main idea."
+     },
+     {
+      "n": 2,
+      "text": "Paragraph B",
+      "answer": "II",
+      "why": "Paragraph B describes in detail how glaciers form and grow. ‘Glacial Movement’ is not the main topic here; it is needed later."
+     },
+     {
+      "n": 3,
+      "text": "Paragraph C",
+      "answer": "III",
+      "why": "Paragraph C gives an in-depth view of how glaciers move."
+     },
+     {
+      "n": 4,
+      "text": "Paragraph D",
+      "answer": "VII",
+      "why": "Paragraph D describes the many ways glaciers alter the terrain. Focus on the main idea: glaciers have a huge impact on the landscape."
+     },
+     {
+      "n": 5,
+      "text": "Paragraph E",
+      "answer": "V",
+      "why": "Paragraph E covers glaciers in various periods of time, not just the Ice Age, so ‘Glaciers in the Last Ice Age’ is wrong."
+     }
+    ],
+    "list": [
+     [
+      "I",
+      "Glacial Continents"
+     ],
+     [
+      "II",
+      "Formation and Growth of Glaciers"
+     ],
+     [
+      "III",
+      "Glacial Movement"
+     ],
+     [
+      "IV",
+      "Glaciers in the Last Ice Age"
+     ],
+     [
+      "V",
+      "Glaciers Through the Years"
+     ],
+     [
+      "VI",
+      "Types of Glaciers"
+     ],
+     [
+      "VII",
+      "Glacial Effects on Landscapes"
+     ],
+     [
+      "VIII",
+      "Glaciers in National Parks"
+     ]
+    ],
+    "listTitle": "List of Headings"
+   },
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.",
+    "qs": [
+     {
+      "n": 6,
+      "text": "Glaciers exist only near the north and south poles.",
+      "answer": "False",
+      "why": "The opposite is stated in the first sentence of Paragraph B: glaciers exist on all continents."
+     },
+     {
+      "n": 7,
+      "text": "Glaciers are formed by a combination of snow and other weather conditions.",
+      "answer": "True",
+      "why": "Paragraph B, sentence two onwards, describes the process; the statement is a simplified version."
+     },
+     {
+      "n": 8,
+      "text": "Glaciers normally move at a rate of about 5 to 10 inches a day.",
+      "answer": "True",
+      "why": "Paragraph B, last but one sentence: about 10 inches per day in summer and 5 in winter."
+     },
+     {
+      "n": 9,
+      "text": "All parts of the glacier move at the same speed.",
+      "answer": "False",
+      "why": "Paragraph C: the middle moves faster than the sides and bottom because there is no rock to cause friction."
+     },
+     {
+      "n": 10,
+      "text": "During the last Ice Age, average temperatures were much lower than they are now.",
+      "answer": "Not Given",
+      "why": "Paragraph E says glaciers covered a larger area in the last Ice Age but does not mention temperatures. Do not complete the idea yourself."
+     }
+    ]
+   },
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "instr": "Match each definition below with the term it defines.<br>Write the letter of the term, <b>A–H</b>.<br>There are more terms than definitions, so you will not use them all.",
+    "qs": [
+     {
+      "n": 11,
+      "text": "a glacier formed on a mountain",
+      "answer": "B",
+      "why": "Paragraph A: glaciers at ‘higher elevations’ are alpine glaciers. A horn is formed by several alpine glaciers (Paragraph D)."
+     },
+     {
+      "n": 12,
+      "text": "a glacier with temperatures well below freezing",
+      "answer": "D",
+      "why": "Last sentence of Paragraph A: polar glaciers stay far below melting."
+     },
+     {
+      "n": 13,
+      "text": "a glacier that moves very quickly",
+      "answer": "H",
+      "why": "Paragraph B, last two sentences: surging glaciers move unusually fast, the fastest of all."
+     },
+     {
+      "n": 14,
+      "text": "a glacial valley formed near the ocean",
+      "answer": "A",
+      "why": "Paragraph D: fjords are coastal valleys that fill with ocean water."
+     },
+     {
+      "n": 15,
+      "text": "a glacial valley that looks like a bowl",
+      "answer": "G",
+      "why": "End of Paragraph D: a cirque is a large bowl-shaped valley."
+     }
+    ],
+    "list": [
+     [
+      "A",
+      "fjord"
+     ],
+     [
+      "B",
+      "alpine glacier"
+     ],
+     [
+      "C",
+      "horn"
+     ],
+     [
+      "D",
+      "polar glacier"
+     ],
+     [
+      "E",
+      "temperate glacier"
+     ],
+     [
+      "F",
+      "hanging valley"
+     ],
+     [
+      "G",
+      "cirque"
+     ],
+     [
+      "H",
+      "surging glacier"
+     ]
+    ],
+    "listTitle": "Terms"
+   }
+  ]
+ },
+ {
+  "title": "Irish Potato Famine",
+  "range": [
+   16,
+   28
+  ],
+  "passage": [
+   [
+    "A",
+    "In the ten years following the Irish potato famine of 1845, over 750,000 Irish people died, including many of those who attempted to immigrate to countries such as the United States and Canada. Prior to the potato blight, one of the main concerns in Ireland was overpopulation. In the early 1500s, the country’s population was estimated at less than three million, but by 1840 this number had nearly tripled. The bountiful potato crop, which contains almost all of the nutrients that a person needs for survival, was largely to blame for the population growth. However, within five years of the failed crop of 1845, the population of Ireland was reduced by a quarter. A number of factors contributed to the plummet of the Irish population, namely the Irish dependency on the potato crop, the British tenure system, and the inadequate relief efforts of the English."
+   ],
+   [
+    "B",
+    "It is not known exactly how or when the potato was first introduced to Europe, however, the general assumption is that it arrived on a Spanish ship sometime in the 1600s. For more than one hundred years, Europeans believed that potatoes belonged to a botanical family of a poisonous breed. It was not until Marie Antoinette wore potato blossoms in her hair in the mid-eighteenth century that potatoes became a novelty. By the late 1700s, the dietary value of the potato had been discovered, and the monarchs of Europe ordered the vegetable to be widely planted."
+   ],
+   [
+    "C",
+    "By 1800, the vast majority of the Irish population had become dependent on the potato as its primary staple. It wasn’t uncommon for an Irish potato farmer to consume more than six pounds of potatoes a day. Families stored potatoes for the winter and even fed potatoes to their livestock. Because of this dependency, the unexpected potato blight of 1845 devastated the Irish. Investigators at first suggested that the blight was caused by static energy, smoke from railroad trains, or vapours from underground volcanoes; however, the root cause was later discovered as an airborne fungus that travelled from Mexico. Not only did the disease destroy the potato crops, it also infected all of the potatoes in storage at the time. Their families were dying from famine, but weakened farmers had retained little of their agricultural skills to harvest other crops. Those who did manage to grow things such as oats, wheat, and barley relied on earnings from these exported crops to keep their rented homes."
+   ],
+   [
+    "D",
+    "While the potato blight generated mass starvation among the Irish, the people were held captive to their poverty by the British tenure system. Following the Napoleonic Wars of 1815, the English had turned their focus to their colonial land holdings. British landowners realised that the best way to profit from these holdings was to extract the resources and exports and charge expensive rents and taxes for people to live on the land. Under the tenure system, Protestant landlords owned 95 percent of the Irish land, which was divided up into five-acre plots for the people to live and farm on. As the population of Ireland grew, however, the plots were continuously subdivided into smaller parcels. Living conditions declined dramatically, and families were forced to move to less fertile land where almost nothing but the potato would grow."
+   ],
+   [
+    "E",
+    "During this same period of colonisation. The Penal Laws were also instituted as a means of weakening the Irish spirit. Under the Penal Laws, Irish peasants were denied basic human rights, such as the right to speak their own native language, seek certain kinds of employment, practice their faith, receive education, and own land. Despite the famine that was devastating Ireland, the landlords had little compassion or sympathy for tenants unable to pay their rent. Approximately 500,000 Irish tenants were evicted by their landlords between 1845 and 1847. Many of these people also had their homes burned down and were put in jail for overdue rent."
+   ],
+   [
+    "F",
+    "The majority of the British officials in the 1840s adopted the laissez-faire philosophy, which supported a policy of non-intervention in the Irish plight. Prime Minister Sir Robert Peel was an exception. He showed compassion toward the Irish by making a move to repeal the Corn Laws, which had been put in place to protect British grain producers from the competition of foreign markets. For this hasty decision, Peel quickly lost the support of the British people and was forced to resign. The new Prime Minister, Lord John Russell, allowed assistant Charles Trevelyan to take complete control over all of the relief efforts in Ireland. Trevelyan believed that the Irish situation should be left to Providence. Claiming that it would be dangerous to let the Irish become dependent on other countries, he even took steps to close food depots that were selling corn and to redirect shipments of corn that were already on their way to Ireland. A few relief programs were eventually implemented, such as soup kitchens and workhouses; however, these were poorly run institutions that facilitated the spread of disease, tore apart families, and offered inadequate food supplies considering the extent of Ireland’s shortages."
+   ],
+   [
+    "G",
+    "Many of the effects of the Irish potato famine are still evident today. Descendants of those who fled Ireland during the 1840s are dispersed all over the world. Some of the homes that were evacuated by absentee landlords still sit abandoned in the Irish hills. A number of Irish descendants still carry animosity toward the British for not putting people before politics. The potato blight itself still plagues the Irish people during certain growing seasons when weather conditions are favourable for the fungus to thrive."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "instr": "The passage has seven paragraphs, <b>A–G</b>.<br>Which paragraph contains the following information?<br>Write the correct letter, <b>A–G</b>.",
+    "qs": [
+     {
+      "n": 16,
+      "text": "the position of the British government towards the potato famine",
+      "answer": "F",
+      "why": "Paragraph F describes the attitude of British officials and Peel’s failed attempt to help. Paragraph E only lists laws, with no detailed attitude."
+     },
+     {
+      "n": 17,
+      "text": "a description of the system of land ownership in Ireland",
+      "answer": "D",
+      "why": "Paragraph D describes the system of dividing land into plots. Paragraph E only says the Irish could not own land."
+     },
+     {
+      "n": 18,
+      "text": "early European attitudes toward the potato",
+      "answer": "B",
+      "why": "Paragraph B: Europeans were sceptical of the potato and only ate it after a certain event."
+     },
+     {
+      "n": 19,
+      "text": "explanation of the lack of legal protection for Irish peasants",
+      "answer": "E",
+      "why": "Paragraph E, sentence 3, lists the rights Irish peasants did not have."
+     },
+     {
+      "n": 20,
+      "text": "the importance of the potato in Irish society",
+      "answer": "C",
+      "why": "Paragraph C, first sentence: the potato became the cornerstone of the Irish diet, and the paragraph expands on this."
+     }
+    ],
+    "grid": true
+   },
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "instr": "Complete each sentence with the correct ending, <b>A–L</b>.<br>There are more endings than sentences, so you will not use them all.",
+    "qs": [
+     {
+      "n": 21,
+      "text": "At first Europeans didn’t eat potatoes",
+      "answer": "I",
+      "why": "Paragraph B, second sentence: Europeans believed potatoes were poisonous."
+     },
+     {
+      "n": 22,
+      "text": "European monarchs encouraged potato growing",
+      "answer": "K",
+      "why": "Paragraph B, last sentence: the dietary value of the potato had been discovered."
+     },
+     {
+      "n": 23,
+      "text": "The potato blight was devastating to the Irish",
+      "answer": "C",
+      "why": "Paragraph C, sentence four: the Irish depended on the potato as their staple food."
+     },
+     {
+      "n": 24,
+      "text": "Farmers who grew oats, wheat, and barley didn’t eat these crops",
+      "answer": "E",
+      "why": "Paragraph C, last sentence: they relied on earnings from the exported crops to keep their rented homes."
+     },
+     {
+      "n": 25,
+      "text": "Many Irish farmers lived on infertile plots",
+      "answer": "G",
+      "why": "Paragraph D, last two sentences: plots were subdivided as the population grew, forcing families onto less fertile land."
+     },
+     {
+      "n": 26,
+      "text": "Many Irish farmers were arrested",
+      "answer": "A",
+      "why": "Paragraph E, last two sentences: people were jailed for overdue rent."
+     },
+     {
+      "n": 27,
+      "text": "Sir Robert Peel lost his position as prime minister",
+      "answer": "H",
+      "why": "Paragraph F, sentences two to four: his move to repeal the Corn Laws cost him the support of the British people."
+     },
+     {
+      "n": 28,
+      "text": "Soup kitchens and workhouses didn’t relieve the suffering",
+      "answer": "F",
+      "why": "Paragraph F, last sentence: they were poorly run institutions."
+     }
+    ],
+    "list": [
+     [
+      "A",
+      "because they couldn’t pay the rent on their farms."
+     ],
+     [
+      "B",
+      "because railroad trains caused air pollution."
+     ],
+     [
+      "C",
+      "because potatoes were their main source of food."
+     ],
+     [
+      "D",
+      "because Charles Trevelyan took over relief efforts."
+     ],
+     [
+      "E",
+      "because they needed the profits to pay the rent."
+     ],
+     [
+      "F",
+      "because they weren’t well-managed."
+     ],
+     [
+      "G",
+      "because there wasn’t enough land for the increasing population."
+     ],
+     [
+      "H",
+      "because his efforts to help the Irish were unpopular among the British."
+     ],
+     [
+      "I",
+      "because they believed that potatoes were poisonous."
+     ],
+     [
+      "J",
+      "because the British instituted penal laws."
+     ],
+     [
+      "K",
+      "because it was discovered that potatoes are full of nutrients."
+     ],
+     [
+      "L",
+      "because Marie Antoinette used potato blossoms as decoration."
+     ]
+    ],
+    "listTitle": "Sentence Endings"
+   }
+  ]
+ },
+ {
+  "title": "Anaesthesiology",
+  "range": [
+   29,
+   40
+  ],
+  "passage": [
+   [
+    "_1",
+    "Since the beginning of time, man has sought natural remedies for pain. Between 40 and 60 A.D., Greek physician, Dioscorides travelled with the Roman armies, studying the medicinal properties of plants and minerals. His book, De materia medica, written in five volumes and translated into at least seven languages, was the primary reference source for physicians for over sixteen centuries. The field of anaesthesiology, which was once nothing more than a list of medicinal plants and makeshift remedies, has grown into one of the most important fields in medicine."
+   ],
+   [
+    "_2",
+    "Many of the early pain relievers were based on myth and did little to relieve the suffering of an ill or injured person. The mandragora (now known as the mandrake plant) was one of the first plants to be used as an anaesthetic. Due to the apparent screaming that the plant made as it was pulled from the ground, people in the Middle Ages believed that the person who removed the mandrake from the earth would either die or go insane. This superstition may have resulted because the split root of the mandrake resembled the human form. In order to pull the root from the ground, the plant collector would loosen it and tie the stem to an animal. It was believed that the safest time to uproot a mandrake was in the moonlight, and the best animal to use was a black dog. In his manual, Dioscorides suggested boiling the root with wine and having a man drink the potion to remove sensation before cutting his flesh or burning his skin. Opium and Indian hemp were later used to induce sleep before a painful procedure or to relieve the pain of an illness. Other remedies such as cocaine did more harm to the patient than good as people died from their addictions. President Ulysses S. Grant became addicted to cocaine before he died of throat cancer in 1885."
+   ],
+   [
+    "_3",
+    "The modern field of anaesthetics dates to the incident when nitrous oxide (more commonly known as laughing gas) was accidentally discovered. Humphrey Davy, the inventor of the miner’s lamp, discovered that inhaling the toxic compound caused a strange euphoria, followed by fits of laughter, tears, and sometimes unconsciousness. U.S. dentist, Horace Wells, was the first on record to experiment with laughing gas, which he used in 1844 to relieve pain during a tooth extraction. Two years later, Dr. William Morton created the first anaesthetic machine. This apparatus was a simple glass globe containing an ether-soaked sponge. Morton considered ether a good alternative to nitrous oxide because the numbing effect lasted considerably longer. His apparatus allowed the patient to inhale vapours whenever the pain became unbearable. In 1846, during a trial experiment in Boston, a tumor was successfully removed from a man’s jaw area while he was anaesthetised with Morton’s machine."
+   ],
+   [
+    "_4",
+    "The first use of anaesthesia in the obstetrics field occurred in Scotland by Dr. James Simpson. Instead of ether, which he considered irritating to the eyes, Simpson administered chloroform to reduce the pain of childbirth. Simpson sprinkled chloroform on a handkerchief and allowed labouring women to inhale the fumes at their own discretion. In 1853, Queen Victoria agreed to use chloroform during the birth of her eighth child. Soon the use of chloroform during childbirth was both acceptable and fashionable. However, as chloroform became a more popular anaesthetic, knowledge of its toxicity surfaced, and it was soon obsolete."
+   ],
+   [
+    "_5",
+    "After World War II, numerous developments were made in the field of anaesthetics. Surgical procedures that had been unthinkable were being performed with little or no pain felt by the patient. Rather than physicians or nurses who administered pain relief as part of their profession, anaesthesiologists became specialists in suppressing consciousness and alleviating pain. Anaesthesiologists today are classified as perioperative physicians, meaning they take care of a patient before, during, and after surgical procedures. It takes over eight years of schooling and four years of residency until an anaesthesiologist is prepared to practice in the United States. These experts are trained to administer three different types of anaesthetics: general, local, and regional. General anaesthetic is used to put a patient into a temporary state of unconsciousness. Local anaesthetic is used only at the affected site and causes a loss of sensation. Regional anaesthetic is used to block the sensation and possibly the movement of a larger portion of the body. As well as controlling the levels of pain for the patient before and throughout an operation, anaesthesiologists are responsible for monitoring and controlling the patient’s vital functions during the procedure and assessing the medical needs in the post-operative room."
+   ],
+   [
+    "_6",
+    "The number of anaesthesiologists in the United States has more than doubled since the 1970s, as has the improvement and success of operative care. In addition, complications from anaesthesiology have declined dramatically. Over 40 million anaesthetics are administered in the United States each year, with only 1 in 250,000 causing death."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.",
+    "qs": [
+     {
+      "n": 29,
+      "text": "Dioscorides’ book, De materia medica, fell out of use after 60 A.D.",
+      "answer": "False",
+      "why": "Paragraph 1, sentence two: the book was the main reference for over sixteen centuries. The date 60 A.D. is when Dioscorides’ travels ended."
+     },
+     {
+      "n": 30,
+      "text": "Mandragora was used as an anaesthetic during the Middle Ages.",
+      "answer": "True",
+      "why": "Paragraph 2, sentence two confirms that mandragora (mandrake) was one of the first plants used as an anaesthetic."
+     },
+     {
+      "n": 31,
+      "text": "Nitrous oxide can cause the user to both laugh and cry.",
+      "answer": "True",
+      "why": "Paragraph 3, sentence two: it causes fits of laughter, tears and sometimes unconsciousness."
+     },
+     {
+      "n": 32,
+      "text": "During the second half of the 19th century, most dentists used anaesthesia.",
+      "answer": "Not Given",
+      "why": "Only one dentist (Horace Wells) is mentioned using it. Nothing is said about ‘most dentists’."
+     },
+     {
+      "n": 33,
+      "text": "Anaesthesiologists in the United States are required to have 12 years of education and training.",
+      "answer": "True",
+      "why": "The last-but-one paragraph: over eight years of schooling plus four years of residency, so twelve years combined."
+     },
+     {
+      "n": 34,
+      "text": "There are fewer anaesthesiologists in the United States now than in the past.",
+      "answer": "False",
+      "why": "The last paragraph: the number has more than doubled since the 1970s."
+     }
+    ]
+   },
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "instr": "Match each fact about anaesthesia with the type of anaesthetic that it refers to.<br>Write the correct letter, <b>A–H</b>.<br>There are more types of anaesthetic than facts, so you will not use them all.",
+    "qs": [
+     {
+      "n": 35,
+      "text": "used by sprinkling on a handkerchief",
+      "answer": "D",
+      "why": "Paragraph 4: Simpson sprinkled chloroform on a handkerchief for women to inhale."
+     },
+     {
+      "n": 36,
+      "text": "used on only one specific part of the body",
+      "answer": "B",
+      "why": "Second-to-last paragraph: local anaesthetic is used only at the affected site. Regional anaesthetic covers a larger part of the body."
+     },
+     {
+      "n": 37,
+      "text": "used by boiling with wine",
+      "answer": "H",
+      "why": "Paragraph 2: Dioscorides suggested boiling the mandrake root with wine."
+     },
+     {
+      "n": 38,
+      "text": "used first during a dental procedure",
+      "answer": "F",
+      "why": "Paragraph 3: Horace Wells first used nitrous oxide for a tooth extraction."
+     },
+     {
+      "n": 39,
+      "text": "used to stop feeling over a larger area of the body",
+      "answer": "C",
+      "why": "Second-to-last paragraph: regional anaesthetic blocks sensation in a larger portion of the body."
+     },
+     {
+      "n": 40,
+      "text": "used in the first anaesthetic machine",
+      "answer": "E",
+      "why": "Paragraph 3: Morton’s machine was a glass globe with an ether-soaked sponge."
+     }
+    ],
+    "list": [
+     [
+      "A",
+      "general anaesthetic"
+     ],
+     [
+      "B",
+      "local anaesthetic"
+     ],
+     [
+      "C",
+      "regional anaesthetic"
+     ],
+     [
+      "D",
+      "chloroform"
+     ],
+     [
+      "E",
+      "ether"
+     ],
+     [
+      "F",
+      "nitrous oxide"
+     ],
+     [
+      "G",
+      "opium"
+     ],
+     [
+      "H",
+      "mandrake"
+     ]
+    ],
+    "listTitle": "Types of anaesthetic"
+   }
+  ]
+ }
+];
+
+const ALL = PARTS.flatMap((p, pi) => p.groups.flatMap(g => g.qs.map(q => Object.assign({}, q, { type: g.type, part: pi, group: g }))));
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[.,;:!?"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(q, given) {
+  const g = norm(given);
+  if (!g) return false;
+  if (q.type === 'fill' || q.type === 'sumfill') return q.accept.some(a => norm(a) === g);
+  return norm(q.answer) === g;
+}
+function shownAnswer(q) {
+  if (q.type === 'fill' || q.type === 'sumfill') return q.show;
+  if (q.type === 'mcq') return q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)];
+  if ((q.type === 'select' || q.type === 'summary') && q.group.list) { const hit = q.group.list.find(x => x[0] === q.answer); return q.answer + '. ' + (hit ? hit[1] : ''); }
+  return q.answer;
+}
+function bandFor(raw, total) {
+  const s = Math.round(raw / total * 40);
+  const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (const [min, b] of t) if (s >= min) return b;
+  return 2;
+}
+function gradeAll(answers) {
+  return ALL.map(q => {
+    const given = answers[q.n] || '';
+    const state = !norm(given) ? 'blank' : (isCorrect(q, given) ? 'ok' : 'bad');
+    return { n: q.n, state, part: q.part };
+  });
+}
+//#core-end
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(kid => { if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid)); });
+    }
+    return e;
+  }
+
+  const answers = {};
+  const DND = [], DNDOF = {};
+  let reviewing = false, confirmBlank = false, activePart = 0;
+  const TOTAL = ALL.length;
+  const paneP = $('#paneP'), paneQ = $('#paneQ'), qParts = $('#qparts');
+  const passBodies = [], passOrig = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* passages */
+  PARTS.forEach((p, pi) => {
+    const body = h('div', { class: 'pbody' });
+    p.passage.forEach(([id, text]) => body.append(h('div', { class: 'para' + (id.charAt(0) === '_' ? ' nolabel' : ''), id: 'p' + pi + id }, id.charAt(0) === '_' ? null : h('span', { class: 'pl', text: id }), h('p', { text }))));
+    paneP.append(h('div', { class: 'ppart', id: 'pass' + pi, hidden: pi !== 0 },
+      h('h2', { text: p.title }),
+      h('p', { class: 'sub', text: 'You should spend about 20 minutes on Questions ' + p.range[0] + '–' + p.range[1] + ', which are based on Reading Passage ' + (pi + 1) + ' below.' }),
+      body));
+    passBodies[pi] = body; passOrig[pi] = body.innerHTML;
+  });
+
+  /* questions */
+  function setAnswer(n, v) {
+    answers[n] = v; confirmBlank = false;
+    $('#submit').textContent = 'Submit test';
+    refreshProgress();
+  }
+  PARTS.forEach((p, pi) => {
+    const wrap = h('div', { class: 'qpart', id: 'qp' + pi, hidden: pi !== 0 });
+    p.groups.forEach(g => {
+      const nums = g.qs.map(q => q.n);
+      const dk = (g.type === 'select' && g.list && /heading/i.test(g.listTitle || '')) ? 'head' : (g.type === 'select' && g.list && /ending/i.test(g.listTitle || '')) ? 'end' : (g.type === 'summary' && g.list ? 'word' : null);
+      let gid = -1;
+      if (dk) { gid = DND.length; DND.push({ kind: dk, pi, list: g.list, qs: nums.slice() }); nums.forEach(n => { DNDOF[n] = gid; }); }
+      const sec = h('section', { class: 'group' },
+        h('h3', { text: nums.length > 1 ? 'Questions ' + nums[0] + '–' + nums[nums.length - 1] : 'Question ' + nums[0] }),
+        h('p', { class: 'instr', html: g.instr }));
+      if (dk) {
+        sec.append(h('div', { class: 'lst dnd-list', 'data-kind': dk }, h('b', { text: g.listTitle || 'List of Headings' }),
+          h('p', { class: 'dhint', text: dk === 'head' ? 'Drag a heading onto a paragraph, or click a heading and then a box.' : dk === 'end' ? 'Drag an ending onto a sentence, or click an ending and then a sentence box.' : 'Drag a word into a gap in the summary, or click a word and then a gap.' }),
+          h('div', { class: 'hitems' }, g.list.map(([v, t]) => h('div', { class: 'hitem', role: 'button', tabindex: '0', 'aria-pressed': 'false', 'data-g': String(gid), 'data-v': v }, h('span', { class: 'rn', text: v }), h('span', { text: t }))))));
+      } else if (g.list) {
+        sec.append(h('div', { class: 'lst' }, h('b', { text: g.listTitle || 'List of Headings' }),
+          g.list.map(([v, t]) => h('div', { class: 'li' }, h('span', { class: 'rn', text: v }), h('span', { text: t })))));
+      }
+      if (g.example) sec.append(h('div', { class: 'ex' }, h('span', { text: g.example.text }), h('b', { text: g.example.value }), h('em', { text: '(example)' })));
+      if (g.type === 'summary' || g.type === 'sumfill') {
+        const mkPara = (seg, cls) => { const para = h('p', { class: cls || 'sumtext' });
+        seg.split(/\[\[(\d+)\]\]/).forEach((chunk, i) => {
+          if (i % 2 === 0) { if (chunk) para.append(chunk); return; }
+          const bn = +chunk;
+          const bsel = g.type === 'sumfill' ? h('input', { class: 'fill', type: 'text', id: 'q' + bn, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + bn, oninput: (e) => setAnswer(bn, e.target.value) }) : h('select', { class: 'sel', id: 'q' + bn, 'aria-label': 'Answer for question ' + bn, onchange: (e) => setAnswer(bn, e.target.value) },
+            h('option', { value: '', text: 'Choose' }),
+            g.values.map(v => h('option', { value: v, text: v + '. ' + ((g.list.find(x => x[0] === v) || [])[1] || '') })));
+          para.append(h('span', { class: 'blank' + (dk === 'word' ? ' dnd' : ''), id: 'blank' + bn }, h('b', { class: 'qn', text: String(bn) }), bsel, dk === 'word' ? h('span', { class: 'slot', id: 'slot' + bn, 'data-n': String(bn), role: 'button', tabindex: '0', 'aria-label': 'Gap ' + bn }) : null));
+        }); return para; };
+        const paras = g.rows ? null : g.text.split('\n\n').map(seg => mkPara(seg));
+        const tbl = g.rows ? h('div', { class: 'tblwrap' }, h('table', { class: 'qtbl' }, h('thead', {}, h('tr', {}, g.cols.map(c => h('th', { text: c })))), h('tbody', {}, g.rows.map(r => h('tr', {}, r.map(c => h('td', {}, mkPara(c, 'celltext')))))))) : null;
+        sec.append(h('div', { class: 'sumbox' }, g.heading ? h('p', { class: 'sumhead', text: g.heading }) : null, g.rows ? tbl : paras));
+      }
+      if (g.type === 'select' && (g.list || g.grid) && !dk && !g.inline && g.values.length <= 8) {
+        const grid = h('div', { class: 'mgrid', style: '--cols:' + g.values.length });
+        grid.append(h('div', { class: 'mrow mhead' }, h('span'), g.values.map(v => h('b', { text: v }))));
+        g.qs.forEach(q => {
+          grid.append(h('div', { class: 'q mrow', id: 'item' + q.n, 'data-n': q.n, role: 'radiogroup', 'aria-label': 'Question ' + q.n },
+            h('div', { class: 'mtxt' }, h('span', { class: 'mnum', text: String(q.n) }), q.text),
+            g.values.map(v => h('label', { class: 'mcell', 'data-v': v }, h('input', { type: 'radio', name: 'q' + q.n, value: v, id: 'q' + q.n + '_' + v, 'aria-label': v, onchange: () => setAnswer(q.n, v) }), h('i'))),
+            h('div', { class: 'fb' })));
+        });
+        sec.append(grid); wrap.append(sec); return;
+      }
+      g.qs.forEach(q => {
+        if (g.type === 'summary' || g.type === 'sumfill') {
+          sec.append(h('div', { class: 'q sumrev', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), h('div', { class: 'qbody' }, h('p', { class: 'stem', text: 'Blank ' + q.n })), h('div', { class: 'fb' })));
+          return;
+        }
+        const body = h('div', { class: 'qbody' });
+        if (g.type === 'radio') {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          g.opts.forEach(o => {
+            opts.append(h('label', { class: 'opt', 'data-v': o },
+              h('input', { type: 'radio', name: 'q' + q.n, value: o, id: 'q' + q.n + '_' + o.replace(' ', ''), onchange: () => setAnswer(q.n, o) }),
+              h('span', { text: o })));
+          });
+          body.append(opts);
+        } else if (g.type === 'fill') {
+          const parts = q.text.split('___');
+          const input = h('input', { class: 'fill', type: 'text', id: 'q' + q.n, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + q.n, oninput: (e) => setAnswer(q.n, e.target.value) });
+          if (parts.length === 1) { input.style.display = 'block'; input.style.marginTop = '8px'; body.append(h('p', { class: 'stem', text: q.text }), input); }
+          else body.append(h('p', { class: 'stem' }, parts[0], input, parts[1]));
+        } else if (g.type === 'select') {
+          const sel = h('select', { class: 'sel', id: 'q' + q.n, 'aria-label': 'Answer for question ' + q.n, onchange: (e) => setAnswer(q.n, e.target.value) },
+            h('option', { value: '', text: 'Choose' }), g.values.map(v => h('option', { value: v, text: v })));
+          if (dk === 'end') sel.style.display = 'none';
+          if (dk === 'end') body.append(h('p', { class: 'stem' }, q.text), sel, h('span', { class: 'slot end', id: 'slot' + q.n, 'data-n': String(q.n), role: 'button', tabindex: '0', 'aria-label': 'Ending box for question ' + q.n }));
+          else if (g.inline) body.append(h('p', { class: 'stem inline' }, q.text, sel));
+          else body.append(h('p', { class: 'stem', text: q.text }), sel);
+        } else {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          q.options.forEach((t, i) => {
+            const L = 'ABCD'[i];
+            opts.append(h('label', { class: 'opt', 'data-v': L },
+              h('input', { type: 'radio', name: 'q' + q.n, value: L, id: 'q' + q.n + '_' + L, onchange: () => setAnswer(q.n, L) }),
+              h('span', { class: 'ol', text: L }), h('span', { text: t })));
+          });
+          body.append(opts);
+        }
+        sec.append(h('div', { class: 'q' + (dk === 'head' ? ' dndrow' : ''), id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), body, h('div', { class: 'fb' })));
+      });
+      wrap.append(sec);
+    });
+    qParts.append(wrap);
+  });
+
+
+  /* drag and drop: zones in the passage for headings, gaps in the summary for word lists */
+  DND.forEach((d, gid) => {
+    if (d.kind !== 'head') return;
+    d.qs.forEach(n => {
+      const q = ALL.find(x => x.n === n);
+      const letter = String(q.text || '').replace(/^\s*Paragraph\s+/i, '').trim();
+      const target = document.getElementById('p' + d.pi + letter);
+      if (target) target.before(h('div', { class: 'hzone', id: 'zone' + n, 'data-n': String(n), role: 'button', tabindex: '0', 'aria-label': 'Heading box for question ' + n }));
+    });
+    passOrig[d.pi] = passBodies[d.pi].innerHTML;
+  });
+  let selVal = null, drag = null, suppress = false, dragTimer = null, lastPt = { x: 0, y: 0 };
+  const slotEl = (n) => document.getElementById(DND[DNDOF[n]].kind === 'head' ? 'zone' + n : 'slot' + n);
+  function putDnd(gid, n, v) {
+    if (reviewing) return;
+    const d = DND[gid];
+    if (v) d.qs.forEach(m => { if (m !== n && answers[m] === v) { const o = document.getElementById('q' + m); if (o) o.value = ''; answers[m] = ''; } });
+    const sel = document.getElementById('q' + n); if (sel) sel.value = v || '';
+    setAnswer(n, v || '');
+    paintDnd();
+  }
+  function paintDnd() {
+    DND.forEach((d, gid) => {
+      const used = {}; d.qs.forEach(n => { if (answers[n]) used[answers[n]] = true; });
+      document.querySelectorAll('.hitem[data-g="' + gid + '"]').forEach(it => {
+        const v = it.getAttribute('data-v'), picked = !!selVal && selVal.gid === gid && selVal.v === v;
+        it.classList.toggle('used', !!used[v]); it.classList.toggle('picked', picked); it.setAttribute('aria-pressed', String(picked));
+      });
+      d.qs.forEach(n => {
+        const el = slotEl(n); if (!el) return;
+        const v = answers[n], label = v ? ((d.list.find(x => x[0] === v) || [v, ''])[1]) : '';
+        el.classList.toggle('filled', !!v); el.textContent = '';
+        if (d.kind === 'head') {
+          el.append(h('span', { class: 'zn', text: String(n) }));
+          if (v) { el.append(h('span', { class: 'zr', text: v }), h('span', { class: 'zt', text: label })); if (!reviewing) el.append(h('span', { class: 'zx', 'aria-label': 'Remove heading', text: '×' })); }
+          else el.append(h('span', { class: 'zt ph', text: 'Drop heading here' }));
+        } else {
+          el.append(v ? h('span', { class: 'sv' }, h('i', { text: v + '.' }), label) : h('span', { class: 'sph', text: d.kind === 'end' ? 'Drop ending here' : 'drop here' }));
+        }
+      });
+    });
+  }
+  function dropTarget(x, y, gid) {
+    const t = document.elementFromPoint(x, y); const z = t && t.closest('.hzone, .slot');
+    return z && DNDOF[+z.getAttribute('data-n')] === gid ? z : null;
+  }
+  function endDrag() {
+    if (dragTimer) { clearInterval(dragTimer); dragTimer = null; }
+    if (drag && drag.ghost) drag.ghost.remove();
+    document.body.classList.remove('dragging');
+    document.querySelectorAll('.over, .dragging').forEach(e => e.classList.remove('over', 'dragging'));
+    drag = null;
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (reviewing || (e.button !== undefined && e.button > 0)) return;
+    const it = e.target.closest('.hitem, .hzone.filled, .slot.filled'); if (!it || e.target.closest('.zx')) return;
+    let gid, v, from = null;
+    if (it.classList.contains('hitem')) { gid = +it.getAttribute('data-g'); v = it.getAttribute('data-v'); }
+    else { const n = +it.getAttribute('data-n'); gid = DNDOF[n]; v = answers[n]; from = n; }
+    drag = { gid, v, from, x: e.clientX, y: e.clientY, ghost: null, el: it, moved: false };
+    lastPt = { x: e.clientX, y: e.clientY };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    lastPt = { x: e.clientX, y: e.clientY };
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      drag.moved = true; hidePop();
+      const d = DND[drag.gid], label = (d.list.find(x => x[0] === drag.v) || [drag.v, ''])[1];
+      drag.ghost = h('div', { class: 'ghost' }, h('b', { text: drag.v + '  ' }), label); document.body.append(drag.ghost);
+      document.body.classList.add('dragging'); drag.el.classList.add('dragging');
+      dragTimer = setInterval(() => {
+        const t = document.elementFromPoint(lastPt.x, lastPt.y), pane = t && t.closest('.pane, main'); if (!pane) return;
+        const r = pane.getBoundingClientRect();
+        if (lastPt.y < r.top + 50) pane.scrollTop -= 14; else if (lastPt.y > r.bottom - 50) pane.scrollTop += 14;
+      }, 30);
+    }
+    e.preventDefault();
+    drag.ghost.style.left = (e.clientX + 10) + 'px'; drag.ghost.style.top = (e.clientY + 10) + 'px';
+    document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+    const z = dropTarget(e.clientX, e.clientY, drag.gid); if (z) z.classList.add('over');
+  }, { passive: false });
+  function finishDrag(e, cancelled) {
+    if (!drag) return;
+    const moved = drag.moved, g = drag;
+    if (moved && !cancelled) {
+      const z = dropTarget(e.clientX, e.clientY, g.gid);
+      if (z) putDnd(g.gid, +z.getAttribute('data-n'), g.v);
+      else if (g.from !== null) putDnd(g.gid, g.from, '');
+      suppress = true; setTimeout(() => { suppress = false; }, 0);
+    }
+    endDrag();
+  }
+  document.addEventListener('pointerup', (e) => finishDrag(e, false));
+  document.addEventListener('pointercancel', (e) => finishDrag(e, true));
+  document.addEventListener('click', (e) => {
+    if (suppress || reviewing) return;
+    const x = e.target.closest('.zx');
+    if (x) { const z = x.closest('.hzone'); putDnd(DNDOF[+z.getAttribute('data-n')], +z.getAttribute('data-n'), ''); return; }
+    const it = e.target.closest('.hitem');
+    if (it) {
+      const gid = +it.getAttribute('data-g'), v = it.getAttribute('data-v');
+      selVal = (selVal && selVal.gid === gid && selVal.v === v) ? null : { gid, v }; paintDnd(); return;
+    }
+    const z = e.target.closest('.hzone, .slot');
+    if (z) {
+      const n = +z.getAttribute('data-n'), gid = DNDOF[n];
+      if (selVal && selVal.gid === gid) { putDnd(gid, n, selVal.v); selVal = null; paintDnd(); }
+      else if (answers[n]) putDnd(gid, n, '');
+      return;
+    }
+    if (selVal) { selVal = null; paintDnd(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.hitem, .hzone, .slot')) { e.preventDefault(); e.target.click(); }
+  });
+  paintDnd();
+
+  /* tabs and navigator */
+  const tabs = [], groups = [], chips = {};
+  PARTS.forEach((p, pi) => {
+    const tab = h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': pi === 0 ? 'true' : 'false', onclick: () => showPart(pi) },
+      'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) }));
+    tabs.push(tab); $('#tabs').append(tab);
+    const grp = h('div', { class: 'ngroup' + (pi === 0 ? ' active' : '') }, h('button', { class: 'plabel', type: 'button', onclick: () => showPart(pi) }, 'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) })));
+    ALL.filter(q => q.part === pi).forEach(q => {
+      const c = h('button', { class: 'chip', type: 'button', text: String(q.n), 'aria-label': 'Go to question ' + q.n,
+        onclick: () => {
+          showPart(pi);
+          const el = (DNDOF[q.n] !== undefined ? slotEl(q.n) : null) || $('#blank' + q.n) || $('#item' + q.n);
+          el.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+          const f = el.querySelector('input, select'); if (f) f.focus({ preventScroll: true });
+        } });
+      chips[q.n] = c; grp.append(c);
+    });
+    groups.push(grp); $('#nav').append(grp);
+  });
+
+  function showPart(i) {
+    activePart = i;
+    PARTS.forEach((p, pi) => {
+      $('#pass' + pi).hidden = pi !== i; $('#qp' + pi).hidden = pi !== i;
+      tabs[pi].setAttribute('aria-selected', String(pi === i));
+      groups[pi].classList.toggle('active', pi === i);
+    });
+    paneP.scrollTop = 0; paneQ.scrollTop = 0; $('#main').scrollTop = 0;
+    hidePop();
+  }
+
+  function partTotal(pi) { return PARTS[pi].range[1] - PARTS[pi].range[0] + 1; }
+  function refreshProgress() {
+    let done = 0; const per = PARTS.map(() => 0);
+    ALL.forEach(q => {
+      const has = norm(answers[q.n]) !== '';
+      if (has) { done++; per[q.part]++; }
+      if (!reviewing) chips[q.n].className = 'chip' + (has ? ' done' : '');
+    });
+    if (!reviewing) tabs.forEach((t, pi) => { const tx = per[pi] + '/' + partTotal(pi); t.querySelector('small').textContent = tx; groups[pi].querySelector('.plabel small').textContent = tx; });
+    $('#count').textContent = done + ' of ' + TOTAL + ' answered';
+    return done;
+  }
+
+  /* timer */
+  const LIMIT = 60 * 60;
+  let remaining = LIMIT, tick = null, started = false;
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function paintTimer() {
+    const t = $('#timer'); t.textContent = fmt(remaining);
+    t.classList.toggle('low', remaining <= 600 && started && !reviewing);
+  }
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  function setTimerIcon(running) {
+    const b = $('#timerBtn');
+    b.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    const label = running ? 'Pause timer' : (started ? 'Resume timer' : 'Start timer');
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function runTimer() {
+    stopTimer(); started = true;
+    tick = setInterval(() => {
+      remaining = Math.max(0, remaining - 1); paintTimer();
+      if (remaining === 0) { stopTimer(); submit(true); }
+    }, 1000);
+    setTimerIcon(true);
+  }
+  $('#timerBtn').addEventListener('click', () => {
+    if (reviewing) return;
+    if (tick) { stopTimer(); setTimerIcon(false); } else { runTimer(); }
+  });
+  paintTimer();
+
+  /* highlighter: select words in the passage, then pick Highlight or Clear from the popup */
+  const pop = h('div', { class: 'pop', id: 'pop', role: 'toolbar', 'aria-label': 'Text options', hidden: true },
+    h('button', { type: 'button', id: 'popHl' }, h('span', { class: 'sw' }), 'Highlight'),
+    h('button', { type: 'button', id: 'popClr' }, h('span', { class: 'x', 'aria-hidden': 'true', text: '✕' }), 'Clear'));
+  document.body.append(pop);
+  let lastRange = null, popTimer = null;
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  function hidePop() { pop.hidden = true; lastRange = null; }
+  function inSelectable(node) {
+    const el = node.nodeType === 1 ? node : node.parentNode;
+    return paneP.contains(el) || (paneQ.contains(el) && !el.closest('.result'));
+  }
+  function passageSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const r = sel.getRangeAt(0);
+    if (!inSelectable(r.commonAncestorContainer)) return null;
+    if (!r.toString().trim()) return null;
+    return r;
+  }
+  function placePop(r) {
+    const rect = r.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth, ht = pop.offsetHeight;
+    let top = coarse.matches ? rect.bottom + 14 : rect.top - ht - 8;
+    if (top < 8) top = rect.bottom + 8;
+    if (top + ht > window.innerHeight - 8) top = Math.max(8, rect.top - ht - 8);
+    let left = rect.left + rect.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function refreshPop() {
+    if (reviewing) { hidePop(); return; }
+    const r = passageSelection();
+    if (!r) { if (!pop.contains(document.activeElement)) hidePop(); return; }
+    lastRange = r.cloneRange();
+    placePop(r);
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(popTimer); popTimer = setTimeout(refreshPop, 140); });
+  window.addEventListener('scroll', () => { if (!pop.hidden) { const r = passageSelection() || lastRange; if (r) placePop(r); } }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden && lastRange) placePop(lastRange); });
+  pop.addEventListener('mousedown', (e) => e.preventDefault());
+
+  function passageTextNodes(range) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out = []; let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const par = n.parentNode;
+      if (par.closest('mark.hl')) continue;
+      const okPassage = par.closest('.para p');
+      const okQuestion = par.closest('#paneQ .group') && !par.closest('.qn, .fb, select, option, button');
+      if (!okPassage && !okQuestion) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function highlightRange(range) {
+    passageTextNodes(range).forEach(node => {
+      let s = 0, e = node.nodeValue.length;
+      if (node === range.startContainer) s = range.startOffset;
+      if (node === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const r = document.createRange(); r.setStart(node, s); r.setEnd(node, e);
+      const m = document.createElement('mark'); m.className = 'hl';
+      r.surroundContents(m);
+    });
+  }
+  function clearRange(range) {
+    document.querySelectorAll('#paneP mark.hl, #paneQ mark.hl').forEach(m => {
+      if (!range.intersectsNode(m)) return;
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+  }
+  function act(fn) {
+    const r = passageSelection() || lastRange;
+    if (r) { try { fn(r.cloneRange()); } catch (e) { /* selection no longer valid */ } }
+    const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    hidePop();
+  }
+  $('#popHl').addEventListener('click', () => act(highlightRange));
+  $('#popClr').addEventListener('click', () => act(clearRange));
+
+  /* text size */
+  function size(d) {
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--pfs'), 10) || 18;
+    document.documentElement.style.setProperty('--pfs', Math.min(28, Math.max(14, cur + 2 * d)) + 'px');
+  }
+  $('#smaller').addEventListener('click', () => size(-1));
+  $('#larger').addEventListener('click', () => size(1));
+
+  /* submit and review */
+  function submit(force) {
+    if (reviewing) return;
+    const done = refreshProgress();
+    if (!force && done < TOTAL && !confirmBlank) {
+      confirmBlank = true;
+      $('#submit').textContent = 'Submit with ' + (TOTAL - done) + ' blank';
+      return;
+    }
+    stopTimer(); reviewing = true; hidePop();
+    const res = gradeAll(answers);
+    let right = 0; const perPart = PARTS.map(() => 0);
+    res.forEach(r => {
+      const q = ALL.find(x => x.n === r.n);
+      if (r.state === 'ok') { right++; perPart[q.part]++; }
+      const item = $('#item' + r.n);
+      item.setAttribute('data-state', r.state);
+      const blankEl = $('#blank' + r.n);
+      if (DNDOF[r.n] !== undefined) { const zz = slotEl(r.n); if (zz) zz.setAttribute('data-state', r.state); }
+      if (blankEl) { blankEl.setAttribute('data-state', r.state); blankEl.querySelectorAll('select, input').forEach(i => { i.disabled = true; }); }
+      chips[r.n].className = 'chip ' + (r.state === 'ok' ? 'ok' : 'bad');
+      const fb = item.querySelector('.fb'); fb.textContent = '';
+      const mine = answers[q.n];
+      const head = r.state === 'ok' ? 'Correct.' : (r.state === 'blank' ? 'No answer.' : 'Your answer: ' + mine + '.');
+      fb.append(h('span', { class: 'ans', text: head + (r.state === 'ok' ? '' : ' Correct answer: ' + shownAnswer(q)) }), h('span', { class: 'why', text: q.why }));
+      item.querySelectorAll('.opt').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('.mcell').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('input, select').forEach(i => { i.disabled = true; });
+    });
+    tabs.forEach((t, pi) => { const tx = perPart[pi] + '/' + partTotal(pi); t.querySelector('small').textContent = tx; groups[pi].querySelector('.plabel small').textContent = tx; });
+    const band = bandFor(right, TOTAL);
+    const used = started ? fmt(LIMIT - remaining) : '—';
+    const rs = $('#result'); rs.textContent = '';
+    rs.append(
+      h('div', { class: 'score' }, h('span', { class: 'big', text: right + '/' + TOTAL }), h('span', { class: 'band', text: 'Estimated band ' + band.toFixed(1) })),
+      h('p', { text: 'The band reads your raw score, scaled to 40 marks, against the usual Academic Reading table. Official conversion tables differ a little between test versions, so treat it as a guide. Use the Part tabs to review every question with its explanation.' }),
+      h('div', { class: 'rows' },
+        PARTS.map((p, pi) => h('div', {}, 'Part ' + (pi + 1), h('b', { text: perPart[pi] + ' of ' + partTotal(pi) }))),
+        h('div', {}, 'Time used', h('b', { text: used + ' of 60:00' }))));
+    document.body.classList.add('review'); paneQ.classList.add('review'); selVal = null; paintDnd();
+    $('#submit').hidden = true; $('#retry').hidden = false;
+    $('#timerBtn').disabled = true; paintTimer();
+    paneQ.scrollTop = 0; rs.scrollIntoView({ block: 'start' }); rs.focus({ preventScroll: true });
+  }
+  $('#submit').addEventListener('click', () => submit(false));
+
+  $('#retry').addEventListener('click', () => {
+    reviewing = false; confirmBlank = false; started = false; remaining = LIMIT; stopTimer();
+    Object.keys(answers).forEach(k => delete answers[k]);
+    paneQ.classList.remove('review'); document.body.classList.remove('review');
+    document.querySelectorAll('.q').forEach(it => { it.removeAttribute('data-state'); it.querySelector('.fb').textContent = ''; });
+    document.querySelectorAll('.blank').forEach(b => b.removeAttribute('data-state'));
+    selVal = null;
+    document.querySelectorAll('.opt, .mcell').forEach(o => o.classList.remove('is-answer', 'is-wrong'));
+    document.querySelectorAll('.q input, .q select, .blank select, .blank input').forEach(i => {
+      i.disabled = false;
+      if (i.type === 'radio') i.checked = false; else i.value = '';
+    });
+    passBodies.forEach((b, i) => { b.innerHTML = passOrig[i]; });
+    paneQ.querySelectorAll('mark.hl').forEach(m => { const par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+    $('#submit').hidden = false; $('#submit').textContent = 'Submit test'; $('#retry').hidden = true;
+    $('#timerBtn').disabled = false; setTimerIcon(false); hidePop();
+    paintDnd(); paintTimer(); refreshProgress(); showPart(0); window.scrollTo(0, 0);
+  });
+
+  /* full screen focus mode: Exit button and timer only. Starts the timer if it has not started. */
+  let usedFs = false;
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    hidePop();
+    if (on) {
+      if (!started && !reviewing && remaining > 0) runTimer();
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          usedFs = true;
+          const p = req.call(el);
+          if (p && p.catch) p.catch(() => { usedFs = false; });
+        } catch (e) { usedFs = false; }
+      }
+    } else {
+      usedFs = false;
+      if (inFs()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  $('#focusBtn').addEventListener('click', () => setFocus(true));
+  $('#exitBtn').addEventListener('click', () => setFocus(false));
+  function onFsChange() { if (usedFs && !inFs() && document.body.classList.contains('focus')) setFocus(false); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('focus')) setFocus(false); });
+
+  refreshProgress();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Winner IELTS Reading Test 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* Layout: full Academic Reading paper. Part tabs under the header, passage left, questions right, 40-question navigator along the bottom. Stacks on phones. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #17222C;
+  --muted: #5B6B79;
+  --line: #D5DCE3;
+  --accent: #1D5C88;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --hl: #FFE58F;
+  --good: #1B7549;
+  --good-soft: #E0F2E8;
+  --bad: #B0352D;
+  --bad-soft: #FBE6E4;
+  --warn: #9A5A00;
+  --brand-a: #8A5800;
+  --brand-b: #D2A02F;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pfs: 18px;
+  --exam: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, select { font: inherit; color: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand { margin: 0; display: flex; align-items: baseline; gap: 12px; line-height: 1; }
+.brand .w { font: italic 700 38px/1.1 "Playfair Display", Georgia, "Times New Roman", serif; padding-right: 4px; color: var(--brand-a); background: linear-gradient(115deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .i { font: 600 15px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.rule { width: 64px; height: 2px; margin: 8px 0 7px; background: linear-gradient(90deg, var(--brand-a), transparent); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer { font: 500 22px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 5.2em; text-align: center; }
+.timer.low { color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 12px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+.btn:hover { border-color: var(--accent); }
+.btn.icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-within, .fill:focus-visible, .sel:focus-visible, .chip:focus-visible, .tab:focus-visible, .plabel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+.pop[hidden] { display: none; }
+.pop button { border: 0; background: transparent; color: var(--bg); padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.pop button:hover { background: rgba(127,127,127,.28); }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop .sw { width: 12px; height: 12px; border-radius: 3px; background: #FFE58F; }
+.pop .x { font-size: 15px; line-height: 1; opacity: .85; }
+
+/* full screen focus mode: only Exit and the timer stay in the top bar */
+.btn.fs { display: inline-flex; align-items: center; gap: 8px; }
+.btn.exit { display: none; align-items: center; gap: 8px; font-weight: 600; }
+body.focus header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+body.focus .brandbox, body.focus .tabs, body.focus #smaller, body.focus #larger, body.focus #timerBtn, body.focus #focusBtn { display: none; }
+body.focus .btn.exit { display: inline-flex; justify-self: start; }
+body.focus .tools { justify-self: center; }
+body.focus .app { padding-block: 8px; gap: 8px; }
+
+/* part tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; line-height: 1.2; }
+.tab small { font: 500 12px var(--mono); margin-left: 8px; opacity: .8; font-variant-numeric: tabular-nums; }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* panes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; }
+#paneQ { font-size: calc(var(--pfs) - 1px); }
+.pane { font-family: var(--exam); font-size: var(--pfs); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: auto; padding: 22px 26px; }
+.passage h2 { margin: 0 0 4px; font: 700 1.4em/1.25 var(--exam); text-wrap: balance; }
+.passage .sub { margin: 0 0 18px; color: var(--muted); font-size: .89em; font-style: italic; }
+.para { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 0 6px; margin-bottom: 14px; }
+.pl { font: 700 .95em/2.1 var(--exam); color: var(--accent); }
+.para p { margin: 0; font: 400 1em/1.7 var(--exam); max-width: 68ch; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 2px; }
+
+/* questions */
+.group { margin-bottom: 26px; }
+.group h3 { margin: 0 0 4px; font-size: 1.12em; font-weight: 700; }
+.instr { margin: 0 0 14px; color: var(--muted); font-size: .94em; max-width: 62ch; }
+.instr b { color: var(--ink); font-weight: 600; }
+.lst { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--bg); }
+.lst > b { display: block; margin-bottom: 4px; }
+.li { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 6px; }
+.rn { font-weight: 700; color: var(--accent); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; color: var(--muted); }
+.ex b { color: var(--ink); }
+.ex em { font-size: .82em; }
+.q { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 12px 10px; margin: 0 -10px; border-radius: 8px; }
+.qn { font: 700 1em/1.5 var(--exam); color: var(--accent); }
+.stem { margin: 0 0 8px; }
+.stem.inline { margin: 0; }
+.opts { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; cursor: pointer; }
+.opt:hover > span:not(.ol) { color: var(--accent); }
+.opt input { margin: 4px 0 0; accent-color: var(--accent); }
+.opt:has(input:checked) > span:not(.ol) { color: var(--accent); }
+.opt .ol { font: 700 1em/1.5 var(--exam); color: var(--muted); }
+.fill { font: inherit; width: 11em; max-width: 100%; padding: 3px 8px; border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 4px 4px 0 0; margin: 0 3px; }
+.sel { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 6.5em; max-width: 100%; margin-left: 8px; }
+.stem:not(.inline) + .sel { margin-left: 0; }
+.fb { grid-column: 2; margin-top: 8px; font-size: .94em; display: none; }
+.fb .ans { font-weight: 600; }
+.fb .why { color: var(--muted); display: block; margin-top: 2px; max-width: 62ch; }
+.review .fb { display: block; }
+.q[data-state="ok"] { background: var(--good-soft); }
+.q[data-state="bad"], .q[data-state="blank"] { background: var(--bad-soft); }
+.q[data-state="ok"] .qn { color: var(--good); }
+.q[data-state="bad"] .qn, .q[data-state="blank"] .qn { color: var(--bad); }
+.opt.is-answer > span:not(.ol) { color: var(--good); font-weight: 600; }
+.opt.is-wrong > span:not(.ol) { color: var(--bad); text-decoration: line-through; }
+.review .opt, .review .fill { pointer-events: none; }
+
+/* summary completion with a word list */
+.sumbox { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface); }
+.sumhead { margin: 0 0 6px; font-weight: 700; }
+.sumtext { margin: 0; line-height: 2.2; max-width: 68ch; }
+.blank { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 3px; white-space: nowrap; }
+.blank .qn { font-size: .95em; }
+.blank .sel { margin-left: 0; min-width: 5.5em; padding: 2px 6px; }
+.blank[data-state="ok"] .sel { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .sel, .blank[data-state="blank"] .sel { border-color: var(--bad); background: var(--bad-soft); }
+.q.sumrev { display: none; }
+.review .q.sumrev { display: grid; }
+
+/* result */
+.result { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; background: var(--bg); }
+.review .result { display: block; }
+.result .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 500 36px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.band { font-size: 1em; font-weight: 700; }
+.result p { margin: 8px 0 0; color: var(--muted); font-size: .82em; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.rows div { border-top: 1px solid var(--line); padding-top: 6px; font-size: .82em; color: var(--muted); }
+.rows b { display: block; font: 500 16px/1.4 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* footer navigator */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px; }
+.ngroup { flex: none; display: flex; align-items: center; gap: 6px; }
+.plabel { border: 0; background: none; font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 4px 2px; }
+.ngroup.active .plabel { color: var(--accent); }
+.chip { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: 500 13px/1 var(--mono); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.chip.bad { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+  main { display: block; overflow: auto; }
+  .pane { overflow: visible; margin-bottom: 12px; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="app">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="w">Winner</span><span class="i">IELTS</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Academic Reading · Test 5 · 40 questions · 60 minutes</p>
+    </div>
+    <button class="btn exit" id="exitBtn" type="button" title="Exit full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+    <div class="tools">
+      <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="btn" id="larger" type="button" aria-label="Larger text">A+</button>
+      <div class="timer" id="timer" role="timer" aria-live="off">60:00</div>
+      <button class="btn icon" id="timerBtn" type="button" aria-label="Start timer" title="Start timer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <button class="btn fs" id="focusBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test parts"></div>
+
+  <main id="main">
+    <section class="pane passage" id="paneP" aria-label="Reading passage"></section>
+    <section class="pane" id="paneQ" aria-label="Questions">
+      <div class="result" id="result" tabindex="-1"></div>
+      <div id="qparts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+    <span class="count" id="count">0 of 40 answered</span>
+    <button class="btn primary" id="submit" type="button">Submit test</button>
+    <button class="btn" id="retry" type="button" hidden>Try again</button>
+  </footer>
+</div>
+
+<script>
+//#core-start
+const TFNG = ['True', 'False', 'Not Given'];
+const YNNG = ['Yes', 'No', 'Not Given'];
+const TFNG_INSTR = 'Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.';
+
+const PARTS = [
+ {
+  "title": "A Study of Reef Fish",
+  "range": [
+   1,
+   13
+  ],
+  "passage": [
+   [
+    "A",
+    "A coral reef is among the most crowded habitats on Earth, and the fish that live there are often small, quick and wary. Studying them is therefore harder than it looks. A research team that wanted to understand the fish of one reef began by dividing it into several sites, chosen to include a sheltered lagoon, an exposed outer slope and a shallow flat. At each site, divers laid a measuring tape along the reef and swam slowly beside it, noting every fish seen within a strip a few metres wide. This method, known as a visual census, records the species, the number of individuals and an estimate of their length. The divers returned to each site at regular intervals over about two years, so that the team could see how numbers rose and fell with the seasons."
+   ],
+   [
+    "B",
+    "Counting by eye has obvious weaknesses. Some fish hide in crevices all day and are never recorded. Others, especially large predators, swim away when divers approach, while a few curious species come closer and may be counted twice. To check the divers' figures, the team also left waterproof cameras on the reef, which filmed the same strips for several hours without any human presence. The footage showed more shy fish than the divers had noted, though it was slow to analyse, because every hour of film had to be watched by a person. The researchers concluded that neither method was sufficient alone, and that the divers' figures were best treated as a minimum rather than a precise total. Even so, because the same method was used at every visit, the figures could still be compared fairly from one season to the next."
+   ],
+   [
+    "C",
+    "To learn what individual fish do, the researchers caught several hundred of them using small hand nets and a mild anaesthetic. Each fish was measured and given a tiny coloured tag beneath the skin near its tail, then released at the spot where it was caught. Because every tag carried its own colour code, a diver could later identify a fish from a distance without disturbing it. A small number of larger fish were fitted with miniature transmitters, whose signals were picked up by receivers fixed to the reef. The results surprised many people. Most of the small fish stayed on a small patch of reef, often only a few metres across, for months at a time, returning each night to the same crevice or coral head. Larger fish ranged more widely, but they too followed regular routes between feeding areas and resting places."
+   ],
+   [
+    "D",
+    "Where the young fish come from is a different question. Most reef fish release eggs into the water, and the larvae that hatch drift in the open sea for a period of weeks before they find a reef and settle. It was once assumed that they were carried passively by currents, and that a reef's young must therefore come from reefs many kilometres away. The team examined a feature called the otolith, a tiny stone in the fish's ear that usually adds a new ring each day. By counting the rings, the researchers could work out how long each young fish had spent as a larva. The chemical make-up of the otolith also varies slightly with the water in which it forms, which gives clues to where the fish spent its early life. Together, these methods suggested that a surprising share of larvae had stayed close to the reef where they were born, while others had travelled much farther. Larvae can also swim, and they may use sound and smell to steer towards a reef."
+   ],
+   [
+    "E",
+    "The study also showed that fish use the reef in a very uneven way. Newly settled fish were found mostly in shallow areas of branching coral and in beds of seagrass at the edge of the reef, where narrow gaps between branches gave protection from predators. As they grew, many moved to deeper parts of the reef with larger crevices, a change that took place over a few months. Some species, however, remained loyal to one kind of habitat throughout their lives. Where a particular coral had been damaged by a storm, the young fish that normally lived among it were scarce for a year or more afterwards. These patterns suggest that a reef is not a single habitat but a mosaic of parts, each with its own role, and that the loss of one part may affect the fish in all the others."
+   ],
+   [
+    "F",
+    "Finally, the team compared sites inside a protected area, where fishing was banned, with similar sites outside it. Inside the protected area, fish were generally larger and more numerous, and predatory species that are popular with fishermen were much more common. Some researchers argue that protected areas also act as a source of larvae and of adult fish that move out into neighbouring waters, which would benefit local fishing communities. The team was cautious, however. The protected sites had been chosen partly because they were healthy reefs, so some of the difference may have been due to the habitat rather than to the ban on fishing. They recommended that future studies measure fish at the same sites both before and after protection begins. Even with these limits, the work shows what patient observation can reveal about a habitat that looks, to a casual swimmer, like a confusion of colour and movement."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.",
+    "qs": [
+     {
+      "n": 1,
+      "text": "The researchers studied more than one kind of reef environment.",
+      "answer": "True",
+      "why": "Paragraph A says the reef was divided into sites that included a sheltered lagoon, an exposed outer slope and a shallow flat."
+     },
+     {
+      "n": 2,
+      "text": "The divers' counts were treated as an exact total of the fish present.",
+      "answer": "False",
+      "why": "Paragraph B says the divers' figures were best treated as a minimum rather than a precise total."
+     },
+     {
+      "n": 3,
+      "text": "The cameras recorded more fish in the lagoon than on the exposed slope.",
+      "answer": "Not Given",
+      "why": "Paragraph B describes the cameras but gives no comparison between the lagoon and the slope."
+     },
+     {
+      "n": 4,
+      "text": "Divers could recognise tagged fish without having to catch them a second time.",
+      "answer": "True",
+      "why": "Paragraph C says every tag carried its own colour code, so a diver could identify a fish from a distance."
+     },
+     {
+      "n": 5,
+      "text": "The study found that very few larvae remained near the reef where they were born.",
+      "answer": "False",
+      "why": "Paragraph D says a surprising share of larvae had stayed close to the reef where they were born."
+     },
+     {
+      "n": 6,
+      "text": "Newly settled fish grew faster in seagrass beds than in branching coral.",
+      "answer": "Not Given",
+      "why": "Paragraph E says where young fish were found but says nothing about their growth rates."
+     },
+     {
+      "n": 7,
+      "text": "The researchers admitted that the condition of the reef itself might explain part of the higher fish numbers in the protected area.",
+      "answer": "True",
+      "why": "Paragraph F says some of the difference may have been due to the habitat rather than to the ban on fishing."
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the sentences below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+    "qs": [
+     {
+      "n": 8,
+      "text": "The diving method that records species, numbers and estimated lengths is known as a ___.",
+      "accept": [
+       "visual census"
+      ],
+      "show": "visual census",
+      "why": "Paragraph A: this method, known as a visual census, records the species, the number of individuals and an estimate of their length."
+     },
+     {
+      "n": 9,
+      "text": "To check the divers' figures, the team left waterproof ___ on the reef.",
+      "accept": [
+       "cameras"
+      ],
+      "show": "cameras",
+      "why": "Paragraph B: the team also left waterproof cameras on the reef."
+     },
+     {
+      "n": 10,
+      "text": "Each fish that was caught was given a tiny coloured ___ beneath the skin.",
+      "accept": [
+       "tag"
+      ],
+      "show": "tag",
+      "why": "Paragraph C: each fish was given a tiny coloured tag beneath the skin near its tail."
+     },
+     {
+      "n": 11,
+      "text": "Researchers counted the daily rings in the ___, a tiny stone in the fish's ear.",
+      "accept": [
+       "otolith"
+      ],
+      "show": "otolith",
+      "why": "Paragraph D: the feature is called the otolith, a tiny stone in the fish's ear that adds a ring each day."
+     },
+     {
+      "n": 12,
+      "text": "Newly settled fish were found mostly in shallow branching coral and in beds of ___.",
+      "accept": [
+       "seagrass"
+      ],
+      "show": "seagrass",
+      "why": "Paragraph E: newly settled fish were found in branching coral and in beds of seagrass."
+     },
+     {
+      "n": 13,
+      "text": "In the protected area that was studied, fishing was ___.",
+      "accept": [
+       "banned"
+      ],
+      "show": "banned",
+      "why": "Paragraph F: the protected area was one where fishing was banned."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Children's Understanding of Television Advertising",
+  "range": [
+   14,
+   26
+  ],
+  "passage": [
+   [
+    "A",
+    "Television advertising is designed to be noticed, and for most of its history it has been broadcast to audiences that include children. Parents and teachers have long wondered how much young viewers grasp of what they are watching. The question is less simple than it appears, because understanding an advertisement is not a single skill. Researchers commonly separate it into several parts: recognising that an advertisement is not part of the programme, knowing that it has been made to persuade, and being able to doubt what it claims. Each part seems to develop at a different pace, and a child may possess one without the others. Much of the public argument about children and advertising arises from confusion between them. A person who says that children can tell what an advertisement is may be speaking about the first part only, while a critic who says that children cannot understand advertisements may have the second or third in mind."
+   ],
+   [
+    "B",
+    "The first part appears earliest. Many studies suggest that children of about four or five can usually pick out an advertisement from the programme around it, although younger children often cannot. The cues they use, however, are mainly on the surface: advertisements are short, they are bright and they interrupt a story. A child who has learned that the cartoon stops when the music changes may be recognising a pattern rather than a purpose. This is why researchers regard the ability to separate the two as a necessary start and no more than that. Asked why advertisements exist, children at this age tend to answer that they are there to give the viewer a rest, or to show what can be bought, without any sense that someone is trying to change their mind."
+   ],
+   [
+    "C",
+    "Understanding persuasive intent comes later. In many studies, a majority of children aged roughly between seven and eight can explain that advertisements are meant to make people buy things, although results vary from one study to another. Measuring this has proved difficult. A young child may sense that an advertisement wants something without being able to put the idea into words, so a test that demands a spoken explanation will tend to underestimate what children know. Researchers have therefore devised tasks that rely on pictures or simple choices, and these have generally found that an understanding of intent begins to appear a little earlier than word-based tests suggest. The age at which a child understands advertising thus depends partly on how understanding is defined, and anyone who quotes a single age should be treated with caution."
+   ],
+   [
+    "D",
+    "Knowing that an advertisement is trying to persuade is not the same as being unmoved by it. Scepticism, the habit of doubting what is claimed, tends to emerge later still, often around the age of ten or eleven, when children begin to notice exaggeration and to complain that a toy never looks like that in real life. Yet even then, knowledge is no guarantee of protection. Some researchers argue that children possess the relevant knowledge but fail to call it to mind while they are absorbed in a lively advertisement, particularly one built around a favourite character or a catchy tune. Adults are not immune either, since most people have bought something they did not need while fully aware of how it was sold. For this reason, a number of scholars prefer to describe a child's defences as available rather than automatic."
+   ],
+   [
+    "E",
+    "The family is usually the first source of help. Studies of households suggest that parents who watch with children and talk about what they see tend to raise more sceptical viewers, but such studies cannot show cause and effect, since parents who talk about television may differ in other ways too. Many parents also lack the time. Schools have therefore been urged to teach media literacy, in which pupils compare advertisements, identify the techniques used to make products attractive and discuss who pays for television. Such lessons seem to help children name the methods of persuasion more quickly. Critics point out, though, that their effects often fade and that children may merely repeat what they have been told, without applying it when they are watching alone. Supporters reply that a skill practised regularly is more likely to last."
+   ],
+   [
+    "F",
+    "The sharpest disagreement concerns regulation. Some argue that if young children cannot grasp the purpose of advertising, then aiming it at them is unfair, and that restrictions on commercials during children's programmes, particularly for sweets and fast food, are justified. Others reply that responsibility belongs to parents, that restrictions reduce the revenue which pays for children's programmes, and that limits on television would simply push advertisers towards the internet, where activity is harder to monitor. There is also dispute over the evidence: some studies find that exposure to advertising influences what children ask for, while others find the effect small compared with other influences such as friends and family. The argument is thus partly empirical and partly a question of values: how much weight should be given to the protection of children, and how much to the freedom of parents, broadcasters and advertisers to make their own decisions?"
+   ]
+  ],
+  "groups": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.",
+    "qs": [
+     {
+      "n": 14,
+      "text": "According to paragraph A, why is public argument about children and advertising often confusing?",
+      "options": [
+       "Researchers have not studied how many children watch television.",
+       "Advertisements have changed too quickly for anyone to study them.",
+       "Speakers may be referring to different parts of what it means to understand advertising.",
+       "Parents and teachers have never asked how much children understand."
+      ],
+      "answer": "C",
+      "why": "Paragraph A says understanding has several parts, and that one speaker may mean the first part while a critic has the second or third in mind."
+     },
+     {
+      "n": 15,
+      "text": "What does paragraph B say about children of about four or five?",
+      "options": [
+       "They can often pick out advertisements by surface features without grasping their purpose.",
+       "They understand that advertisers are trying to change their minds.",
+       "They are less able than younger children to separate advertisements from programmes.",
+       "They usually enjoy advertisements more than the programmes around them."
+      ],
+      "answer": "A",
+      "why": "Paragraph B says the cues they use are mainly on the surface and that they show no sense that someone is trying to change their mind."
+     },
+     {
+      "n": 16,
+      "text": "Why have researchers designed tasks based on pictures or simple choices?",
+      "options": [
+       "Spoken answers are harder for researchers to mark.",
+       "Older children often refuse to answer questions about advertisements.",
+       "They wanted to show that young children understand nothing about advertising.",
+       "Young children may understand more than they can express in words."
+      ],
+      "answer": "D",
+      "why": "Paragraph C says a young child may sense what an advertisement wants without being able to put it into words, so spoken tests underestimate understanding."
+     },
+     {
+      "n": 17,
+      "text": "What does paragraph D suggest about scepticism?",
+      "options": [
+       "It develops before children can recognise advertisements.",
+       "Children may have it but fail to use it while absorbed in an advertisement.",
+       "Adults tend to lose it as they grow older.",
+       "It is built up mainly through liking a favourite character."
+      ],
+      "answer": "B",
+      "why": "Paragraph D says children may possess the knowledge but fail to call it to mind while absorbed in a lively advertisement."
+     },
+     {
+      "n": 18,
+      "text": "What point is made about media-literacy lessons in paragraph E?",
+      "options": [
+       "They have proved more effective than discussion with parents.",
+       "Most parents object to them.",
+       "They may help children in the short term, but their lasting effect is doubted.",
+       "They teach children to avoid watching television."
+      ],
+      "answer": "C",
+      "why": "Paragraph E says the lessons help children name methods of persuasion, but critics say the effects often fade."
+     },
+     {
+      "n": 19,
+      "text": "What does the writer conclude about the argument over regulation in paragraph F?",
+      "options": [
+       "Studies have proved that advertising harms children.",
+       "Television advertising is easier to monitor than internet advertising.",
+       "Most broadcasters now support restrictions.",
+       "It depends partly on values as well as on evidence."
+      ],
+      "answer": "D",
+      "why": "Paragraph F says the argument is partly empirical and partly a question of values."
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the sentences below. Write <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.",
+    "qs": [
+     {
+      "n": 20,
+      "text": "Researchers commonly divide the understanding of advertising into several ___.",
+      "accept": [
+       "parts"
+      ],
+      "show": "parts",
+      "why": "Paragraph A: researchers separate understanding into several parts."
+     },
+     {
+      "n": 21,
+      "text": "The cues that young children rely on to spot an advertisement are mainly on the ___.",
+      "accept": [
+       "surface"
+      ],
+      "show": "surface",
+      "why": "Paragraph B: the cues they use are mainly on the surface."
+     },
+     {
+      "n": 22,
+      "text": "Many children can explain the purpose of advertisements by the time they are aged between seven and ___.",
+      "accept": [
+       "eight",
+       "8"
+      ],
+      "show": "eight",
+      "why": "Paragraph C: children aged roughly between seven and eight can explain that advertisements are meant to make people buy things."
+     },
+     {
+      "n": 23,
+      "text": "To avoid relying on words, researchers have used tasks based on pictures or simple ___.",
+      "accept": [
+       "choices"
+      ],
+      "show": "choices",
+      "why": "Paragraph C: tasks that rely on pictures or simple choices."
+     },
+     {
+      "n": 24,
+      "text": "Some researchers believe that children fail to use their knowledge when they are ___ in a lively advertisement.",
+      "accept": [
+       "absorbed"
+      ],
+      "show": "absorbed",
+      "why": "Paragraph D: children fail to call knowledge to mind while they are absorbed in a lively advertisement."
+     },
+     {
+      "n": 25,
+      "text": "Critics of media-literacy lessons say that their effects often ___.",
+      "accept": [
+       "fade"
+      ],
+      "show": "fade",
+      "why": "Paragraph E: critics point out that the effects often fade."
+     },
+     {
+      "n": 26,
+      "text": "Opponents of restrictions say they would reduce the ___ that pays for children's programmes.",
+      "accept": [
+       "revenue"
+      ],
+      "show": "revenue",
+      "why": "Paragraph F: restrictions reduce the revenue which pays for children's programmes."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Design in the Modern World",
+  "range": [
+   27,
+   40
+  ],
+  "passage": [
+   [
+    "A",
+    "Few people give much thought to the design of the things they use. Yet almost everything in a modern home or city, from the handle of a cup to the layout of a station, has been shaped by someone who made decisions about how it should look and behave. To design is to plan an object or space deliberately for its use, rather than to leave its character to chance. People have always made tools and buildings with care, but only since the growth of industry has designing become an occupation in its own right, separate from the making itself. That separation has given designers considerable influence over daily life, and it has raised questions about what they owe to the people who use their work."
+   ],
+   [
+    "B",
+    "A popular principle in the twentieth century held that form should follow function: an object ought to look like what it does, and anything that does not serve its purpose should be removed. The principle had a certain appealing honesty about it, and it produced some clean and durable objects. Yet function alone seldom settles what a thing should look like. A kettle must hold water and resist heat, but it can do so in a hundred shapes, and the final choice rests on judgement. Moreover, appearance is itself part of how an object works. People look after things they find attractive, and a tool that gives pleasure is likely to be used and kept rather than discarded. Critics of strict functionalism add that bare surfaces can feel cold, and that ornament, far from being a waste, can express meaning and belonging."
+   ],
+   [
+    "C",
+    "The arrival of mass production changed the designer's role. Before factories, a craftsman usually made an object from start to finish, adapting each piece to the customer in front of him. In a factory, by contrast, one design is multiplied thousands of times, so any flaw is multiplied too, and the designer has to anticipate problems before production begins. The work was also divided: one person drew the shape, another selected the materials, and a third planned how the object would be assembled. Some observers regret the loss of individual skill. Others point out that industry made good design affordable to people who previously could not have owned it, and that this was a real gain for ordinary households."
+   ],
+   [
+    "D",
+    "Whatever its merits, a design must eventually be used by real people, and real people seldom behave as designers expect. Few read instructions; most pull a handle that looks made for pulling, and a door that needs a sign saying 'push' has failed, however elegant it may be. The approach known as user-centred design therefore begins with observation. Designers watch people attempt tasks, note where they hesitate or make mistakes, and alter the object accordingly. In many cases, what is called user error is really a failure of design, since a well-conceived object makes the wrong action difficult. Sceptics respond that products tested on average users may become bland, and that a design shaped entirely by existing habits will never offer anything unfamiliar. The balance between the two risks is rarely easy to strike."
+   ],
+   [
+    "E",
+    "A related claim is that good design is largely invisible. A well-made pavement, a clear timetable or a comfortable chair attracts no attention; people notice design chiefly when it fails, as with the tin that will not open or the sign that cannot be read. This creates an awkward problem for the profession, because its finest work earns little praise, and the public tends to credit designers only for objects that are striking or unusual. Some designers have responded by embracing the conspicuous, producing objects that announce themselves. Others regard such display as vanity and suggest that a designer's success is better measured by the absence of complaint."
+   ],
+   [
+    "F",
+    "Perhaps the sharpest challenge concerns the lifespan of products. Many consumer goods are replaced after a few years, not because they have worn out but because a newer model has appeared, or because a broken part cannot be mended. Critics hold that designers share the blame, since they create shapes and features that make last year's version look outdated, and they seal components in ways that make repair impractical. Designers reply that they work for clients who set the brief, and that a product which fails to sell benefits no one. There is disagreement about remedies too. Some call for durable, repairable goods built to last for decades. Yet the question is less simple than critics often assume: in the case of electronic goods, an efficient new model may use less energy than an old one, so the greener choice is not always to keep the older product."
+   ],
+   [
+    "G",
+    "These disputes show that design is not a technical field with settled answers. Designers differ over whether their duty lies chiefly to the user, the client, the maker or the wider environment, and over whether beauty is a luxury or a necessity. Perhaps the only point of wide agreement is that nothing is designed neutrally: every object embodies choices about who will use it, and how. Whether the profession should therefore take a more active moral role, or confine itself to solving the problems it is given, remains an open question."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "summary",
+    "instr": "Complete the summary using the list of words, <b>A–I</b>, below. Write the correct letter, <b>A–I</b>.",
+    "heading": "Function, appearance and mass production",
+    "text": "A twentieth-century principle held that the [[27]] of an object should follow its purpose, and that anything serving no purpose should be removed. The principle seemed to have a certain [[28]] about it, and it produced clean, durable objects. However, function alone seldom determines what an object looks like, since the same task can be met in many shapes and the final choice rests on [[29]]. Appearance is also part of how an object works, because people tend to take care of things they find [[30]]. Critics of strict functionalism add that bare surfaces can feel [[31]]. The coming of mass production changed the designer's role. A craftsman once adapted each piece to a single customer, whereas a factory design is multiplied thousands of times, so the designer has to [[32]] problems before production begins. The work was also divided among several people. Some observers regret the loss of individual skill, but others point out that industry made good design affordable for ordinary households.",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I"
+    ],
+    "list": [
+     [
+      "A",
+      "anticipate"
+     ],
+     [
+      "B",
+      "attractive"
+     ],
+     [
+      "C",
+      "cold"
+     ],
+     [
+      "D",
+      "cost"
+     ],
+     [
+      "E",
+      "form"
+     ],
+     [
+      "F",
+      "heavy"
+     ],
+     [
+      "G",
+      "honesty"
+     ],
+     [
+      "H",
+      "ignore"
+     ],
+     [
+      "I",
+      "judgement"
+     ]
+    ],
+    "listTitle": "List of Words",
+    "qs": [
+     {
+      "n": 27,
+      "answer": "E",
+      "why": "Paragraph B: form should follow function, so the form of an object should follow its purpose."
+     },
+     {
+      "n": 28,
+      "answer": "G",
+      "why": "Paragraph B: the principle had a certain appealing honesty about it."
+     },
+     {
+      "n": 29,
+      "answer": "I",
+      "why": "Paragraph B: a kettle can take a hundred shapes, and the final choice rests on judgement."
+     },
+     {
+      "n": 30,
+      "answer": "B",
+      "why": "Paragraph B: people look after things they find attractive."
+     },
+     {
+      "n": 31,
+      "answer": "C",
+      "why": "Paragraph B: critics say bare surfaces can feel cold."
+     },
+     {
+      "n": 32,
+      "answer": "A",
+      "why": "Paragraph C: because flaws are multiplied in a factory, the designer has to anticipate problems before production begins."
+     }
+    ]
+   },
+   {
+    "type": "radio",
+    "opts": [
+     "Yes",
+     "No",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the views of the writer in Reading Passage 3? Choose <b>Yes</b> if the statement agrees with the views of the writer,<br><b>No</b> if the statement contradicts the views of the writer,<br>or <b>Not Given</b> if it is impossible to say what the writer thinks about this.",
+    "qs": [
+     {
+      "n": 33,
+      "text": "Many mistakes made by users should really be blamed on the design of the object.",
+      "answer": "Yes",
+      "why": "Paragraph D says that in many cases what is called user error is really a failure of design."
+     },
+     {
+      "n": 34,
+      "text": "The writer believes that the public generally gives designers credit for ordinary, everyday objects.",
+      "answer": "No",
+      "why": "Paragraph E says the public tends to credit designers only for objects that are striking or unusual."
+     },
+     {
+      "n": 35,
+      "text": "The writer thinks that governments should set minimum lifespans for consumer goods.",
+      "answer": "Not Given",
+      "why": "Paragraph F discusses the lifespan of products but never mentions government action or minimum lifespans."
+     },
+     {
+      "n": 36,
+      "text": "The writer suggests that replacing an old electronic device can sometimes be better for the environment.",
+      "answer": "Yes",
+      "why": "Paragraph F says an efficient new electronic model may use less energy, so keeping the older product is not always the greener choice."
+     }
+    ]
+   },
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "instr": "Complete each sentence with the correct ending, <b>A–F</b>, below. Write the correct letter, <b>A–F</b>.",
+    "qs": [
+     {
+      "n": 37,
+      "text": "Mass production",
+      "answer": "D",
+      "why": "Paragraph C says industry made good design affordable to people who previously could not have owned it."
+     },
+     {
+      "n": 38,
+      "text": "User-centred design",
+      "answer": "F",
+      "why": "Paragraph D says it begins with observation: designers watch people attempt tasks and note where they hesitate."
+     },
+     {
+      "n": 39,
+      "text": "Good design",
+      "answer": "C",
+      "why": "Paragraph E says people notice design chiefly when it fails."
+     },
+     {
+      "n": 40,
+      "text": "The short lifespan of many products",
+      "answer": "A",
+      "why": "Paragraph F says critics blame designers for making last year's version look outdated."
+     }
+    ],
+    "list": [
+     [
+      "A",
+      "is partly blamed on designers whose new models make older ones look outdated."
+     ],
+     [
+      "B",
+      "requires every object to be decorated before it is sold."
+     ],
+     [
+      "C",
+      "is noticed chiefly when something fails to work."
+     ],
+     [
+      "D",
+      "has made well-designed goods affordable to households that once could not buy them."
+     ],
+     [
+      "E",
+      "is mainly a concern of craftsmen who work without factories."
+     ],
+     [
+      "F",
+      "depends on watching people attempt tasks and noting where they hesitate."
+     ]
+    ],
+    "listTitle": "List of Endings"
+   }
+  ]
+ }
+];
+
+const ALL = PARTS.flatMap((p, pi) => p.groups.flatMap(g => g.qs.map(q => Object.assign({}, q, { type: g.type, part: pi, group: g }))));
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[.,;:!?"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(q, given) {
+  const g = norm(given);
+  if (!g) return false;
+  if (q.type === 'fill') return q.accept.some(a => norm(a) === g);
+  return norm(q.answer) === g;
+}
+function shownAnswer(q) {
+  if (q.type === 'fill') return q.show;
+  if (q.type === 'mcq') return q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)];
+  if ((q.type === 'select' || q.type === 'summary') && q.group.list) { const hit = q.group.list.find(x => x[0] === q.answer); return q.answer + '. ' + (hit ? hit[1] : ''); }
+  return q.answer;
+}
+function bandFor(raw, total) {
+  const s = Math.round(raw / total * 40);
+  const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (const [min, b] of t) if (s >= min) return b;
+  return 2;
+}
+function gradeAll(answers) {
+  return ALL.map(q => {
+    const given = answers[q.n] || '';
+    const state = !norm(given) ? 'blank' : (isCorrect(q, given) ? 'ok' : 'bad');
+    return { n: q.n, state, part: q.part };
+  });
+}
+//#core-end
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(kid => { if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid)); });
+    }
+    return e;
+  }
+
+  const answers = {};
+  let reviewing = false, confirmBlank = false, activePart = 0;
+  const TOTAL = ALL.length;
+  const paneP = $('#paneP'), paneQ = $('#paneQ'), qParts = $('#qparts');
+  const passBodies = [], passOrig = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* passages */
+  PARTS.forEach((p, pi) => {
+    const body = h('div', { class: 'pbody' });
+    p.passage.forEach(([id, text]) => body.append(h('div', { class: 'para', id: 'p' + pi + id }, h('span', { class: 'pl', text: id }), h('p', { text }))));
+    paneP.append(h('div', { class: 'ppart', id: 'pass' + pi, hidden: pi !== 0 },
+      h('h2', { text: p.title }),
+      h('p', { class: 'sub', text: 'You should spend about 20 minutes on Questions ' + p.range[0] + '–' + p.range[1] + ', which are based on Reading Passage ' + (pi + 1) + ' below.' }),
+      body));
+    passBodies[pi] = body; passOrig[pi] = body.innerHTML;
+  });
+
+  /* questions */
+  function setAnswer(n, v) {
+    answers[n] = v; confirmBlank = false;
+    $('#submit').textContent = 'Submit test';
+    refreshProgress();
+  }
+  PARTS.forEach((p, pi) => {
+    const wrap = h('div', { class: 'qpart', id: 'qp' + pi, hidden: pi !== 0 });
+    p.groups.forEach(g => {
+      const nums = g.qs.map(q => q.n);
+      const sec = h('section', { class: 'group' },
+        h('h3', { text: nums.length > 1 ? 'Questions ' + nums[0] + '–' + nums[nums.length - 1] : 'Question ' + nums[0] }),
+        h('p', { class: 'instr', html: g.instr }));
+      if (g.list) {
+        sec.append(h('div', { class: 'lst' }, h('b', { text: g.listTitle || 'List of Headings' }),
+          g.list.map(([v, t]) => h('div', { class: 'li' }, h('span', { class: 'rn', text: v }), h('span', { text: t })))));
+      }
+      if (g.example) sec.append(h('div', { class: 'ex' }, h('span', { text: g.example.text }), h('b', { text: g.example.value }), h('em', { text: '(example)' })));
+      if (g.type === 'summary') {
+        const para = h('p', { class: 'sumtext' });
+        g.text.split(/\[\[(\d+)\]\]/).forEach((chunk, i) => {
+          if (i % 2 === 0) { if (chunk) para.append(chunk); return; }
+          const bn = +chunk;
+          const bsel = h('select', { class: 'sel', id: 'q' + bn, 'aria-label': 'Answer for question ' + bn, onchange: (e) => setAnswer(bn, e.target.value) },
+            h('option', { value: '', text: 'Choose' }),
+            g.values.map(v => h('option', { value: v, text: v + '. ' + ((g.list.find(x => x[0] === v) || [])[1] || '') })));
+          para.append(h('span', { class: 'blank', id: 'blank' + bn }, h('b', { class: 'qn', text: String(bn) }), bsel));
+        });
+        sec.append(h('div', { class: 'sumbox' }, g.heading ? h('p', { class: 'sumhead', text: g.heading }) : null, para));
+      }
+      g.qs.forEach(q => {
+        if (g.type === 'summary') {
+          sec.append(h('div', { class: 'q sumrev', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), h('div', { class: 'qbody' }, h('p', { class: 'stem', text: 'Blank ' + q.n })), h('div', { class: 'fb' })));
+          return;
+        }
+        const body = h('div', { class: 'qbody' });
+        if (g.type === 'radio') {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          g.opts.forEach(o => {
+            opts.append(h('label', { class: 'opt', 'data-v': o },
+              h('input', { type: 'radio', name: 'q' + q.n, value: o, id: 'q' + q.n + '_' + o.replace(' ', ''), onchange: () => setAnswer(q.n, o) }),
+              h('span', { text: o })));
+          });
+          body.append(opts);
+        } else if (g.type === 'fill') {
+          const parts = q.text.split('___');
+          const input = h('input', { class: 'fill', type: 'text', id: 'q' + q.n, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + q.n, oninput: (e) => setAnswer(q.n, e.target.value) });
+          body.append(h('p', { class: 'stem' }, parts[0], input, parts[1]));
+        } else if (g.type === 'select') {
+          const sel = h('select', { class: 'sel', id: 'q' + q.n, 'aria-label': 'Answer for question ' + q.n, onchange: (e) => setAnswer(q.n, e.target.value) },
+            h('option', { value: '', text: 'Choose' }), g.values.map(v => h('option', { value: v, text: v })));
+          if (g.inline) body.append(h('p', { class: 'stem inline' }, q.text, sel));
+          else body.append(h('p', { class: 'stem', text: q.text }), sel);
+        } else {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          q.options.forEach((t, i) => {
+            const L = 'ABCD'[i];
+            opts.append(h('label', { class: 'opt', 'data-v': L },
+              h('input', { type: 'radio', name: 'q' + q.n, value: L, id: 'q' + q.n + '_' + L, onchange: () => setAnswer(q.n, L) }),
+              h('span', { class: 'ol', text: L }), h('span', { text: t })));
+          });
+          body.append(opts);
+        }
+        sec.append(h('div', { class: 'q', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), body, h('div', { class: 'fb' })));
+      });
+      wrap.append(sec);
+    });
+    qParts.append(wrap);
+  });
+
+  /* tabs and navigator */
+  const tabs = [], groups = [], chips = {};
+  PARTS.forEach((p, pi) => {
+    const tab = h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': pi === 0 ? 'true' : 'false', onclick: () => showPart(pi) },
+      'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) }));
+    tabs.push(tab); $('#tabs').append(tab);
+    const grp = h('div', { class: 'ngroup' + (pi === 0 ? ' active' : '') }, h('button', { class: 'plabel', type: 'button', text: 'Part ' + (pi + 1), onclick: () => showPart(pi) }));
+    ALL.filter(q => q.part === pi).forEach(q => {
+      const c = h('button', { class: 'chip', type: 'button', text: String(q.n), 'aria-label': 'Go to question ' + q.n,
+        onclick: () => {
+          showPart(pi);
+          const el = $('#blank' + q.n) || $('#item' + q.n);
+          el.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+          const f = el.querySelector('input, select'); if (f) f.focus({ preventScroll: true });
+        } });
+      chips[q.n] = c; grp.append(c);
+    });
+    groups.push(grp); $('#nav').append(grp);
+  });
+
+  function showPart(i) {
+    activePart = i;
+    PARTS.forEach((p, pi) => {
+      $('#pass' + pi).hidden = pi !== i; $('#qp' + pi).hidden = pi !== i;
+      tabs[pi].setAttribute('aria-selected', String(pi === i));
+      groups[pi].classList.toggle('active', pi === i);
+    });
+    paneP.scrollTop = 0; paneQ.scrollTop = 0; $('#main').scrollTop = 0;
+    hidePop();
+  }
+
+  function partTotal(pi) { return PARTS[pi].range[1] - PARTS[pi].range[0] + 1; }
+  function refreshProgress() {
+    let done = 0; const per = PARTS.map(() => 0);
+    ALL.forEach(q => {
+      const has = norm(answers[q.n]) !== '';
+      if (has) { done++; per[q.part]++; }
+      if (!reviewing) chips[q.n].className = 'chip' + (has ? ' done' : '');
+    });
+    if (!reviewing) tabs.forEach((t, pi) => { t.querySelector('small').textContent = per[pi] + '/' + partTotal(pi); });
+    $('#count').textContent = done + ' of ' + TOTAL + ' answered';
+    return done;
+  }
+
+  /* timer */
+  const LIMIT = 60 * 60;
+  let remaining = LIMIT, tick = null, started = false;
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function paintTimer() {
+    const t = $('#timer'); t.textContent = fmt(remaining);
+    t.classList.toggle('low', remaining <= 600 && started && !reviewing);
+  }
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  function setTimerIcon(running) {
+    const b = $('#timerBtn');
+    b.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    const label = running ? 'Pause timer' : (started ? 'Resume timer' : 'Start timer');
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function runTimer() {
+    stopTimer(); started = true;
+    tick = setInterval(() => {
+      remaining = Math.max(0, remaining - 1); paintTimer();
+      if (remaining === 0) { stopTimer(); submit(true); }
+    }, 1000);
+    setTimerIcon(true);
+  }
+  $('#timerBtn').addEventListener('click', () => {
+    if (reviewing) return;
+    if (tick) { stopTimer(); setTimerIcon(false); } else { runTimer(); }
+  });
+  paintTimer();
+
+  /* highlighter: select words in the passage, then pick Highlight or Clear from the popup */
+  const pop = h('div', { class: 'pop', id: 'pop', role: 'toolbar', 'aria-label': 'Text options', hidden: true },
+    h('button', { type: 'button', id: 'popHl' }, h('span', { class: 'sw' }), 'Highlight'),
+    h('button', { type: 'button', id: 'popClr' }, h('span', { class: 'x', 'aria-hidden': 'true', text: '✕' }), 'Clear'));
+  document.body.append(pop);
+  let lastRange = null, popTimer = null;
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  function hidePop() { pop.hidden = true; lastRange = null; }
+  function inSelectable(node) {
+    const el = node.nodeType === 1 ? node : node.parentNode;
+    return paneP.contains(el) || (paneQ.contains(el) && !el.closest('.result'));
+  }
+  function passageSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const r = sel.getRangeAt(0);
+    if (!inSelectable(r.commonAncestorContainer)) return null;
+    if (!r.toString().trim()) return null;
+    return r;
+  }
+  function placePop(r) {
+    const rect = r.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth, ht = pop.offsetHeight;
+    let top = coarse.matches ? rect.bottom + 14 : rect.top - ht - 8;
+    if (top < 8) top = rect.bottom + 8;
+    if (top + ht > window.innerHeight - 8) top = Math.max(8, rect.top - ht - 8);
+    let left = rect.left + rect.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function refreshPop() {
+    if (reviewing) { hidePop(); return; }
+    const r = passageSelection();
+    if (!r) { if (!pop.contains(document.activeElement)) hidePop(); return; }
+    lastRange = r.cloneRange();
+    placePop(r);
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(popTimer); popTimer = setTimeout(refreshPop, 140); });
+  window.addEventListener('scroll', () => { if (!pop.hidden) { const r = passageSelection() || lastRange; if (r) placePop(r); } }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden && lastRange) placePop(lastRange); });
+  pop.addEventListener('mousedown', (e) => e.preventDefault());
+
+  function passageTextNodes(range) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out = []; let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const par = n.parentNode;
+      if (par.closest('mark.hl')) continue;
+      const okPassage = par.closest('.para p');
+      const okQuestion = par.closest('#paneQ .group') && !par.closest('.qn, .fb, select, option, button');
+      if (!okPassage && !okQuestion) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function highlightRange(range) {
+    passageTextNodes(range).forEach(node => {
+      let s = 0, e = node.nodeValue.length;
+      if (node === range.startContainer) s = range.startOffset;
+      if (node === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const r = document.createRange(); r.setStart(node, s); r.setEnd(node, e);
+      const m = document.createElement('mark'); m.className = 'hl';
+      r.surroundContents(m);
+    });
+  }
+  function clearRange(range) {
+    document.querySelectorAll('#paneP mark.hl, #paneQ mark.hl').forEach(m => {
+      if (!range.intersectsNode(m)) return;
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+  }
+  function act(fn) {
+    const r = passageSelection() || lastRange;
+    if (r) { try { fn(r.cloneRange()); } catch (e) { /* selection no longer valid */ } }
+    const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    hidePop();
+  }
+  $('#popHl').addEventListener('click', () => act(highlightRange));
+  $('#popClr').addEventListener('click', () => act(clearRange));
+
+  /* text size */
+  function size(d) {
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--pfs'), 10) || 18;
+    document.documentElement.style.setProperty('--pfs', Math.min(28, Math.max(14, cur + 2 * d)) + 'px');
+  }
+  $('#smaller').addEventListener('click', () => size(-1));
+  $('#larger').addEventListener('click', () => size(1));
+
+  /* submit and review */
+  function submit(force) {
+    if (reviewing) return;
+    const done = refreshProgress();
+    if (!force && done < TOTAL && !confirmBlank) {
+      confirmBlank = true;
+      $('#submit').textContent = 'Submit with ' + (TOTAL - done) + ' blank';
+      return;
+    }
+    stopTimer(); reviewing = true; hidePop();
+    const res = gradeAll(answers);
+    let right = 0; const perPart = PARTS.map(() => 0);
+    res.forEach(r => {
+      const q = ALL.find(x => x.n === r.n);
+      if (r.state === 'ok') { right++; perPart[q.part]++; }
+      const item = $('#item' + r.n);
+      item.setAttribute('data-state', r.state);
+      const blankEl = $('#blank' + r.n);
+      if (blankEl) { blankEl.setAttribute('data-state', r.state); blankEl.querySelectorAll('select').forEach(i => { i.disabled = true; }); }
+      chips[r.n].className = 'chip ' + (r.state === 'ok' ? 'ok' : 'bad');
+      const fb = item.querySelector('.fb'); fb.textContent = '';
+      const mine = answers[q.n];
+      const head = r.state === 'ok' ? 'Correct.' : (r.state === 'blank' ? 'No answer.' : 'Your answer: ' + mine + '.');
+      fb.append(h('span', { class: 'ans', text: head + (r.state === 'ok' ? '' : ' Correct answer: ' + shownAnswer(q)) }), h('span', { class: 'why', text: q.why }));
+      item.querySelectorAll('.opt').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('input, select').forEach(i => { i.disabled = true; });
+    });
+    tabs.forEach((t, pi) => { t.querySelector('small').textContent = perPart[pi] + '/' + partTotal(pi); });
+    const band = bandFor(right, TOTAL);
+    const used = started ? fmt(LIMIT - remaining) : '—';
+    const rs = $('#result'); rs.textContent = '';
+    rs.append(
+      h('div', { class: 'score' }, h('span', { class: 'big', text: right + '/' + TOTAL }), h('span', { class: 'band', text: 'Estimated band ' + band.toFixed(1) })),
+      h('p', { text: 'The band reads your raw score out of 40 against the usual Academic Reading table. Official conversion tables differ a little between test versions, so treat it as a guide. Use the Part tabs to review every question with its explanation.' }),
+      h('div', { class: 'rows' },
+        PARTS.map((p, pi) => h('div', {}, 'Part ' + (pi + 1), h('b', { text: perPart[pi] + ' of ' + partTotal(pi) }))),
+        h('div', {}, 'Time used', h('b', { text: used + ' of 60:00' }))));
+    document.body.classList.add('review'); paneQ.classList.add('review');
+    $('#submit').hidden = true; $('#retry').hidden = false;
+    $('#timerBtn').disabled = true; paintTimer();
+    paneQ.scrollTop = 0; rs.scrollIntoView({ block: 'start' }); rs.focus({ preventScroll: true });
+  }
+  $('#submit').addEventListener('click', () => submit(false));
+
+  $('#retry').addEventListener('click', () => {
+    reviewing = false; confirmBlank = false; started = false; remaining = LIMIT; stopTimer();
+    Object.keys(answers).forEach(k => delete answers[k]);
+    paneQ.classList.remove('review'); document.body.classList.remove('review');
+    document.querySelectorAll('.q').forEach(it => { it.removeAttribute('data-state'); it.querySelector('.fb').textContent = ''; });
+    document.querySelectorAll('.blank').forEach(b => b.removeAttribute('data-state'));
+    document.querySelectorAll('.opt').forEach(o => o.classList.remove('is-answer', 'is-wrong'));
+    document.querySelectorAll('.q input, .q select, .blank select').forEach(i => {
+      i.disabled = false;
+      if (i.type === 'radio') i.checked = false; else i.value = '';
+    });
+    passBodies.forEach((b, i) => { b.innerHTML = passOrig[i]; });
+    paneQ.querySelectorAll('mark.hl').forEach(m => { const par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+    $('#submit').hidden = false; $('#submit').textContent = 'Submit test'; $('#retry').hidden = true;
+    $('#timerBtn').disabled = false; setTimerIcon(false); hidePop();
+    paintTimer(); refreshProgress(); showPart(0); window.scrollTo(0, 0);
+  });
+
+  /* full screen focus mode: Exit button and timer only. Starts the timer if it has not started. */
+  let usedFs = false;
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    hidePop();
+    if (on) {
+      if (!started && !reviewing && remaining > 0) runTimer();
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          usedFs = true;
+          const p = req.call(el);
+          if (p && p.catch) p.catch(() => { usedFs = false; });
+        } catch (e) { usedFs = false; }
+      }
+    } else {
+      usedFs = false;
+      if (inFs()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  $('#focusBtn').addEventListener('click', () => setFocus(true));
+  $('#exitBtn').addEventListener('click', () => setFocus(false));
+  function onFsChange() { if (usedFs && !inFs() && document.body.classList.contains('focus')) setFocus(false); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('focus')) setFocus(false); });
+
+  refreshProgress();
+})();
+</script>
+</body></html>

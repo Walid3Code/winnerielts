@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Academic Words. Winner IELTS</title>
+<meta name="description" content="Build your IELTS word bank: Cambridge tests vocabulary, academic writing words, speaking idioms and phrases, and cohesive devices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;600&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royal: #2447B8;
+    --navy: #101C3A;
+    --sapphire: #174A8B;
+    --crimson: #D62828;
+    --crimson-dark: #B01E1E;
+    --white: #ffffff;
+    --text: #3A4560;
+    --line: #E3E8F2;
+    --panel: #FBF4F6;
+    --c-blue: #3268E8;
+    --c-purple: #B44BC4;
+    --c-green: #119B50;
+    --c-orange: #E88743;
+    --font: "Plus Jakarta Sans", Inter, Manrope, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .site-header { background: var(--navy); color: var(--white); border-bottom: 4px solid var(--sapphire); }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-inner .logo { justify-self: center; }
+  .hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font: 700 .95rem/1 var(--font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .hdr-btn svg { width: 18px; height: 18px; flex: none; }
+  .hdr-search {
+    justify-self: start;
+    background: rgba(255, 255, 255, .12);
+    color: var(--white);
+    border: 1.5px solid rgba(255, 255, 255, .55);
+  }
+  .hdr-search:hover { background: rgba(255, 255, 255, .22); border-color: var(--white); }
+  .hdr-login {
+    justify-self: end;
+    background: var(--white);
+    color: var(--royal);
+    border: 1.5px solid var(--white);
+  }
+  .hdr-login:hover { background: #E8EEFF; }
+  .hdr-btn:focus-visible { outline: 3px solid #FFE9A8; outline-offset: 3px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: .3em;
+    position: relative;
+    padding-bottom: .28em;
+  }
+  .logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 2.4em;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #F2C95C, rgba(242,201,92,0));
+  }
+  .logo .logo-w {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.35em;
+    letter-spacing: -0.01em;
+    color: #F2C95C;
+    background: linear-gradient(100deg, #E9B94A 0%, #F6D77E 55%, #FFE9A8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: .06em;
+  }
+  .logo .logo-i {
+    font-size: .62em;
+    font-weight: 700;
+    letter-spacing: .32em;
+    color: var(--white);
+  }
+  .logo:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 4px; }
+
+  /* Category cards */
+  .categories {
+    max-width: 1200px;
+    margin: clamp(20px, 3vw, 32px) auto 0;
+    padding: 0 24px;
+  }
+  .categories-panel {
+    background: var(--panel);
+    border-radius: 24px;
+    padding: clamp(20px, 3vw, 36px);
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .card { display: flex; }
+  .card a {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 12px 12px 16px;
+    box-shadow: 0 1px 3px rgba(16, 28, 58, .08);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card a:hover,
+  .card a:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(16, 28, 58, .16);
+  }
+  .card a:focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; }
+
+  .thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1B2748;
+  }
+  .thumb svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform .4s ease;
+  }
+  .card a:hover .thumb svg,
+  .card a:focus-visible .thumb svg { transform: scale(1.05); }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    background: var(--ov);
+    opacity: .9;
+    color: var(--white);
+    font-weight: 800;
+    font-size: clamp(1.05rem, .85rem + .7vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+    transition: opacity .25s ease;
+  }
+  .card a:hover .overlay,
+  .card a:focus-visible .overlay { opacity: .78; }
+
+  .card-link {
+    margin-top: 14px;
+    text-align: center;
+    color: var(--crimson);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .card a:hover .card-link,
+  .card a:focus-visible .card-link { color: var(--crimson-dark); }
+
+  .c-blue   { --ov: var(--c-blue); }
+  .c-purple { --ov: var(--c-purple); }
+  .c-green  { --ov: var(--c-green); }
+  .c-orange { --ov: var(--c-orange); }
+
+  /* Hero */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(56px, 9vw, 128px) 24px clamp(64px, 10vw, 144px);
+  }
+  .hero-content { max-width: 880px; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2.125rem, 1.4rem + 3.6vw, 4.25rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    overflow-wrap: break-word;
+  }
+  .hero h1 .brand {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 .28em;
+    position: relative;
+    padding-bottom: .22em;
+  }
+  .hero h1 .brand::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1.6em;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #9A6B12, rgba(201,150,47,0));
+  }
+  .hero h1 .brand-w {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #A8731A;
+    background: linear-gradient(100deg, #8A5A0A 0%, #B8841F 55%, #D1A23E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: .06em;
+  }
+  .hero h1 .brand-i {
+    font-size: .42em;
+    font-weight: 700;
+    letter-spacing: .32em;
+    color: var(--navy);
+  }
+  .hero h1 .slogan {
+    display: block;
+    margin-top: .12em;
+    color: var(--crimson);
+  }
+  .hero p {
+    margin: clamp(24px, 3vw, 36px) 0 0;
+    max-width: 62ch;
+    font-size: clamp(1.125rem, 1.02rem + .5vw, 1.3rem);
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--navy);
+    color: rgba(255, 255, 255, .8);
+    border-top: 4px solid var(--sapphire);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(48px, 6vw, 80px) 24px 28px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.1fr 1fr 1fr;
+    gap: clamp(28px, 3.5vw, 48px);
+  }
+  .footer-brand .logo { font-size: 1.9rem; }
+  .footer-tagline {
+    margin: 14px 0 0;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+  }
+  .footer-desc {
+    margin: 12px 0 0;
+    max-width: 36ch;
+    font-size: .95rem;
+    line-height: 1.7;
+  }
+  .footer-col h2 {
+    margin: 0 0 18px;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--white);
+    position: relative;
+    padding-bottom: 12px;
+  }
+  .footer-col h2::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 28px; height: 3px;
+    border-radius: 2px;
+    background: #2F6BC4;
+  }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer-col a {
+    color: rgba(255, 255, 255, .8);
+    text-decoration: none;
+    font-size: .95rem;
+    transition: color .2s ease, transform .2s ease;
+  }
+  .footer-links a { display: inline-block; }
+  .footer-links a:hover { color: var(--white); transform: translateX(3px); text-decoration: underline; text-underline-offset: 4px; }
+  .footer-col a:focus-visible,
+  .footer-brand a:focus-visible { outline: 3px solid #FFE9A8; outline-offset: 3px; border-radius: 4px; }
+
+  .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quick-pills a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    background: rgba(23, 74, 139, .35);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .quick-pills a:hover { background: var(--sapphire); border-color: #5B8FD6; transform: translateY(-2px); }
+
+  .contact-note { margin: 0 0 14px; font-size: .95rem; line-height: 1.6; }
+  .social { display: flex; gap: 12px; }
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: rgba(23, 74, 139, .55);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: var(--white);
+    transition: background .2s ease, transform .2s ease;
+  }
+  .social a:hover { background: var(--sapphire); transform: translateY(-3px); }
+  .social svg { width: 22px; height: 22px; }
+
+  .footer-bottom {
+    margin-top: clamp(36px, 5vw, 56px);
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+    text-align: center;
+    font-size: .9rem;
+    color: rgba(255, 255, 255, .72);
+  }
+  .footer-bottom p { margin: 0; }
+
+  @media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-desc { max-width: 60ch; }
+  }
+  @media (max-width: 560px) {
+    .footer-inner { padding-left: 16px; padding-right: 16px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { text-align: left; }
+    .hdr-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hdr-btn { padding: 0; width: 44px; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-col a, .social a, .hdr-btn { transition: none; }
+    .footer-links a:hover, .quick-pills a:hover, .social a:hover { transform: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .header-inner { padding: 16px; }
+    .categories { padding: 0 16px; }
+    .categories-panel { border-radius: 18px; }
+    .cards { gap: 12px; }
+    .card a { padding: 8px 8px 12px; }
+    .overlay { font-size: 1rem; padding: 8px; }
+    .card-link { font-size: .9rem; margin-top: 10px; }
+    .hero { padding-left: 16px; padding-right: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card a, .thumb svg, .overlay { transition: none; }
+    .card a:hover, .card a:focus-visible { transform: none; }
+    .card a:hover .thumb svg, .card a:focus-visible .thumb svg { transform: none; }
+  }
+
+  /* Inner pages */
+  .books-hero { max-width: 1200px; margin: 0 auto; padding: clamp(36px, 6vw, 72px) 24px 12px; }
+  .crumbs { margin: 0 0 18px; font-size: .9rem; }
+  .crumbs a { color: var(--sapphire); font-weight: 600; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .crumbs a:focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; border-radius: 4px; }
+  .books-hero h1 { margin: 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; color: var(--navy); }
+  .books-hero h1 span { color: var(--crimson); }
+  .books-hero p { margin: 16px 0 0; max-width: 62ch; font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); line-height: 1.7; color: var(--text); }
+  .inner { max-width: 1200px; margin: 24px auto 0; padding: 0 24px clamp(56px, 8vw, 104px); }
+  .card-link.muted { color: #5A6478; text-decoration: none; font-weight: 600; }
+  .card a:hover .card-link.muted, .card a:focus-visible .card-link.muted { color: #5A6478; }
+  .c-orange { --ov: #C65F12; }
+  @media (max-width: 480px) { .books-hero, .inner { padding-left: 16px; padding-right: 16px; } }
+  
+  .plist { list-style: none; margin: 0; padding: clamp(18px, 2.6vw, 32px); background: var(--panel); border-radius: 24px; display: grid; gap: 14px; }
+  .pitem { display: flex; align-items: center; gap: clamp(12px, 2vw, 20px); background: var(--white); border-radius: 16px; padding: 14px clamp(14px, 2vw, 22px); box-shadow: 0 1px 3px rgba(16, 28, 58, .08); transition: transform .25s ease, box-shadow .25s ease; }
+  .pitem:hover, .pitem:focus-within { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 28, 58, .14); }
+  .pnum { flex: none; width: 52px; height: 52px; border-radius: 12px; background: var(--c-green); color: var(--white); font-weight: 800; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; }
+  .pinfo { flex: 1; min-width: 0; }
+  .pinfo h2 { margin: 0; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); font-weight: 800; color: var(--navy); }
+  .pinfo p { margin: 4px 0 0; font-size: .95rem; color: var(--text); line-height: 1.5; }
+  .pgo, .psoon { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 10px; font: 700 .95rem/1 var(--font); text-decoration: none; }
+  .pgo { background: var(--sapphire); color: var(--white); transition: background .2s ease; }
+  .pgo:hover { background: #103862; }
+  .pgo:focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; }
+  .psoon { background: #EEF1F6; color: #5A6478; font-weight: 600; }
+  @media (max-width: 560px) {
+    .pitem { flex-wrap: wrap; }
+    .pinfo { flex-basis: calc(100% - 70px); }
+    .pgo, .psoon { width: 100%; }
+    .plist { border-radius: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pitem, .pgo { transition: none; } .pitem:hover, .pitem:focus-within { transform: none; } }
+  .tools input { width: 100%; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; font: 600 1rem var(--font); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .chips a { padding: 9px 16px; border-radius: 999px; background: var(--panel); color: var(--sapphire); font-weight: 700; font-size: .9rem; text-decoration: none; }
+  .topic { background: var(--panel); border-radius: 24px; padding: clamp(16px, 2.6vw, 32px); margin-top: 28px; scroll-margin-top: 12px; }
+  .topic h2 { margin: 0 0 16px; color: var(--navy); }
+  .topic h3 { margin: 20px 0 10px; font-size: 1.05rem; color: var(--navy); }
+  .words, .cols { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .words li, .box { background: var(--white); border-radius: 12px; padding: 12px 16px; }
+  .words b { display: block; color: var(--navy); }
+  .words span { font-family: "Hind Siliguri", var(--font); }
+  .cols { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .box { border-top: 4px solid var(--c-green); line-height: 1.6; }
+  .box.neg { border-top-color: var(--crimson); }
+  .box ol { margin: 0; padding-left: 20px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="hdr-btn hdr-search" href="#search" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span class="hdr-label">Search</span>
+    </a>
+    <a class="logo" href="index.html" aria-label="Winner IELTS home"><span class="logo-w" aria-hidden="true">Winner</span><span class="logo-i" aria-hidden="true">IELTS</span></a>
+    <a class="hdr-btn hdr-login" href="#login">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+      <span class="hdr-label">Log in</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="books-hero">
+    <p class="crumbs"><a href="vocabulary.html">&larr; Back to Vocabulary</a></p>
+    <h1>Writing Academic <span>words</span></h1>
+    <p>IELTS Writing Task 2 vocabulary and ideas, arranged by topic.</p>
+  </section>
+  <div class="inner">
+    <div class="tools"><input id="q" type="search" placeholder="Search a word or idea (English or বাংলা)" aria-label="Search words and ideas"></div>
+    <nav class="chips" aria-label="Topics"><a href="#t1">1. Education</a><a href="#t2">2. Technology</a><a href="#t3">3. Health</a><a href="#t4">4. Business and work</a><a href="#t5">5. Transport and traffic</a><a href="#t6">6. Environment</a><a href="#t7">7. Society and culture</a><a href="#t8">8. Crime</a><a href="#t9">9. Government and law</a></nav>
+    <p id="none" hidden>No matches. Try a shorter word.</p>
+<section class="topic" id="t1"><h2>1. Education</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Discipline</b><span lang="bn">শৃঙ্খলা</span></li><li class="item"><b>E-learning</b><span lang="bn">অনলাইন শিক্ষা</span></li><li class="item"><b>Online tutorials</b></li><li class="item"><b>Self learning</b><span lang="bn">নিজে নিজে শেখা</span></li><li class="item"><b>Learners</b><span lang="bn">শিক্ষার্থী</span></li><li class="item"><b>Educational Institute</b><span lang="bn">শিক্ষাপ্রতিষ্ঠান</span></li><li class="item"><b>Subject / Major</b><span lang="bn">বিষয়</span></li><li class="item"><b>Tutors</b><span lang="bn">শিক্ষক</span></li><li class="item"><b>Higher education</b><span lang="bn">উচ্চশিক্ষা</span></li><li class="item"><b>Learning environment</b><span lang="bn">শিক্ষার পরিবেশ</span></li><li class="item"><b>Practical learning</b><span lang="bn">ব্যবহারিক শিক্ষা</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Better career/future</li><li class="item">Improved sense and thinking</li><li class="item">Enhancing communication skills</li><li class="item">High quality education</li><li class="item">Learning from the best universities</li><li class="item">Can learn a preferred subject easily</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Language barrier abroad</li><li class="item">Learn fewer practical skills, focus too much on theoretical things</li><li class="item">Cost of education</li><li class="item">Forced to learn</li><li class="item">Do not have time for other activities</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t2"><h2>2. Technology</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Hardware</b><span lang="bn">কম্পিউটারের যন্ত্রাংশ</span></li><li class="item"><b>Software</b></li><li class="item"><b>Global village</b><span lang="bn">বিশ্বগ্রাম</span></li><li class="item"><b>Cutting edge technology</b><span lang="bn">অত্যাধুনিক প্রযুক্তি</span></li><li class="item"><b>Technological advancement</b><span lang="bn">প্রযুক্তিগত অগ্রগতি</span></li><li class="item"><b>Digitalisation</b><span lang="bn">ডিজিটালকরণ</span></li><li class="item"><b>Internet access</b><span lang="bn">ইন্টারনেট প্রবেশাধিকার</span></li><li class="item"><b>Social media platforms</b><span lang="bn">সামাজিক যোগাযোগমাধ্যম প্ল্যাটফর্ম</span></li><li class="item"><b>Electronic devices</b><span lang="bn">ইলেকট্রনিক যন্ত্রপাতি</span></li><li class="item"><b>Online platforms</b><span lang="bn">অনলাইন প্ল্যাটফর্ম</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Easier lifestyle</li><li class="item">Enhanced healthcare</li><li class="item">Quicker communication</li><li class="item">Online business growth</li><li class="item">Made research easier</li><li class="item">Easy access to information</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Cyber crime</li><li class="item">Reduction of jobs</li><li class="item">Screen addiction</li><li class="item">Technological dependency</li><li class="item">Spread of misinformation</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t3"><h2>3. Health</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Life expectancy</b><span lang="bn">গড় আয়ু</span></li><li class="item"><b>Mental health</b><span lang="bn">মানসিক স্বাস্থ্য</span></li><li class="item"><b>Healthcare system</b><span lang="bn">চিকিৎসা ব্যবস্থা</span></li><li class="item"><b>Lifestyle disease</b><span lang="bn">জীবনধারণ জনিত রোগ</span></li><li class="item"><b>Nutrients</b><span lang="bn">পুষ্টি</span></li><li class="item"><b>Chronic illness</b><span lang="bn">দীর্ঘস্থায়ী রোগ</span></li><li class="item"><b>Medical treatment</b><span lang="bn">চিকিৎসাসেবা</span></li><li class="item"><b>Physical activity</b><span lang="bn">শারীরিক কার্যকলাপ</span></li><li class="item"><b>Medical research</b><span lang="bn">চিকিৎসাবিষয়ক গবেষণা</span></li><li class="item"><b>Medical advancements</b><span lang="bn">চিকিৎসাবিজ্ঞানের অগ্রগতি</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Affordable healthcare</li><li class="item">Exercise regularly</li><li class="item">Healthy diet and lifestyle</li><li class="item">Health education in schools</li><li class="item">Government funding for healthcare</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Expensive healthcare</li><li class="item">Smoking and drug abuse</li><li class="item">Less physical activity</li><li class="item">Neglecting mental health</li><li class="item">Unhealthy food</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t4"><h2>4. Business and work</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Entrepreneur</b><span lang="bn">উদ্যোক্তা</span></li><li class="item"><b>Job security</b><span lang="bn">চাকরির নিরাপত্তা</span></li><li class="item"><b>Remote work</b><span lang="bn">বাসা থেকে কাজ</span></li><li class="item"><b>Promotion</b><span lang="bn">পদোন্নতি</span></li><li class="item"><b>Skilled workforce</b><span lang="bn">দক্ষ শ্রমশক্তি</span></li><li class="item"><b>Professional</b><span lang="bn">পেশাগত</span></li><li class="item"><b>Employment opportunities</b><span lang="bn">কর্মসংস্থানের সুযোগ</span></li><li class="item"><b>Workload</b><span lang="bn">কাজের চাপ</span></li><li class="item"><b>Work experience</b><span lang="bn">কাজের অভিজ্ঞতা</span></li><li class="item"><b>Employment sector</b><span lang="bn">কর্মসংস্থান খাত</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Financial independence</li><li class="item">Young people getting experience</li><li class="item">Elders can lead and teach</li><li class="item">Contributing to society and country</li><li class="item">Skill development</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Work life imbalance</li><li class="item">Job insecurity</li><li class="item">Lower wages</li><li class="item">Risk of business failure</li><li class="item">High employee turnover</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t5"><h2>5. Transport and traffic</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Public transport</b><span lang="bn">গণপরিবহন</span></li><li class="item"><b>Traffic congestion</b><span lang="bn">যানজট</span></li><li class="item"><b>Road safety</b><span lang="bn">সড়ক নিরাপত্তা</span></li><li class="item"><b>Traffic violation</b><span lang="bn">ট্রাফিক আইন লঙ্ঘন</span></li><li class="item"><b>Pedestrians</b><span lang="bn">পথচারী</span></li><li class="item"><b>Vehicle emissions</b><span lang="bn">যানবাহনের নির্গমন</span></li><li class="item"><b>Transport infrastructure</b><span lang="bn">পরিবহন অবকাঠামো</span></li><li class="item"><b>Rush hour</b><span lang="bn">ব্যস্ত সময়</span></li><li class="item"><b>Sustainable transport</b><span lang="bn">টেকসই পরিবহন</span></li><li class="item"><b>Traffic management</b><span lang="bn">ট্রাফিক ব্যবস্থাপনা</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Efficient public transport can reduce traffic congestion</li><li class="item">Better road networks improve connectivity</li><li class="item">Public transport can reduce pollution and fuel use</li><li class="item">Improved road safety can reduce accidents</li><li class="item">Walking and cycling can support healthier lifestyles</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Traffic congestion wastes time and reduces productivity</li><li class="item">Vehicle emissions contribute to air pollution</li><li class="item">Poor infrastructure can cause delays</li><li class="item">Road accidents threaten public safety</li><li class="item">Rapid growth in private vehicles increases congestion</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t6"><h2>6. Environment</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Climate change</b><span lang="bn">জলবায়ু পরিবর্তন</span></li><li class="item"><b>Global warming</b><span lang="bn">বৈশ্বিক উষ্ণায়ন</span></li><li class="item"><b>Air pollution</b><span lang="bn">বায়ুদূষণ</span></li><li class="item"><b>Water pollution</b><span lang="bn">পানি দূষণ</span></li><li class="item"><b>Deforestation</b><span lang="bn">বন উজাড়</span></li><li class="item"><b>Renewable energy</b><span lang="bn">নবায়নযোগ্য শক্তি</span></li><li class="item"><b>Fossil fuels</b><span lang="bn">জীবাশ্ম জ্বালানি</span></li><li class="item"><b>Carbon emissions</b><span lang="bn">কার্বন নিঃসরণ</span></li><li class="item"><b>Biodiversity</b><span lang="bn">জীববৈচিত্র্য</span></li><li class="item"><b>Natural resources</b><span lang="bn">প্রাকৃতিক সম্পদ</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Improves public health</li><li class="item">Protects natural resources for future generations</li><li class="item">Reduces pollution and environmental damage</li><li class="item">Creates greener and more sustainable cities</li><li class="item">Renewable energy can reduce dependence on fossil fuels</li><li class="item">Environmental awareness can encourage responsible lifestyles</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Climate change and extreme weather</li><li class="item">Loss of forests and wildlife habitats</li><li class="item">Pollution harms human health</li><li class="item">Overconsumption depletes natural resources</li><li class="item">Poor waste disposal damages ecosystems</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t7"><h2>7. Society and culture</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Cultural heritage</b><span lang="bn">সাংস্কৃতিক ঐতিহ্য</span></li><li class="item"><b>Traditional values</b><span lang="bn">ঐতিহ্যবাহী মূল্যবোধ</span></li><li class="item"><b>Cultural diversity</b><span lang="bn">সাংস্কৃতিক বৈচিত্র্য</span></li><li class="item"><b>Social cohesion</b><span lang="bn">সামাজিক সংহতি</span></li><li class="item"><b>Multicultural society</b><span lang="bn">বহুসাংস্কৃতিক সমাজ</span></li><li class="item"><b>Social interaction</b><span lang="bn">সামাজিক মিথস্ক্রিয়া</span></li><li class="item"><b>Generation gap</b><span lang="bn">প্রজন্মগত ব্যবধান</span></li><li class="item"><b>Cultural identity</b><span lang="bn">সাংস্কৃতিক পরিচয়</span></li><li class="item"><b>Social norms</b><span lang="bn">সামাজিক রীতিনীতি</span></li><li class="item"><b>Community</b><span lang="bn">সম্প্রদায়</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Preserving culture strengthens national identity</li><li class="item">Cultural exchange promotes understanding and tolerance</li><li class="item">Diversity can enrich society</li><li class="item">Strong communities provide support and cooperation</li><li class="item">Traditional values can connect generations</li><li class="item">Globalisation can help people learn about other cultures</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Loss of traditional culture and identity</li><li class="item">Generation gaps may create misunderstandings</li><li class="item">Discrimination and social inequality</li><li class="item">Cultural traditions may disappear</li><li class="item">Globalisation can make cultures more similar</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t8"><h2>8. Crime</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Crime rate</b></li><li class="item"><b>Criminal activity</b></li><li class="item"><b>Law enforcement</b></li><li class="item"><b>Rehabilitation</b></li><li class="item"><b>Prison sentence</b></li><li class="item"><b>Juvenile crime</b></li><li class="item"><b>Repeat offenders</b></li><li class="item"><b>Crime prevention</b></li><li class="item"><b>Community service</b></li><li class="item"><b>Victim</b></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Effective law enforcement can improve public safety</li><li class="item">Education and employment can help prevent crime</li><li class="item">Rehabilitation may reduce reoffending</li><li class="item">Community programmes can support young people</li><li class="item">Awareness can help people avoid becoming victims</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">High crime rates create fear and insecurity</li><li class="item">Unemployment and poverty may contribute to crime</li><li class="item">Repeat offending can burden society</li><li class="item">Weak law enforcement may encourage criminal activity</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+<section class="topic" id="t9"><h2>9. Government and law</h2><h3>Vocabulary</h3><ul class="words"><li class="item"><b>Public policy</b><span lang="bn">জননীতি</span></li><li class="item"><b>Legislation</b><span lang="bn">আইন প্রণয়ন</span></li><li class="item"><b>Public service</b><span lang="bn">জনসেবা</span></li><li class="item"><b>Tax revenue</b><span lang="bn">কর রাজস্ব</span></li><li class="item"><b>Government expenditure</b><span lang="bn">সরকারি ব্যয়</span></li><li class="item"><b>Welfare system</b><span lang="bn">কল্যাণ ব্যবস্থা</span></li><li class="item"><b>Legal system</b><span lang="bn">আইন ব্যবস্থা</span></li><li class="item"><b>Law enforcement</b><span lang="bn">আইন প্রয়োগ</span></li><li class="item"><b>Human rights</b><span lang="bn">মানবাধিকার</span></li><li class="item"><b>Public funding</b><span lang="bn">সরকারি অর্থায়ন</span></li></ul><h3>Ideas</h3><div class="cols"><div class="box"><h3>Positive</h3><ol><li class="item">Government funding can improve education and healthcare</li><li class="item">Good laws protect citizens’ rights and safety</li><li class="item">Public services can improve quality of life</li><li class="item">Effective policies support national development</li><li class="item">Accountability can reduce misuse of public resources</li></ol></div><div class="box neg"><h3>Negative</h3><ol><li class="item">Corruption can weaken public trust</li><li class="item">Poor policies may waste public money</li><li class="item">Excessive bureaucracy can delay services</li><li class="item">Unfair laws may create inequality</li><li class="item">High taxes can place pressure on citizens and businesses</li></ol></div></div><p class="chips"><a href="#top">Back to topics</a></p></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Winner IELTS home"><span class="logo-w" aria-hidden="true">Winner</span><span class="logo-i" aria-hidden="true">IELTS</span></a>
+        <p class="footer-tagline">Achieve your IELTS Goals</p>
+        <p class="footer-desc">Your all-in-one platform for IELTS preparation and English learning, with Cambridge practice tests, recent exam questions, section-wise practice, grammar and vocabulary resources.</p>
+      </div>
+
+      <nav class="footer-col footer-links" aria-labelledby="f-resources">
+        <h2 id="f-resources">IELTS Resources</h2>
+        <ul>
+          <li><a href="cambridge-books.html">Cambridge Test</a></li>
+          <li><a href="#recent-exam-question">Recent Exam Question</a></li>
+          <li><a href="partial-skills.html">Partial Test</a></li>
+          <li><a href="vocabulary.html">Vocabulary</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-quick">
+        <h2 id="f-quick">Quick Links</h2>
+        <div class="quick-pills">
+          <a href="index.html">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact Us</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#blog">Blog</a>
+        </div>
+      </nav>
+
+      <nav class="footer-col footer-links" aria-labelledby="f-legal">
+        <h2 id="f-legal">Legal</h2>
+        <ul>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms and Conditions</a></li>
+          <li><a href="#disclaimer">Disclaimer</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 id="f-contact">Contact</h2>
+        <p class="contact-note">Questions or feedback? Reach us on:</p>
+        <div class="social">
+          <a href="mailto:hello@example.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+          </a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88z"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Fahim Hossain Walid. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const k=q.value.trim().toLowerCase().normalize();let any=false;
+document.querySelectorAll('.topic').forEach(t=>{const all=t.querySelector('h2').textContent.toLowerCase().includes(k);let n=0;
+t.querySelectorAll('.item').forEach(x=>{const m=all||x.textContent.toLowerCase().normalize().includes(k);x.style.display=m?'':'none';if(m)n++;});
+t.hidden=!n;any=any||n>0;});
+document.getElementById('none').hidden=any;});
+</script>
+</body>
+</html>

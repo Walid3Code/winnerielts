@@ -1,0 +1,1148 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Winner IELTS Reading Test 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* Layout: full Academic Reading paper. Part tabs under the header, passage left, questions right, 40-question navigator along the bottom. Stacks on phones. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #17222C;
+  --muted: #5B6B79;
+  --line: #D5DCE3;
+  --accent: #1D5C88;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --hl: #FFE58F;
+  --good: #1B7549;
+  --good-soft: #E0F2E8;
+  --bad: #B0352D;
+  --bad-soft: #FBE6E4;
+  --warn: #9A5A00;
+  --brand-a: #8A5800;
+  --brand-b: #D2A02F;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pfs: 18px;
+  --exam: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, select { font: inherit; color: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand { margin: 0; display: flex; align-items: baseline; gap: 12px; line-height: 1; }
+.brand .w { font: italic 700 38px/1.1 "Playfair Display", Georgia, "Times New Roman", serif; padding-right: 4px; color: var(--brand-a); background: linear-gradient(115deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .i { font: 600 15px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.rule { width: 64px; height: 2px; margin: 8px 0 7px; background: linear-gradient(90deg, var(--brand-a), transparent); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer { font: 500 22px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 5.2em; text-align: center; }
+.timer.low { color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 12px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+.btn:hover { border-color: var(--accent); }
+.btn.icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-within, .fill:focus-visible, .sel:focus-visible, .chip:focus-visible, .tab:focus-visible, .plabel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+.pop[hidden] { display: none; }
+.pop button { border: 0; background: transparent; color: var(--bg); padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.pop button:hover { background: rgba(127,127,127,.28); }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop .sw { width: 12px; height: 12px; border-radius: 3px; background: #FFE58F; }
+.pop .x { font-size: 15px; line-height: 1; opacity: .85; }
+
+/* full screen focus mode: only Exit and the timer stay in the top bar */
+.btn.fs { display: inline-flex; align-items: center; gap: 8px; }
+.btn.exit { display: none; align-items: center; gap: 8px; font-weight: 600; }
+body.focus header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+body.focus .brandbox, body.focus .tabs, body.focus #smaller, body.focus #larger, body.focus #timerBtn, body.focus #focusBtn { display: none; }
+body.focus .btn.exit { display: inline-flex; justify-self: start; }
+body.focus .tools { justify-self: center; }
+body.focus .app { padding-block: 8px; gap: 8px; }
+
+/* part tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; line-height: 1.2; }
+.tab small { font: 500 12px var(--mono); margin-left: 8px; opacity: .8; font-variant-numeric: tabular-nums; }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* panes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; }
+#paneQ { font-size: calc(var(--pfs) - 1px); }
+.pane { font-family: var(--exam); font-size: var(--pfs); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: auto; padding: 22px 26px; }
+.passage h2 { margin: 0 0 4px; font: 700 1.4em/1.25 var(--exam); text-wrap: balance; }
+.passage .sub { margin: 0 0 18px; color: var(--muted); font-size: .89em; font-style: italic; }
+.para { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 0 6px; margin-bottom: 14px; }
+.pl { font: 700 .95em/2.1 var(--exam); color: var(--accent); }
+.para p { margin: 0; font: 400 1em/1.7 var(--exam); max-width: 68ch; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 2px; }
+
+/* questions */
+.group { margin-bottom: 26px; }
+.group h3 { margin: 0 0 4px; font-size: 1.12em; font-weight: 700; }
+.instr { margin: 0 0 14px; color: var(--muted); font-size: .94em; max-width: 62ch; }
+.instr b { color: var(--ink); font-weight: 600; }
+.lst { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--bg); }
+.lst > b { display: block; margin-bottom: 4px; }
+.li { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 6px; }
+.rn { font-weight: 700; color: var(--accent); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; color: var(--muted); }
+.ex b { color: var(--ink); }
+.ex em { font-size: .82em; }
+.q { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 12px 10px; margin: 0 -10px; border-radius: 8px; }
+.qn { font: 700 1em/1.5 var(--exam); color: var(--accent); }
+.stem { margin: 0 0 8px; }
+.stem.inline { margin: 0; }
+.opts { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; cursor: pointer; }
+.opt:hover > span:not(.ol) { color: var(--accent); }
+.opt input { margin: 4px 0 0; accent-color: var(--accent); }
+.opt:has(input:checked) > span:not(.ol) { color: var(--accent); }
+.opt .ol { font: 700 1em/1.5 var(--exam); color: var(--muted); }
+.fill { font: inherit; width: 11em; max-width: 100%; padding: 3px 8px; border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 4px 4px 0 0; margin: 0 3px; }
+.sel { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 6.5em; max-width: 100%; margin-left: 8px; }
+.stem:not(.inline) + .sel { margin-left: 0; }
+.fb { grid-column: 2; margin-top: 8px; font-size: .94em; display: none; }
+.fb .ans { font-weight: 600; }
+.fb .why { color: var(--muted); display: block; margin-top: 2px; max-width: 62ch; }
+.review .fb { display: block; }
+.q[data-state="ok"] { background: var(--good-soft); }
+.q[data-state="bad"], .q[data-state="blank"] { background: var(--bad-soft); }
+.q[data-state="ok"] .qn { color: var(--good); }
+.q[data-state="bad"] .qn, .q[data-state="blank"] .qn { color: var(--bad); }
+.opt.is-answer > span:not(.ol) { color: var(--good); font-weight: 600; }
+.opt.is-wrong > span:not(.ol) { color: var(--bad); text-decoration: line-through; }
+.review .opt, .review .fill { pointer-events: none; }
+
+/* result */
+.result { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; background: var(--bg); }
+.review .result { display: block; }
+.result .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 500 36px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.band { font-size: 1em; font-weight: 700; }
+.result p { margin: 8px 0 0; color: var(--muted); font-size: .82em; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.rows div { border-top: 1px solid var(--line); padding-top: 6px; font-size: .82em; color: var(--muted); }
+.rows b { display: block; font: 500 16px/1.4 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* footer navigator */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px; }
+.ngroup { flex: none; display: flex; align-items: center; gap: 6px; }
+.plabel { border: 0; background: none; font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 4px 2px; }
+.ngroup.active .plabel { color: var(--accent); }
+.chip { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: 500 13px/1 var(--mono); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.chip.bad { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+  main { display: block; overflow: auto; }
+  .pane { overflow: visible; margin-bottom: 12px; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="app">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="w">Winner</span><span class="i">IELTS</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Academic Reading · Test 4 · 40 questions · 60 minutes</p>
+    </div>
+    <button class="btn exit" id="exitBtn" type="button" title="Exit full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+    <div class="tools">
+      <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="btn" id="larger" type="button" aria-label="Larger text">A+</button>
+      <div class="timer" id="timer" role="timer" aria-live="off">60:00</div>
+      <button class="btn icon" id="timerBtn" type="button" aria-label="Start timer" title="Start timer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <button class="btn fs" id="focusBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test parts"></div>
+
+  <main id="main">
+    <section class="pane passage" id="paneP" aria-label="Reading passage"></section>
+    <section class="pane" id="paneQ" aria-label="Questions">
+      <div class="result" id="result" tabindex="-1"></div>
+      <div id="qparts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+    <span class="count" id="count">0 of 40 answered</span>
+    <button class="btn primary" id="submit" type="button">Submit test</button>
+    <button class="btn" id="retry" type="button" hidden>Try again</button>
+  </footer>
+</div>
+
+<script>
+//#core-start
+const TFNG = ['True', 'False', 'Not Given'];
+const YNNG = ['Yes', 'No', 'Not Given'];
+const TFNG_INSTR = 'Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.';
+
+const PARTS = [
+ {
+  "title": "From Village Mob to World Game",
+  "range": [
+   1,
+   13
+  ],
+  "passage": [
+   [
+    "A",
+    "Games in which two sides try to move a ball to a chosen spot are among the oldest pastimes of farming communities. In medieval Europe, a village might stage a contest on a festival day in which the men of one parish tried to carry or kick an inflated animal bladder, or a stuffed leather ball, into the territory of the next. There were few rules, no fixed number of players and often no boundaries beyond the edges of the two settlements, so a match could sprawl across fields, streams and streets for hours. Injuries were common and windows were broken. Local authorities frequently complained about the disorder, and several rulers issued orders against the game, though with little lasting effect. Similar folk contests were played in other parts of the world, where they were seen as entertainment for a holiday and not as a serious competition for prizes. Few records survive of how they were actually played, because those who took part rarely wrote anything down."
+   ],
+   [
+    "B",
+    "By the early nineteenth century, a number of English schools had adopted football as a way of keeping boys active, but each school played by its own customs. At one, handling the ball was central; at another, a narrow playing area favoured dribbling with the feet. This caused trouble when former pupils went on to university and tried to play together, because no two groups agreed on what was allowed. In the middle of the century, representatives of several clubs met in London and agreed a single written code, which forbade carrying the ball in the hands and ruled out deliberately kicking an opponent's legs. Supporters of a handling game refused to accept the new rules and went their own way, and their sport developed into rugby. The written code was revised several times in the following decades, with changes to such matters as the goalposts and the role of the goalkeeper."
+   ],
+   [
+    "C",
+    "Once the rules were fixed on paper, the game could travel. Factory owners and church groups in industrial towns formed teams for their workers, who had a free half-day on Saturdays and wanted something cheap to do with it. A ball and a patch of open ground were all that was needed. Former pupils who became teachers carried the sport to schools in other countries, while sailors and merchants from British ports played it on foreign quays, and local people who watched them soon began to form clubs of their own. Railways and steamships made it practical for teams to visit one another, and newspapers printed the results, which fed public interest. Within a few decades the game had taken root across much of Europe and South America, and in many places it became a matter of local and national pride. Wherever it went, it adapted: the same rules were played on beaches, in dusty yards and on muddy parks."
+   ],
+   [
+    "D",
+    "At first, the game was officially amateur, and many clubs insisted that players should not be paid. In practice, strong teams in industrial towns were already finding ways to reward their best players, for example by finding them easy jobs. The argument over this grew until, in the later nineteenth century, the governing body in England accepted that players could be paid openly. Clubs then organised leagues, so that they could count on a regular programme of fixtures instead of occasional friendly matches. Crowds grew, grounds were enlarged and entrance fees became the main source of income. Professionalism raised the standard of play, since players could train daily instead of fitting practice around a working week, but it also created a division between those who accepted it and those who defended amateur ideals, and this division lasted for many years in some countries."
+   ],
+   [
+    "E",
+    "Today the sport is organised as a pyramid. At its base are local clubs, many run by volunteers, where children and adults play for enjoyment. Above them are regional and national leagues, with promotion and relegation linking one level to the next. Each country has a national association that runs domestic competitions and selects the national team, and these associations belong to continental confederations and to a single world governing body. A separate international body looks after the laws of the game, so that a match in one country is played under the same rules as in any other. Every four years, a major tournament for national teams draws huge television audiences across the world. Critics argue that money has widened the gap between a few wealthy clubs and the rest, but at its simplest the game still needs only a ball and two goals, whether in a stadium, a park or a street."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.",
+    "qs": [
+     {
+      "n": 1,
+      "text": "Early village matches were played with a set number of players on each side.",
+      "answer": "False",
+      "why": "Paragraph A says there was no fixed number of players."
+     },
+     {
+      "n": 2,
+      "text": "Folk football was more popular in England than elsewhere in Europe.",
+      "answer": "Not Given",
+      "why": "Paragraph A describes medieval Europe in general and never compares countries."
+     },
+     {
+      "n": 3,
+      "text": "Differences between school customs caused difficulty for students who met at university.",
+      "answer": "True",
+      "why": "Paragraph B says trouble arose because no two groups agreed on what was allowed."
+     },
+     {
+      "n": 4,
+      "text": "The first written code allowed players to carry the ball in their hands.",
+      "answer": "False",
+      "why": "Paragraph B says the code forbade carrying the ball in the hands."
+     },
+     {
+      "n": 5,
+      "text": "Professionalism allowed players to train more often.",
+      "answer": "True",
+      "why": "Paragraph D says professional players could train daily instead of fitting practice around a working week."
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the sentences below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+    "qs": [
+     {
+      "n": 6,
+      "text": "A folk match could spread over fields, streams and ___ for hours.",
+      "accept": [
+       "streets"
+      ],
+      "show": "streets",
+      "why": "Paragraph A: a match could sprawl across fields, streams and streets."
+     },
+     {
+      "n": 7,
+      "text": "Those who wanted a ___ game rejected the new code, and their sport became rugby.",
+      "accept": [
+       "handling"
+      ],
+      "show": "handling",
+      "why": "Paragraph B: supporters of a handling game went their own way."
+     },
+     {
+      "n": 8,
+      "text": "Industrial workers could take part in teams because they had a free half-day on ___.",
+      "accept": [
+       "Saturdays"
+      ],
+      "show": "Saturdays",
+      "why": "Paragraph C gives Saturdays as the free half-day."
+     },
+     {
+      "n": 9,
+      "text": "Leagues gave clubs a regular programme of ___ instead of occasional friendly matches.",
+      "accept": [
+       "fixtures"
+      ],
+      "show": "fixtures",
+      "why": "Paragraph D: leagues provided a regular programme of fixtures."
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.",
+    "qs": [
+     {
+      "n": 10,
+      "text": "Why did local authorities object to folk football?",
+      "options": [
+       "It took men away from their farm work.",
+       "It led to disorder and damage.",
+       "It was played only by wealthy families.",
+       "It encouraged gambling."
+      ],
+      "answer": "B",
+      "why": "Paragraph A mentions disorder, injuries and broken windows."
+     },
+     {
+      "n": 11,
+      "text": "According to paragraph C, how did football reach other countries?",
+      "options": [
+       "Through official government sponsorship",
+       "Through factory owners who sent teams abroad",
+       "Through British armies stationed overseas",
+       "Through teachers, sailors and merchants whose play was copied by local people"
+      ],
+      "answer": "D",
+      "why": "Paragraph C describes teachers, sailors and merchants, and local people forming clubs after watching them."
+     },
+     {
+      "n": 12,
+      "text": "What was one effect of professionalism, according to paragraph D?",
+      "options": [
+       "Players could practise more regularly, but opinion became divided.",
+       "Clubs stopped playing in leagues.",
+       "Entrance fees were no longer charged.",
+       "Amateur ideals disappeared at once."
+      ],
+      "answer": "A",
+      "why": "Paragraph D says standards rose through daily training, but a division with defenders of amateurism lasted many years."
+     },
+     {
+      "n": 13,
+      "text": "How does paragraph E describe the way football is organised today?",
+      "options": [
+       "Every club is run directly by the world governing body.",
+       "Each country writes its own laws of the game.",
+       "Local clubs, leagues, national associations and wider bodies are linked in levels.",
+       "Tournaments for national teams have replaced domestic leagues."
+      ],
+      "answer": "C",
+      "why": "Paragraph E describes a pyramid from local clubs up to national associations, confederations and a world body."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "An Empire of Roads and Cords",
+  "range": [
+   14,
+   26
+  ],
+  "passage": [
+   [
+    "A",
+    "At its height, shortly before Europeans reached South America, the Inka empire stretched along the Andes for a great distance, from what is now Ecuador deep into central Chile. Within its borders lay high plateaus, steep valleys, coastal deserts and the edge of the rainforest, and its population, which may have numbered several million, spoke many languages. The rulers governed this territory from the mountain city of Cusco. What makes their achievement remarkable is what they lacked. They had no wheeled vehicles, and the llamas that carried their loads were too small to pull heavy carts or to be ridden. Nor did they have a script of the kind that other early states used to keep accounts and issue orders. Yet the empire was administered with an efficiency that surprised the first Europeans who described it."
+   ],
+   [
+    "B",
+    "The first tool of government was the road. Inka engineers linked the provinces with a network that ran for tens of thousands of kilometres, building on older tracks but extending and improving them. Where the ground was soft the roads were raised and drained, on steep slopes they climbed by stone steps, and deep gorges were crossed on suspension bridges woven from grass. All traffic moved on foot. Official parties and llama caravans used the roads, and ordinary people needed permission to travel. At intervals along the way stood small stations where runners waited. Each runner sprinted only a short stretch before passing a spoken message, and sometimes a knotted cord, to a fresh colleague. Because no one had to cover a long distance, news could travel across the empire in a fraction of the time that a single messenger would have needed."
+   ],
+   [
+    "C",
+    "The knotted cords known as quipu served as the empire's memory. A quipu consisted of a main cord from which hung many thinner strings, which could differ in colour, thickness and the way they were twisted. Knots were tied along each string, and it was the type of knot and its position that carried the meaning. Scholars agree that quipu recorded numbers, using a decimal system, and officials used them to keep track of such things as the number of households in a district, the contents of storehouses or the size of a herd. Trained specialists made and read them, and carried them between towns. Whether the cords could also record stories or names remains debated, because the skill of reading them was largely lost after the Spanish conquest."
+   ],
+   [
+    "D",
+    "Coins played no part in how the state raised its wealth. Instead, each household owed the state a share of its labour. Adult men might be called away for a period each year to work on roads and bridges, to build temples and storehouses, to farm fields set aside for the state or to serve in the army. In return, the authorities provided food and drink while the work went on, and held public feasts. The arrangement, which rested on the idea of mutual obligation, meant that the empire could carry out huge building projects without paying wages. It also bound ordinary families directly to the state, since a household that did not send its workers had failed in a basic duty, and the officials who counted the workers relied on the cords described above."
+   ],
+   [
+    "E",
+    "Surplus was the empire's insurance. Along the main roads and in provincial centres the state built large storehouses, where maize, dried potatoes, cloth, tools and weapons were kept in good order. From these stores the authorities fed armies on the march, supplied official travellers and, in a bad year, relieved communities hit by drought or frost. The goods came partly from state fields worked by labour service and partly from what villages handed over. The same concern for security shaped farming. On steep mountainsides, builders raised stone walls to hold back soil and create flat terraces, and added channels to carry water from one level to the next. Terraces made it possible to grow crops such as maize on slopes that would otherwise have washed away, and farmers took advantage of the different temperatures at different heights to grow a range of crops, so that a failure in one zone did not ruin every harvest."
+   ],
+   [
+    "F",
+    "The empire that outsiders met in the early sixteenth century was already in trouble. A bitter struggle between two rival claimants to the throne had divided the ruling family and its armies, and diseases brought from Europe, which spread faster than the newcomers themselves, had killed many people. A small Spanish force with horses and steel weapons, helped by local groups who resented Inka rule, was able to seize the ruler and then take Cusco. Resistance went on for decades in some regions, but the old state was not restored. The conquerors made use of what they found. They travelled along the roads, relied on the labour system in altered form, and took over the storehouses. Some of the roads and terraces are still used today, a lasting sign of how well they were built."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "select",
+    "values": [
+     "i",
+     "ii",
+     "iii",
+     "iv",
+     "v",
+     "vi",
+     "vii",
+     "viii"
+    ],
+    "instr": "Reading Passage 2 has six paragraphs, <b>A–F</b>. Choose the correct heading for paragraphs <b>B–F</b> from the list of headings below. Write the correct number, <b>i–viii</b>.",
+    "qs": [
+     {
+      "n": 14,
+      "text": "Paragraph B",
+      "answer": "v",
+      "why": "Paragraph B describes roads, bridges and relay runners carrying messages on foot."
+     },
+     {
+      "n": 15,
+      "text": "Paragraph C",
+      "answer": "vi",
+      "why": "Paragraph C explains how quipu recorded numbers and other information in knots."
+     },
+     {
+      "n": 16,
+      "text": "Paragraph D",
+      "answer": "i",
+      "why": "Paragraph D says the state raised its wealth through household labour, not coins."
+     },
+     {
+      "n": 17,
+      "text": "Paragraph E",
+      "answer": "vii",
+      "why": "Paragraph E covers storehouses for surplus and terraces built on steep slopes."
+     },
+     {
+      "n": 18,
+      "text": "Paragraph F",
+      "answer": "iv",
+      "why": "Paragraph F describes the Spanish conquest and the roads, storehouses and terraces that outlasted it."
+     }
+    ],
+    "inline": true,
+    "list": [
+     [
+      "i",
+      "Taxes paid in work rather than money"
+     ],
+     [
+      "ii",
+      "Trade in busy marketplaces"
+     ],
+     [
+      "iii",
+      "A vast realm lacking familiar tools"
+     ],
+     [
+      "iv",
+      "Conquest, and the survival of Inka works"
+     ],
+     [
+      "v",
+      "Messages carried on foot along mountain roads"
+     ],
+     [
+      "vi",
+      "Numbers and records kept in knotted cord"
+     ],
+     [
+      "vii",
+      "Surplus food and the shaping of steep slopes"
+     ],
+     [
+      "viii",
+      "The education of the ruling family's children"
+     ]
+    ],
+    "listTitle": "List of Headings",
+    "example": {
+     "text": "Paragraph A",
+     "value": "iii"
+    }
+   },
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.",
+    "qs": [
+     {
+      "n": 19,
+      "text": "The Inka used llamas to pull wheeled carts.",
+      "answer": "False",
+      "why": "Paragraph A says they had no wheeled vehicles and llamas were too small to pull heavy carts."
+     },
+     {
+      "n": 20,
+      "text": "A message passed between relay runners could cross the empire faster than one carried by a single messenger.",
+      "answer": "True",
+      "why": "Paragraph B says relay news travelled in a fraction of the time a single messenger needed."
+     },
+     {
+      "n": 21,
+      "text": "Quipu were more widely used in the highlands than on the coast.",
+      "answer": "Not Given",
+      "why": "Paragraph C explains how quipu were made and used but says nothing about where in the empire they were most common."
+     },
+     {
+      "n": 22,
+      "text": "The Spanish arrived at a time when the empire was at peace.",
+      "answer": "False",
+      "why": "Paragraph F says a struggle between rival claimants to the throne had divided the ruling family and armies."
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the sentences below. Write <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.",
+    "qs": [
+     {
+      "n": 23,
+      "text": "To cross deep gorges, engineers built ___ made of woven grass.",
+      "accept": [
+       "suspension bridges",
+       "bridges"
+      ],
+      "show": "suspension bridges",
+      "why": "Paragraph B: gorges were crossed on suspension bridges woven from grass."
+     },
+     {
+      "n": 24,
+      "text": "On a quipu, the meaning depended on the type and position of each ___.",
+      "accept": [
+       "knot"
+      ],
+      "show": "knot",
+      "why": "Paragraph C: it was the type of knot and its position that carried the meaning."
+     },
+     {
+      "n": 25,
+      "text": "The state kept reserves of food, cloth and tools in ___ along the main roads.",
+      "accept": [
+       "storehouses"
+      ],
+      "show": "storehouses",
+      "why": "Paragraph E: large storehouses were built along the main roads."
+     },
+     {
+      "n": 26,
+      "text": "Terraces were created by building stone ___ to hold back the soil.",
+      "accept": [
+       "walls"
+      ],
+      "show": "walls",
+      "why": "Paragraph E: builders raised stone walls to hold back soil and create flat terraces."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The Clever Machine and the Careful Mind",
+  "range": [
+   27,
+   40
+  ],
+  "passage": [
+   [
+    "A",
+    "Few technologies have been described in such extreme terms as artificial intelligence. To some commentators, the latest systems are a step towards machines that will outthink their makers; to others they are an elaborate trick, good for little beyond producing plausible nonsense. Both pictures are too simple. The software now in everyday use learns patterns from very large collections of examples, and it can recognise images, translate between languages, summarise documents and produce fluent text. But a tool's abilities are easy to misdescribe when its inner workings are hidden from most of those who use it. Reactions of excitement and alarm alike often rest on a mistaken idea of what these systems are, and the argument of this essay is that a more modest and more accurate picture serves everyone better."
+   ],
+   [
+    "B",
+    "The systems perform best where a task involves plentiful examples, stable patterns and a need for speed. A hospital might use software that scans medical images and marks unusual areas for a specialist to examine, catching details that a tired human eye could miss. Such software does not tire, and it applies the same criteria to the thousandth case as to the first. Its value is greatest when a job can be divided into repeated, clearly defined steps, because the human worker is then freed to concentrate on the parts that need conversation, care or creativity. Even here, however, the specialist remains the one who examines the marked area and decides what it means."
+   ],
+   [
+    "C",
+    "The weaknesses are equally real. A system that produces fluent text has no reliable way of checking whether its sentences match the world, so it can state falsehoods in the same confident tone as truths. Small changes to an input that a person would hardly notice can sometimes lead it to a quite different answer, which means that success on familiar examples does not guarantee success on slightly unfamiliar ones. There is also the matter of the examples themselves. A system trained on records of past decisions may absorb whatever unfairness those records contain; if earlier recruiters favoured one kind of applicant, software built on their choices may quietly repeat the pattern. Collecting more data does not by itself cure this problem, since the new data may carry the same bias."
+   ],
+   [
+    "D",
+    "Answering a question is not the same as exercising judgement. Judgement involves weighing values that cannot be measured on one scale, recognising when a case falls outside the usual pattern, and accepting the consequences of a choice. A program can rank treatment options by how often each has worked in the past, but it cannot decide how much weight a patient's fear of side effects deserves. Responsibility is a further difficulty. When a decision harms someone, we expect an individual or an institution to explain it and to put it right. A program cannot be held to account in that way, since it has nothing to lose and no obligations to anyone. For this reason many thoughtful observers insist that systems should advise, and that a named person should decide."
+   ],
+   [
+    "E",
+    "What all this means for employment is hotly disputed. Previous waves of mechanisation removed some occupations altogether and created others that nobody had imagined, and some economists expect a similar pattern this time. Others reply that these systems differ from earlier machines in being able to handle language and images, the stuff of office work, and that the transition could therefore be faster and more painful. What many accept is a narrower point: that most jobs consist of a bundle of different tasks, and that it is individual tasks, not whole jobs, that software can most easily take over. A job may therefore change shape without disappearing, although a change of shape can still be hard on the people who hold it."
+   ],
+   [
+    "F",
+    "A further concern is how people behave once a system is available. Studies of workers who use automated aids suggest that many come to trust the output too readily, particularly when they are busy, and may fail to question a result even when they have grounds to doubt it. There is a related worry about learning. Over time, skills that are not practised tend to fade, and a trainee who never carries out a task unaided may never learn to recognise when the software has made an error. Together, these worries suggest that the way in which people and systems are combined matters at least as much as the capability of the software, and that organisations should design routines in which humans remain active checkers and not passive observers."
+   ],
+   [
+    "G",
+    "Why do experts disagree so sharply about the future? Partly because the evidence can be read in two ways. Some point to steady improvement as systems and their training data grow larger, and expect that today's weaknesses will gradually disappear. Others suspect that the flaws are built into the method itself and will persist however much it is scaled up. Neither side can yet demonstrate its case, and the history of technology offers plenty of examples of confident forecasts, optimistic and pessimistic, that proved wrong. The sensible response is to treat all confident predictions with caution, to use these systems where their strengths have been shown, to keep people responsible for decisions with serious consequences, and to go on collecting evidence about what they actually do."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "select",
+    "values": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "instr": "Reading Passage 3 has seven paragraphs, <b>A–G</b>. Which paragraph contains the following information? Write the correct letter, <b>A–G</b>. You may use any letter more than once.",
+    "qs": [
+     {
+      "n": 27,
+      "text": "a comparison with the effects of earlier technologies on employment",
+      "answer": "E",
+      "why": "Paragraph E mentions earlier waves of mechanisation that removed some jobs and created others."
+     },
+     {
+      "n": 28,
+      "text": "a description of software that points out details for a person to check",
+      "answer": "B",
+      "why": "Paragraph B describes software marking unusual areas on medical images for a specialist."
+     },
+     {
+      "n": 29,
+      "text": "a reason why a program cannot be held answerable for its mistakes",
+      "answer": "D",
+      "why": "Paragraph D says a program has nothing to lose and no obligations, so it cannot be held to account."
+     },
+     {
+      "n": 30,
+      "text": "a warning that people may accept automated results without questioning them",
+      "answer": "F",
+      "why": "Paragraph F says many workers trust output too readily and may fail to question it."
+     },
+     {
+      "n": 31,
+      "text": "a suggestion that confident forecasts about the future should be treated with caution",
+      "answer": "G",
+      "why": "Paragraph G recommends treating all confident predictions with caution."
+     }
+    ]
+   },
+   {
+    "type": "radio",
+    "opts": [
+     "Yes",
+     "No",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the views of the writer in Reading Passage 3? Choose <b>Yes</b> if the statement agrees with the views of the writer,<br><b>No</b> if the statement contradicts the views of the writer,<br>or <b>Not Given</b> if it is impossible to say what the writer thinks about this.",
+    "qs": [
+     {
+      "n": 32,
+      "text": "The writer thinks that excited and alarmed reactions to AI are often based on a mistaken understanding.",
+      "answer": "Yes",
+      "why": "Paragraph A says reactions of excitement and alarm alike often rest on a mistaken idea of what these systems are."
+     },
+     {
+      "n": 33,
+      "text": "The writer believes that supplying more data would remove unfairness from such systems.",
+      "answer": "No",
+      "why": "Paragraph C says collecting more data does not by itself cure the problem, since new data may carry the same bias."
+     },
+     {
+      "n": 34,
+      "text": "The writer thinks schools should teach pupils how AI systems work.",
+      "answer": "Not Given",
+      "why": "The passage never discusses education or what schools should teach."
+     },
+     {
+      "n": 35,
+      "text": "The writer thinks predictions about the future of AI should be treated with care.",
+      "answer": "Yes",
+      "why": "Paragraph G advises treating all confident predictions with caution."
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.",
+    "qs": [
+     {
+      "n": 36,
+      "text": "According to paragraph C, why might a system repeat unfair patterns?",
+      "options": [
+       "Its designers intend it to favour certain groups.",
+       "It can only process a small amount of data.",
+       "It has learned from past records that already contain such patterns.",
+       "It is tested too often before it is used."
+      ],
+      "answer": "C",
+      "why": "Paragraph C says systems trained on records of past decisions may absorb the unfairness in them."
+     },
+     {
+      "n": 37,
+      "text": "Which point about employment does paragraph E say many people accept?",
+      "options": [
+       "Software has already removed most office jobs.",
+       "Software is more likely to take over individual tasks than whole jobs.",
+       "Economists agree that new jobs will replace the lost ones.",
+       "Changes to the shape of a job are painless for workers."
+      ],
+      "answer": "B",
+      "why": "Paragraph E says it is individual tasks, not whole jobs, that software can most easily take over."
+     },
+     {
+      "n": 38,
+      "text": "What is the writer's main purpose in paragraph G?",
+      "options": [
+       "To prove that the pessimistic experts are correct",
+       "To argue that the technology should be abandoned",
+       "To predict which approach will succeed",
+       "To explain why experts differ and to recommend a cautious response"
+      ],
+      "answer": "D",
+      "why": "Paragraph G explains the two readings of the evidence and then recommends caution."
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the sentences below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+    "qs": [
+     {
+      "n": 39,
+      "text": "In a hospital, software might mark ___ areas on a scan for a specialist to examine.",
+      "accept": [
+       "unusual"
+      ],
+      "show": "unusual",
+      "why": "Paragraph B: software marks unusual areas on medical images."
+     },
+     {
+      "n": 40,
+      "text": "Because ___ that are not practised tend to fade, a trainee may never learn to spot the software's errors.",
+      "accept": [
+       "skills"
+      ],
+      "show": "skills",
+      "why": "Paragraph F: skills that are not practised tend to fade."
+     }
+    ]
+   }
+  ]
+ }
+];
+
+const ALL = PARTS.flatMap((p, pi) => p.groups.flatMap(g => g.qs.map(q => Object.assign({}, q, { type: g.type, part: pi, group: g }))));
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[.,;:!?"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(q, given) {
+  const g = norm(given);
+  if (!g) return false;
+  if (q.type === 'fill') return q.accept.some(a => norm(a) === g);
+  return norm(q.answer) === g;
+}
+function shownAnswer(q) {
+  if (q.type === 'fill') return q.show;
+  if (q.type === 'mcq') return q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)];
+  if (q.type === 'select' && q.group.list) { const hit = q.group.list.find(x => x[0] === q.answer); return q.answer + '. ' + (hit ? hit[1] : ''); }
+  return q.answer;
+}
+function bandFor(raw, total) {
+  const s = Math.round(raw / total * 40);
+  const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (const [min, b] of t) if (s >= min) return b;
+  return 2;
+}
+function gradeAll(answers) {
+  return ALL.map(q => {
+    const given = answers[q.n] || '';
+    const state = !norm(given) ? 'blank' : (isCorrect(q, given) ? 'ok' : 'bad');
+    return { n: q.n, state, part: q.part };
+  });
+}
+//#core-end
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(kid => { if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid)); });
+    }
+    return e;
+  }
+
+  const answers = {};
+  let reviewing = false, confirmBlank = false, activePart = 0;
+  const TOTAL = ALL.length;
+  const paneP = $('#paneP'), paneQ = $('#paneQ'), qParts = $('#qparts');
+  const passBodies = [], passOrig = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* passages */
+  PARTS.forEach((p, pi) => {
+    const body = h('div', { class: 'pbody' });
+    p.passage.forEach(([id, text]) => body.append(h('div', { class: 'para', id: 'p' + pi + id }, h('span', { class: 'pl', text: id }), h('p', { text }))));
+    paneP.append(h('div', { class: 'ppart', id: 'pass' + pi, hidden: pi !== 0 },
+      h('h2', { text: p.title }),
+      h('p', { class: 'sub', text: 'You should spend about 20 minutes on Questions ' + p.range[0] + '–' + p.range[1] + ', which are based on Reading Passage ' + (pi + 1) + ' below.' }),
+      body));
+    passBodies[pi] = body; passOrig[pi] = body.innerHTML;
+  });
+
+  /* questions */
+  function setAnswer(n, v) {
+    answers[n] = v; confirmBlank = false;
+    $('#submit').textContent = 'Submit test';
+    refreshProgress();
+  }
+  PARTS.forEach((p, pi) => {
+    const wrap = h('div', { class: 'qpart', id: 'qp' + pi, hidden: pi !== 0 });
+    p.groups.forEach(g => {
+      const nums = g.qs.map(q => q.n);
+      const sec = h('section', { class: 'group' },
+        h('h3', { text: nums.length > 1 ? 'Questions ' + nums[0] + '–' + nums[nums.length - 1] : 'Question ' + nums[0] }),
+        h('p', { class: 'instr', html: g.instr }));
+      if (g.list) {
+        sec.append(h('div', { class: 'lst' }, h('b', { text: g.listTitle || 'List of Headings' }),
+          g.list.map(([v, t]) => h('div', { class: 'li' }, h('span', { class: 'rn', text: v }), h('span', { text: t })))));
+      }
+      if (g.example) sec.append(h('div', { class: 'ex' }, h('span', { text: g.example.text }), h('b', { text: g.example.value }), h('em', { text: '(example)' })));
+      g.qs.forEach(q => {
+        const body = h('div', { class: 'qbody' });
+        if (g.type === 'radio') {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          g.opts.forEach(o => {
+            opts.append(h('label', { class: 'opt', 'data-v': o },
+              h('input', { type: 'radio', name: 'q' + q.n, value: o, id: 'q' + q.n + '_' + o.replace(' ', ''), onchange: () => setAnswer(q.n, o) }),
+              h('span', { text: o })));
+          });
+          body.append(opts);
+        } else if (g.type === 'fill') {
+          const parts = q.text.split('___');
+          const input = h('input', { class: 'fill', type: 'text', id: 'q' + q.n, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + q.n, oninput: (e) => setAnswer(q.n, e.target.value) });
+          body.append(h('p', { class: 'stem' }, parts[0], input, parts[1]));
+        } else if (g.type === 'select') {
+          const sel = h('select', { class: 'sel', id: 'q' + q.n, 'aria-label': 'Answer for question ' + q.n, onchange: (e) => setAnswer(q.n, e.target.value) },
+            h('option', { value: '', text: 'Choose' }), g.values.map(v => h('option', { value: v, text: v })));
+          if (g.inline) body.append(h('p', { class: 'stem inline' }, q.text, sel));
+          else body.append(h('p', { class: 'stem', text: q.text }), sel);
+        } else {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          q.options.forEach((t, i) => {
+            const L = 'ABCD'[i];
+            opts.append(h('label', { class: 'opt', 'data-v': L },
+              h('input', { type: 'radio', name: 'q' + q.n, value: L, id: 'q' + q.n + '_' + L, onchange: () => setAnswer(q.n, L) }),
+              h('span', { class: 'ol', text: L }), h('span', { text: t })));
+          });
+          body.append(opts);
+        }
+        sec.append(h('div', { class: 'q', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), body, h('div', { class: 'fb' })));
+      });
+      wrap.append(sec);
+    });
+    qParts.append(wrap);
+  });
+
+  /* tabs and navigator */
+  const tabs = [], groups = [], chips = {};
+  PARTS.forEach((p, pi) => {
+    const tab = h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': pi === 0 ? 'true' : 'false', onclick: () => showPart(pi) },
+      'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) }));
+    tabs.push(tab); $('#tabs').append(tab);
+    const grp = h('div', { class: 'ngroup' + (pi === 0 ? ' active' : '') }, h('button', { class: 'plabel', type: 'button', text: 'Part ' + (pi + 1), onclick: () => showPart(pi) }));
+    ALL.filter(q => q.part === pi).forEach(q => {
+      const c = h('button', { class: 'chip', type: 'button', text: String(q.n), 'aria-label': 'Go to question ' + q.n,
+        onclick: () => {
+          showPart(pi);
+          const el = $('#item' + q.n);
+          el.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+          const f = el.querySelector('input, select'); if (f) f.focus({ preventScroll: true });
+        } });
+      chips[q.n] = c; grp.append(c);
+    });
+    groups.push(grp); $('#nav').append(grp);
+  });
+
+  function showPart(i) {
+    activePart = i;
+    PARTS.forEach((p, pi) => {
+      $('#pass' + pi).hidden = pi !== i; $('#qp' + pi).hidden = pi !== i;
+      tabs[pi].setAttribute('aria-selected', String(pi === i));
+      groups[pi].classList.toggle('active', pi === i);
+    });
+    paneP.scrollTop = 0; paneQ.scrollTop = 0; $('#main').scrollTop = 0;
+    hidePop();
+  }
+
+  function partTotal(pi) { return PARTS[pi].range[1] - PARTS[pi].range[0] + 1; }
+  function refreshProgress() {
+    let done = 0; const per = PARTS.map(() => 0);
+    ALL.forEach(q => {
+      const has = norm(answers[q.n]) !== '';
+      if (has) { done++; per[q.part]++; }
+      if (!reviewing) chips[q.n].className = 'chip' + (has ? ' done' : '');
+    });
+    if (!reviewing) tabs.forEach((t, pi) => { t.querySelector('small').textContent = per[pi] + '/' + partTotal(pi); });
+    $('#count').textContent = done + ' of ' + TOTAL + ' answered';
+    return done;
+  }
+
+  /* timer */
+  const LIMIT = 60 * 60;
+  let remaining = LIMIT, tick = null, started = false;
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function paintTimer() {
+    const t = $('#timer'); t.textContent = fmt(remaining);
+    t.classList.toggle('low', remaining <= 600 && started && !reviewing);
+  }
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  function setTimerIcon(running) {
+    const b = $('#timerBtn');
+    b.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    const label = running ? 'Pause timer' : (started ? 'Resume timer' : 'Start timer');
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function runTimer() {
+    stopTimer(); started = true;
+    tick = setInterval(() => {
+      remaining = Math.max(0, remaining - 1); paintTimer();
+      if (remaining === 0) { stopTimer(); submit(true); }
+    }, 1000);
+    setTimerIcon(true);
+  }
+  $('#timerBtn').addEventListener('click', () => {
+    if (reviewing) return;
+    if (tick) { stopTimer(); setTimerIcon(false); } else { runTimer(); }
+  });
+  paintTimer();
+
+  /* highlighter: select words in the passage, then pick Highlight or Clear from the popup */
+  const pop = h('div', { class: 'pop', id: 'pop', role: 'toolbar', 'aria-label': 'Text options', hidden: true },
+    h('button', { type: 'button', id: 'popHl' }, h('span', { class: 'sw' }), 'Highlight'),
+    h('button', { type: 'button', id: 'popClr' }, h('span', { class: 'x', 'aria-hidden': 'true', text: '✕' }), 'Clear'));
+  document.body.append(pop);
+  let lastRange = null, popTimer = null;
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  function hidePop() { pop.hidden = true; lastRange = null; }
+  function inSelectable(node) {
+    const el = node.nodeType === 1 ? node : node.parentNode;
+    return paneP.contains(el) || (paneQ.contains(el) && !el.closest('.result'));
+  }
+  function passageSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const r = sel.getRangeAt(0);
+    if (!inSelectable(r.commonAncestorContainer)) return null;
+    if (!r.toString().trim()) return null;
+    return r;
+  }
+  function placePop(r) {
+    const rect = r.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth, ht = pop.offsetHeight;
+    let top = coarse.matches ? rect.bottom + 14 : rect.top - ht - 8;
+    if (top < 8) top = rect.bottom + 8;
+    if (top + ht > window.innerHeight - 8) top = Math.max(8, rect.top - ht - 8);
+    let left = rect.left + rect.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function refreshPop() {
+    if (reviewing) { hidePop(); return; }
+    const r = passageSelection();
+    if (!r) { if (!pop.contains(document.activeElement)) hidePop(); return; }
+    lastRange = r.cloneRange();
+    placePop(r);
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(popTimer); popTimer = setTimeout(refreshPop, 140); });
+  window.addEventListener('scroll', () => { if (!pop.hidden) { const r = passageSelection() || lastRange; if (r) placePop(r); } }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden && lastRange) placePop(lastRange); });
+  pop.addEventListener('mousedown', (e) => e.preventDefault());
+
+  function passageTextNodes(range) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out = []; let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const par = n.parentNode;
+      if (par.closest('mark.hl')) continue;
+      const okPassage = par.closest('.para p');
+      const okQuestion = par.closest('#paneQ .group') && !par.closest('.qn, .fb, select, option, button');
+      if (!okPassage && !okQuestion) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function highlightRange(range) {
+    passageTextNodes(range).forEach(node => {
+      let s = 0, e = node.nodeValue.length;
+      if (node === range.startContainer) s = range.startOffset;
+      if (node === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const r = document.createRange(); r.setStart(node, s); r.setEnd(node, e);
+      const m = document.createElement('mark'); m.className = 'hl';
+      r.surroundContents(m);
+    });
+  }
+  function clearRange(range) {
+    document.querySelectorAll('#paneP mark.hl, #paneQ mark.hl').forEach(m => {
+      if (!range.intersectsNode(m)) return;
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+  }
+  function act(fn) {
+    const r = passageSelection() || lastRange;
+    if (r) { try { fn(r.cloneRange()); } catch (e) { /* selection no longer valid */ } }
+    const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    hidePop();
+  }
+  $('#popHl').addEventListener('click', () => act(highlightRange));
+  $('#popClr').addEventListener('click', () => act(clearRange));
+
+  /* text size */
+  function size(d) {
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--pfs'), 10) || 18;
+    document.documentElement.style.setProperty('--pfs', Math.min(28, Math.max(14, cur + 2 * d)) + 'px');
+  }
+  $('#smaller').addEventListener('click', () => size(-1));
+  $('#larger').addEventListener('click', () => size(1));
+
+  /* submit and review */
+  function submit(force) {
+    if (reviewing) return;
+    const done = refreshProgress();
+    if (!force && done < TOTAL && !confirmBlank) {
+      confirmBlank = true;
+      $('#submit').textContent = 'Submit with ' + (TOTAL - done) + ' blank';
+      return;
+    }
+    stopTimer(); reviewing = true; hidePop();
+    const res = gradeAll(answers);
+    let right = 0; const perPart = PARTS.map(() => 0);
+    res.forEach(r => {
+      const q = ALL.find(x => x.n === r.n);
+      if (r.state === 'ok') { right++; perPart[q.part]++; }
+      const item = $('#item' + r.n);
+      item.setAttribute('data-state', r.state);
+      chips[r.n].className = 'chip ' + (r.state === 'ok' ? 'ok' : 'bad');
+      const fb = item.querySelector('.fb'); fb.textContent = '';
+      const mine = answers[q.n];
+      const head = r.state === 'ok' ? 'Correct.' : (r.state === 'blank' ? 'No answer.' : 'Your answer: ' + mine + '.');
+      fb.append(h('span', { class: 'ans', text: head + (r.state === 'ok' ? '' : ' Correct answer: ' + shownAnswer(q)) }), h('span', { class: 'why', text: q.why }));
+      item.querySelectorAll('.opt').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('input, select').forEach(i => { i.disabled = true; });
+    });
+    tabs.forEach((t, pi) => { t.querySelector('small').textContent = perPart[pi] + '/' + partTotal(pi); });
+    const band = bandFor(right, TOTAL);
+    const used = started ? fmt(LIMIT - remaining) : '—';
+    const rs = $('#result'); rs.textContent = '';
+    rs.append(
+      h('div', { class: 'score' }, h('span', { class: 'big', text: right + '/' + TOTAL }), h('span', { class: 'band', text: 'Estimated band ' + band.toFixed(1) })),
+      h('p', { text: 'The band reads your raw score out of 40 against the usual Academic Reading table. Official conversion tables differ a little between test versions, so treat it as a guide. Use the Part tabs to review every question with its explanation.' }),
+      h('div', { class: 'rows' },
+        PARTS.map((p, pi) => h('div', {}, 'Part ' + (pi + 1), h('b', { text: perPart[pi] + ' of ' + partTotal(pi) }))),
+        h('div', {}, 'Time used', h('b', { text: used + ' of 60:00' }))));
+    document.body.classList.add('review'); paneQ.classList.add('review');
+    $('#submit').hidden = true; $('#retry').hidden = false;
+    $('#timerBtn').disabled = true; paintTimer();
+    paneQ.scrollTop = 0; rs.scrollIntoView({ block: 'start' }); rs.focus({ preventScroll: true });
+  }
+  $('#submit').addEventListener('click', () => submit(false));
+
+  $('#retry').addEventListener('click', () => {
+    reviewing = false; confirmBlank = false; started = false; remaining = LIMIT; stopTimer();
+    Object.keys(answers).forEach(k => delete answers[k]);
+    paneQ.classList.remove('review'); document.body.classList.remove('review');
+    document.querySelectorAll('.q').forEach(it => { it.removeAttribute('data-state'); it.querySelector('.fb').textContent = ''; });
+    document.querySelectorAll('.opt').forEach(o => o.classList.remove('is-answer', 'is-wrong'));
+    document.querySelectorAll('.q input, .q select').forEach(i => {
+      i.disabled = false;
+      if (i.type === 'radio') i.checked = false; else i.value = '';
+    });
+    passBodies.forEach((b, i) => { b.innerHTML = passOrig[i]; });
+    paneQ.querySelectorAll('mark.hl').forEach(m => { const par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+    $('#submit').hidden = false; $('#submit').textContent = 'Submit test'; $('#retry').hidden = true;
+    $('#timerBtn').disabled = false; setTimerIcon(false); hidePop();
+    paintTimer(); refreshProgress(); showPart(0); window.scrollTo(0, 0);
+  });
+
+  /* full screen focus mode: Exit button and timer only. Starts the timer if it has not started. */
+  let usedFs = false;
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    hidePop();
+    if (on) {
+      if (!started && !reviewing && remaining > 0) runTimer();
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          usedFs = true;
+          const p = req.call(el);
+          if (p && p.catch) p.catch(() => { usedFs = false; });
+        } catch (e) { usedFs = false; }
+      }
+    } else {
+      usedFs = false;
+      if (inFs()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  $('#focusBtn').addEventListener('click', () => setFocus(true));
+  $('#exitBtn').addEventListener('click', () => setFocus(false));
+  function onFsChange() { if (usedFs && !inFs() && document.body.classList.contains('focus')) setFocus(false); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('focus')) setFocus(false); });
+
+  refreshProgress();
+})();
+</script>
+
+</body></html>
