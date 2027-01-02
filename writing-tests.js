@@ -46,4 +46,76 @@ window.WRITING_TESTS = [
       prompt: "Nowadays, more people travel abroad for tourism than ever before.\n\nDo you think this is a positive or negative development?"
     }
   }
+,
+{
+    id: "w5", no: 5, title: "Writing Test 5", status: "available",
+    task1: {
+      prompt: "The diagram below illustrates how recycled paper is made.\n\nSummarise the information by selecting and reporting the main features, and make comparison where relevant.",
+      image: "writing-chart-5.jpg",
+      alt: "Diagram of how recycled paper is made"
+    },
+    task2: {
+      prompt: "In most parts of the world people are living longer.\n\nIs this a negative or positive development?"
+    }
+  }
+,
+{
+    id: "w6", no: 6, title: "Writing Test 6", status: "available",
+    task1: {
+      prompt: "The plans below show the site of an airport now and how it will look after redevelopment next year.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      image: "writing-chart-6.png",
+      alt: "Plan shows the changes of an airport."
+    },
+    task2: {
+      prompt: "Many believe that modern technology has brought people together, but others say that it has driven us apart.\n\nDiscuss both viewpoints and give your own opinion"
+    }
+  }
+,
+{
+    id: "w7", no: 7, title: "Writing Test 7", status: "available",
+    task1: {
+      prompt: "The table above shows a survey on the preference of different age groups in a European country on different TV programmes in 2012.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+      image: "writing-chart-7.jpg",
+      alt: "Plan shows the changes of an airport."
+    },
+    task2: {
+      prompt: "Many believe that modern technology has brought people together, but others say that it has driven us apart.\n\nDiscuss both viewpoints and give your own opinion"
+    }
+  }
+,
+{
+    id: "w8", no: 8, title: "Writing Test 8", status: "available",
+    task1: {
+      prompt: "The charts below give information about the high-speed continuous internet connection of households in five countries in 2001 and 2002.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+      image: "writing-chart-8.png",
+      alt: "A combination of table and bar graph"
+    },
+    task2: {
+      prompt: "The only way to improve safety on our roads is to give much stricter punishments for driving offenses.\n\nTo what extent do you agree or disagree with the statement?"
+    }
+  }
+,
+{
+    id: "w9", no: 9, title: "Writing Test 9", status: "available",
+    task1: {
+      prompt: "The pie charts below show the online shopping sales for retailer sectors in New Zealand in 2003 and 2013.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+      image: "writing-chart-9.jpg",
+      alt: "A combination of table and bar graph"
+    },
+    task2: {
+      prompt: "Some people work for the same organisation all their working life. Others think that it is better to work for different organisations.\n\nDiscuss both these views and give your own opinion?"
+    }
+  }
+,
+{
+    id: "w10", no: 10, title: "Writing Test 10", status: "available",
+    task1: {
+      prompt: "The chart below gives information about the ratio of income to spending (in dollars) by Americans by age range in 2013.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+      image: "writing-chart-10.jpg",
+      alt: "two bar show income and spending of americans"
+    },
+    task2: {
+      prompt: "Nowadays, many students have the opportunity to study for part or all of their course in foreign countries. While studying abroad brings many benefits to individual students, it also brings a number of disadvantages.\n\nDo you agree or disagree?"
+    }
+  }
 ];
