@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winner IELTS Reading Test 7</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* Layout: full Academic Reading paper. Part tabs under the header, passage left, questions right, 40-question navigator along the bottom. Stacks on phones. */
+:root {
+  --bg: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #17222C;
+  --muted: #5B6B79;
+  --line: #D5DCE3;
+  --accent: #1D5C88;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --hl: #FFE58F;
+  --good: #1B7549;
+  --good-soft: #E0F2E8;
+  --bad: #B0352D;
+  --bad-soft: #FBE6E4;
+  --warn: #9A5A00;
+  --brand-a: #8A5800;
+  --brand-b: #D2A02F;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pfs: 18px;
+  --exam: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, select { font: inherit; color: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brand { margin: 0; display: flex; align-items: baseline; gap: 12px; line-height: 1; }
+.brand .w { font: italic 700 38px/1.1 "Playfair Display", Georgia, "Times New Roman", serif; padding-right: 4px; color: var(--brand-a); background: linear-gradient(115deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand .i { font: 600 15px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.rule { width: 64px; height: 2px; margin: 8px 0 7px; background: linear-gradient(90deg, var(--brand-a), transparent); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer { font: 500 22px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 5.2em; text-align: center; }
+.timer.low { color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 12px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+.btn:hover { border-color: var(--accent); }
+.btn.icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-within, .fill:focus-visible, .sel:focus-visible, .chip:focus-visible, .tab:focus-visible, .plabel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+.pop[hidden] { display: none; }
+.pop button { border: 0; background: transparent; color: var(--bg); padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.pop button:hover { background: rgba(127,127,127,.28); }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop .sw { width: 12px; height: 12px; border-radius: 3px; background: #FFE58F; }
+.pop .x { font-size: 15px; line-height: 1; opacity: .85; }
+
+/* full screen focus mode: only Exit and the timer stay in the top bar */
+.btn.fs { display: inline-flex; align-items: center; gap: 8px; }
+.btn.exit { display: none; align-items: center; gap: 8px; font-weight: 600; }
+body.focus header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+body.focus .brandbox, body.focus .tabs, body.focus #smaller, body.focus #larger, body.focus #timerBtn, body.focus #focusBtn { display: none; }
+body.focus .btn.exit { display: inline-flex; justify-self: start; }
+body.focus .tools { justify-self: center; }
+body.focus .app { padding-block: 8px; gap: 8px; }
+
+/* part tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; line-height: 1.2; }
+.tab small { font: 500 12px var(--mono); margin-left: 8px; opacity: .8; font-variant-numeric: tabular-nums; }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* panes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; }
+#paneQ { font-size: calc(var(--pfs) - 1px); }
+.pane { font-family: var(--exam); font-size: var(--pfs); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: auto; padding: 22px 26px; }
+.passage h2 { margin: 0 0 4px; font: 700 1.4em/1.25 var(--exam); text-wrap: balance; }
+.passage .sub { margin: 0 0 18px; color: var(--muted); font-size: .89em; font-style: italic; }
+.para { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 0 6px; margin-bottom: 14px; }
+.pl { font: 700 .95em/2.1 var(--exam); color: var(--accent); }
+.para p { margin: 0; font: 400 1em/1.7 var(--exam); max-width: 68ch; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 2px; }
+
+/* questions */
+.group { margin-bottom: 26px; }
+.group h3 { margin: 0 0 4px; font-size: 1.12em; font-weight: 700; }
+.instr { margin: 0 0 14px; color: var(--muted); font-size: .94em; max-width: 62ch; }
+.instr b { color: var(--ink); font-weight: 600; }
+.lst { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--bg); }
+.lst > b { display: block; margin-bottom: 4px; }
+.li { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0 6px; }
+.rn { font-weight: 700; color: var(--accent); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; color: var(--muted); }
+.ex b { color: var(--ink); }
+.ex em { font-size: .82em; }
+.q { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 12px 10px; margin: 0 -10px; border-radius: 8px; }
+.qn { font: 700 1em/1.5 var(--exam); color: var(--accent); }
+.stem { margin: 0 0 8px; }
+.stem.inline { margin: 0; }
+.opts { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; cursor: pointer; }
+.opt:hover > span:not(.ol) { color: var(--accent); }
+.opt input { margin: 4px 0 0; accent-color: var(--accent); }
+.opt:has(input:checked) > span:not(.ol) { color: var(--accent); }
+.opt .ol { font: 700 1em/1.5 var(--exam); color: var(--muted); }
+.fill { font: inherit; width: 11em; max-width: 100%; padding: 3px 8px; border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 4px 4px 0 0; margin: 0 3px; }
+.sel { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 6.5em; max-width: 100%; margin-left: 8px; }
+.stem:not(.inline) + .sel { margin-left: 0; }
+.fb { grid-column: 2; margin-top: 8px; font-size: .94em; display: none; }
+.fb .ans { font-weight: 600; }
+.fb .why { color: var(--muted); display: block; margin-top: 2px; max-width: 62ch; }
+.review .fb { display: block; }
+.q[data-state="ok"] { background: var(--good-soft); }
+.q[data-state="bad"], .q[data-state="blank"] { background: var(--bad-soft); }
+.q[data-state="ok"] .qn { color: var(--good); }
+.q[data-state="bad"] .qn, .q[data-state="blank"] .qn { color: var(--bad); }
+.opt.is-answer > span:not(.ol) { color: var(--good); font-weight: 600; }
+.opt.is-wrong > span:not(.ol) { color: var(--bad); text-decoration: line-through; }
+.review .opt, .review .fill { pointer-events: none; }
+
+/* summary completion with a word list */
+.sumbox { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: var(--surface); }
+.sumhead { margin: 0 0 6px; font-weight: 700; }
+.sumtext { margin: 0; line-height: 2.2; max-width: 68ch; }
+.blank { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 3px; white-space: nowrap; }
+.blank .qn { font-size: .95em; }
+.blank .sel { margin-left: 0; min-width: 5.5em; padding: 2px 6px; }
+.blank[data-state="ok"] .sel { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .sel, .blank[data-state="blank"] .sel { border-color: var(--bad); background: var(--bad-soft); }
+.blank .fill { width: 9em; }
+.blank[data-state="ok"] .fill { border-color: var(--good); background: var(--good-soft); }
+.blank[data-state="bad"] .fill, .blank[data-state="blank"] .fill { border-color: var(--bad); background: var(--bad-soft); }
+.q.sumrev { display: none; }
+.review .q.sumrev { display: grid; }
+
+/* result */
+.result { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; background: var(--bg); }
+.review .result { display: block; }
+.result .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 500 36px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.band { font-size: 1em; font-weight: 700; }
+.result p { margin: 8px 0 0; color: var(--muted); font-size: .82em; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.rows div { border-top: 1px solid var(--line); padding-top: 6px; font-size: .82em; color: var(--muted); }
+.rows b { display: block; font: 500 16px/1.4 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* footer navigator */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px; }
+.ngroup { flex: none; display: flex; align-items: center; gap: 6px; }
+.plabel { border: 0; background: none; font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 4px 2px; }
+.ngroup.active .plabel { color: var(--accent); }
+.chip { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: 500 13px/1 var(--mono); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.chip.bad { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+  main { display: block; overflow: auto; }
+  .pane { overflow: visible; margin-bottom: 12px; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.tabs{display:none}
+.ngroup:not(.active) .chip{display:none}
+.plabel::after{content:" " attr(data-c);font-weight:400}
+h4{margin:14px 0 2px}
+.drop{border:2px dashed #888;border-radius:6px;padding:8px 10px;margin:0 0 8px;cursor:pointer}
+.drop[data-state=ok]{border:2px solid #1a7f37;background:rgba(26,127,55,.15)}
+.drop[data-state=bad],.drop[data-state=blank]{border:2px solid #c62828;background:rgba(198,40,40,.12)}
+.rm{float:right;cursor:pointer}
+.head{border:1px solid #999;border-radius:6px;background:#fff;color:#111;padding:8px 10px;margin:6px 0;cursor:grab}
+.head.used{opacity:.35}.head.held{outline:3px solid #2563eb}
+.gridwrap{overflow-x:auto}
+.grid{border-collapse:collapse;width:100%}
+.grid th,.grid td{border:1px solid #bbb;padding:8px;text-align:center}
+.grid th{background:rgba(128,128,128,.2)}
+.grid td:first-child{text-align:left}
+.gok{background:rgba(26,127,55,.35)}.gbad{background:rgba(198,40,40,.3)}
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="w">Winner</span><span class="i">IELTS</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Academic Reading · Test 7 · 36 questions · 60 minutes</p>
+    </div>
+    <button class="btn exit" id="exitBtn" type="button" title="Exit full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+    <div class="tools">
+      <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="btn" id="larger" type="button" aria-label="Larger text">A+</button>
+      <div class="timer" id="timer" role="timer" aria-live="off">60:00</div>
+      <button class="btn icon" id="timerBtn" type="button" aria-label="Start timer" title="Start timer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+      <button class="btn fs" id="focusBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test parts"></div>
+
+  <main id="main">
+    <section class="pane passage" id="paneP" aria-label="Reading passage"></section>
+    <section class="pane" id="paneQ" aria-label="Questions">
+      <div class="result" id="result" tabindex="-1"></div>
+      <div id="qparts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+    <span class="count" id="count">0 of 38 answered</span>
+    <button class="btn primary" id="submit" type="button">Submit test</button>
+    <button class="btn" id="retry" type="button" hidden>Try again</button>
+  </footer>
+</div>
+
+<script>
+//#core-start
+const TFNG = ['True', 'False', 'Not Given'];
+const YNNG = ['Yes', 'No', 'Not Given'];
+const TFNG_INSTR = 'Do the following statements agree with the information in the passage? Choose <b>True</b> if the statement agrees with the information,<br><b>False</b> if it contradicts the information,<br>or <b>Not Given</b> if there is no information on this.';
+
+const PARTS = [
+ {
+  "title": "The Engineering of the Ancient Qanat: Carved into Stone",
+  "range": [
+   1,
+   13
+  ],
+  "passage": [
+   [
+    "A",
+    "Across the arid plateaus of modern-day Iran and neighboring regions, agriculture has flourished for thousands of years despite minimal rainfall and blistering summer temperatures. Unlike civilizations built along mighty river valleys such as the Nile or the Tigris, early Persian communities relied on a subterranean hydraulic network known as the qanat. First engineered roughly 3,000 years ago, a qanat consists of a gently sloping underground tunnel that taps into groundwater perched beneath the foothills of mountains and transports it by gravity alone to settlements and farmland on the plains below. Because the water travels underground rather than through exposed surface channels, very little is lost to evaporation—a decisive advantage in desert climates where surface water can vanish within hours under direct sunlight."
+   ],
+   [
+    "B",
+    "Constructing a qanat was a specialized, hazardous undertaking carried out by hereditary teams of skilled diggers called muqannis. The process began with a careful geological survey. Experienced surveyors searched for subtle surface indicators—such as clusters of deep-rooted shrubs or faint dampness at the base of alluvial fans—to locate a hidden aquifer. Once a promising site was identified, workers dug a vertical \"mother well\" down to the water table to confirm that the supply was both abundant and sustainable year-round. Only after this verification did the main excavation begin, starting from the intended outlet on the plain and progressing gradually uphill toward the mother well."
+   ],
+   [
+    "C",
+    "Maintaining a precise, uninterrupted gradient was the most demanding aspect of qanat engineering. If the tunnel sloped too steeply, rushing water would erode the earthen walls and cause a catastrophic collapse; if it were too flat, water would stagnate and silt would rapidly block the passage. Working in total darkness with only small oil lamps, muqannis excavated narrow shafts barely wide enough for a single adult to crouch inside. At regular intervals along the route, vertical access shafts—often spaced 20 to 50 meters apart—were sunk from the surface down to the tunnel. These shafts served three essential functions: they provided fresh air for the workers below, allowed excavated earth to be hoisted to the surface in leather buckets, and offered entry points for future inspection and clearing."
+   ],
+   [
+    "D",
+    "From the air, a functioning qanat system resembles a long, straight line of crater-like mounds stretching for kilometers across the desert floor. These mounds consist of the spoil removed during excavation and subsequent maintenance. Remarkably, the longest ancient qanats extended over 70 kilometers, with some mother wells plunging more than 300 meters underground. Despite the immense physical effort required to build them, their operational life was extraordinary. Once completed, a qanat required no pumps, no fuel, and no complex machinery—only periodic cleaning to clear fallen gravel, mineral deposits, or intruding tree roots. In some Iranian towns, channels originally dug centuries ago continue to supply drinking water and irrigate orchards today."
+   ],
+   [
+    "E",
+    "The qanat was not merely an engineering triumph; it also shaped strict social structures and water-management laws. Because a single network might serve dozens of households and farms, distributing water equitably was critical to preventing conflict. Traditional communities appointed a trusted water bailiff, known as a mirab, to oversee allocation. Using a simple copper bowl with a tiny hole in its base—a device called a tas—the mirab measured time as the bowl slowly filled with water and sank in a basin. Each landowner received a strictly regulated share of flow measured in fixed sinking intervals, a transparent system that remained respected even during prolonged droughts."
+   ],
+   [
+    "F",
+    "As the Persian Empire expanded, the technology spread westward across North Africa and into Spain, where it became known as foggara or khettara, and eastward along the Silk Road as far as western China. In the 20th century, however, the introduction of deep diesel-powered tube wells dealt a severe blow to traditional qanats. Motor pumps allowed farmers to extract water rapidly from much deeper strata, lowering regional water tables and causing many ancient gravity-fed tunnels to run dry. Yet in recent decades, growing awareness of aquifer depletion and energy costs has renewed interest among hydrologists in preserving and restoring surviving qanats as sustainable models of desert water engineering."
+   ]
+  ],
+  "groups": [
+   {
+    "type": "radio",
+    "opts": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the information in the passage? Choose <b>True</b>, <b>False</b> or <b>Not Given</b>.",
+    "qs": [
+     {
+      "n": 1,
+      "answer": "True",
+      "why": "Paragraph A: the water travels underground rather than in exposed channels, so very little is lost to evaporation.",
+      "text": "Qanats lost less water to evaporation than open surface canals because they ran underground."
+     },
+     {
+      "n": 2,
+      "answer": "False",
+      "why": "Paragraph B: digging started at the outlet on the plain and went uphill towards the mother well.",
+      "text": "Muqannis began digging the main horizontal tunnel from the mountain mother well downhill toward the plain."
+     },
+     {
+      "n": 3,
+      "answer": "True",
+      "why": "Paragraph C: too steep a slope would erode the walls and cause collapse.",
+      "text": "If a qanat tunnel sloped too steeply, the moving water could damage the walls and make the tunnel collapse."
+     },
+     {
+      "n": 4,
+      "answer": "False",
+      "why": "Paragraph D: only the longest qanats exceeded 70 km.",
+      "text": "Every ancient qanat in Iran was more than 70 kilometers in length."
+     },
+     {
+      "n": 5,
+      "answer": "True",
+      "why": "Paragraph E: the mirab measured time as the copper bowl filled and sank.",
+      "text": "The mirab used a sinking copper bowl to measure how long each farmer could receive water."
+     },
+     {
+      "n": 6,
+      "answer": "Not Given",
+      "why": "No comparison of maintenance costs over fifty years is made.",
+      "text": "Modern diesel-powered tube wells are cheaper to maintain over fifty years than traditional qanats."
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the notes below. Choose <b>ONE WORD ONLY</b> from the passage for each answer.<br><br><b>How Qanats Were Built and Managed</b>",
+    "qs": [
+     {
+      "n": 7,
+      "text": "• Surveyors looked for clues such as deep-rooted ___ near mountain foothills.",
+      "why": "Paragraph B: \"clusters of deep-rooted shrubs\".",
+      "accept": [
+       "shrubs"
+      ],
+      "show": "shrubs",
+      "sub": "Locating water and digging"
+     },
+     {
+      "n": 8,
+      "text": "• Before main excavation started, workers dug a mother well to check that the water supply was reliable ___.",
+      "why": "Paragraph B: \"sustainable year-round\". A hyphenated word counts as one.",
+      "accept": [
+       "year-round",
+       "year round"
+      ],
+      "show": "year-round"
+     },
+     {
+      "n": 9,
+      "text": "• Vertical access shafts brought fresh ___ to diggers.",
+      "why": "Paragraph C: the shafts provided fresh air.",
+      "accept": [
+       "air"
+      ],
+      "show": "air"
+     },
+     {
+      "n": 10,
+      "text": "• The shafts also allowed spoil to be lifted in ___ buckets.",
+      "why": "Paragraph C: earth was hoisted in leather buckets.",
+      "accept": [
+       "leather"
+      ],
+      "show": "leather"
+     },
+     {
+      "n": 11,
+      "text": "• Ongoing upkeep mainly involved clearing out gravel, mineral deposits, or ___ roots.",
+      "why": "Paragraph D: \"intruding tree roots\".",
+      "accept": [
+       "tree"
+      ],
+      "show": "tree",
+      "sub": "Scale and maintenance"
+     },
+     {
+      "n": 12,
+      "text": "• Communities followed transparent water-sharing rules even during severe ___.",
+      "why": "Paragraph E: respected even during prolonged droughts.",
+      "accept": [
+       "droughts"
+      ],
+      "show": "droughts",
+      "sub": "Social rules and later decline"
+     },
+     {
+      "n": 13,
+      "text": "• In the 20th century, deep diesel pumps lowered water tables and caused many ancient tunnels to run ___.",
+      "why": "Paragraph F: many tunnels ran dry.",
+      "accept": [
+       "dry"
+      ],
+      "show": "dry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Solving the problem of waste disposal",
+  "range": [
+   14,
+   26
+  ],
+  "passage": [
+   [
+    "A",
+    "For many years, burning rubbish has been portrayed as the lazy option when it comes to dealing with the problem of waste disposal, since it sends toxic fumes into the air and appears to support a consumerist, throwaway society. Norway, however, appears to be burning its way through a sizeable chunk of Europe’s municipal waste, using the heat created by this process to warm and power homes in many of its cities. Norway isn't alone: Germany, Sweden, Belgium and the Netherlands all burn significant quantities of rubbish, and across Europe there are 420 plants burning municipal waste. With Europe dumping 150 million tonnes of rubbish into landfill every year, there would seem to be limitless supply."
+   ],
+   [
+    "B",
+    "Those who support burning waste say that a new generation of incinerators has made it a more attractive option. Filters and scrubbing mechanisms now capture harmful substances such as mercury, hydrochloric acid and heavy metals. According to Ted Michaels, president of the US-based Energy Recovery Centre, ‘There has been constant evolution in combustion engineering and emissions-control technology, and the output from these facilities is now minuscule.’ Above all, however, supporters say that incineration is the only way of preventing the long-term impacts of landfill. In ten years’ time, says the World Bank, humans will be generating 2.2 billion tonnes of solid waste per year. Advocates see incineration as a practical way to deal swiftly with an immediate problem."
+   ],
+   [
+    "C",
+    "Levels of waste generation vary hugely around the world. ‘It's a problem for the developed nations,’ says Joergen Fenhann, a senior scientist working with the UN Environment Programme in Denmark. ‘The more you develop, the more you produce, buy and throw away.’ But the growth of incineration hasn't been universally welcomed. Lars Haltbrekken, chairman of Friends of the Earth in Norway, is concerned that incineration plants appear to generate demand for their services. ‘The problem in Norway,’ he explains, ‘is that we have built too many waste-burning factories. So we've ended up importing waste from other countries. If you look at this from a very narrow perspective, it is, of course, better for the climate to burn rubbish from the UK rather than leave it in landfill there,’ he continues. ‘But from a broader perspective, it's a lazy way of getting rid of waste; you don’t stimulate the goals of reducing, reusing and recycling.’"
+   ],
+   [
+    "D",
+    "Incineration is also at odds with EU policy, which promotes a ‘recycling hierarchy’: ideally, we simply produce less waste in the first place; failing that, we reuse objects more; the next best option is recycling; only then should we consider incineration, while dumping in landfill is the last resort. Dealing with the problem of waste disposal involves tracing the whole process that takes the material from its inception to landfill. We used to call this the ‘cradle-to-grave’ life cycle; now, the talk is of ‘cradle to cradle’ and an even more comprehensive concept known as ‘zero waste’. ‘The philosophy of cradle to cradle is about designing products that are actually good for the environment at the end of their life,’ says Joan Marc Simon, European spokesman for the environmental movement GAIA. ‘You design a bottle that contains no toxins, is fully recyclable and requires the minimum amount of energy to produce.’ As Simon points out, however, without the right mechanisms in place, ‘nothing guarantees that this bottle will end up being properly collected and treated in the appropriate recycling facility’."
+   ],
+   [
+    "E",
+    "Tim Burns, policy manager at Keep Britain Tidy, says, ‘In the UK alone, people waste 10 billion tonnes of food every year. You can argue about composting that, or not buying it in the first place — if you do that, then that’s money the retailers don’t get, so it's not always clear-cut.’ The implications of zero waste are that we're going to have to take a good long look at those well-stocked supermarket shelves, too. ‘Supermarkets keep their shelves stocked even when demand isn’t there, which means they have to pay to dispose of a lot of food,’ says Burns. ‘But that cost is less to them than the cost in brand damage of having empty shelves.’"
+   ],
+   [
+    "F",
+    "Recent history and changes in trends in recycling suggest that we should be prepared for unexpected developments. ‘If someone back in the 1980s had suggested what waste would be like now, they would have been completely wrong,’ says Richard Fisher, a PhD researcher at Cranfield University. ‘Consumerism has developed at a pace we never expected. Nobody would have said there would be so much electronic waste. But recycling has grown, too — ten years ago, nobody would have predicted today's levels of recycling.’ But he points out that the need to reduce waste is still a difficult message to sell to consumers. He suggests that what people are really concerned about is their loved ones and the future they face. ‘Perhaps we can align the environmental message to these deep-seated values,’ he says. ‘We need to look at whether it's business that drives consumers or the other way around. You need government to play a leadership role, whereas countries such as the UK seem to be stepping away from the environment in pursuit of short-term economic goals.’"
+   ]
+  ],
+  "groups": [
+   {
+    "type": "head",
+    "instr": "Choose the correct heading for each paragraph, <b>A–F</b>.<br>Drag a heading onto a paragraph, or click a heading and then a box.",
+    "list": [
+     [
+      "i",
+      "New terminology reflecting changing attitudes to waste disposal"
+     ],
+     [
+      "ii",
+      "Fundamental changes in behaviour in the past and future"
+     ],
+     [
+      "iii",
+      "Ways of rewarding the public for recycling"
+     ],
+     [
+      "iv",
+      "A surprising approach to waste disposal by several countries"
+     ],
+     [
+      "v",
+      "Difficult choices for individuals and businesses"
+     ],
+     [
+      "vi",
+      "Arguments against incineration from a country that uses it"
+     ],
+     [
+      "vii",
+      "A number of justifications for the use of incineration"
+     ]
+    ],
+    "qs": [
+     {
+      "n": 14,
+      "answer": "iv",
+      "why": "Paragraph A: Burning is seen as the lazy option, yet several countries use it widely.",
+      "text": "Paragraph A",
+      "para": "A"
+     },
+     {
+      "n": 15,
+      "answer": "vii",
+      "why": "Paragraph B: Cleaner technology, avoiding landfill and speed all justify incineration.",
+      "text": "Paragraph B",
+      "para": "B"
+     },
+     {
+      "n": 16,
+      "answer": "vi",
+      "why": "Paragraph C: The main objection comes from a Norwegian campaigner, and Norway burns waste.",
+      "text": "Paragraph C",
+      "para": "C"
+     },
+     {
+      "n": 17,
+      "answer": "i",
+      "why": "Paragraph D: \"Cradle to cradle\" and \"zero waste\" replace \"cradle to grave\".",
+      "text": "Paragraph D",
+      "para": "D"
+     },
+     {
+      "n": 18,
+      "answer": "v",
+      "why": "Paragraph E: Food waste choices are \"not always clear-cut\" for shoppers and retailers.",
+      "text": "Paragraph E",
+      "para": "E"
+     },
+     {
+      "n": 19,
+      "answer": "ii",
+      "why": "Paragraph F: Consumer behaviour has changed since the 1980s and may need to change again.",
+      "text": "Paragraph F",
+      "para": "F"
+     }
+    ]
+   },
+   {
+    "type": "grid",
+    "instr": "Match each person with the correct opinion, <b>A–F</b>.",
+    "list": [
+     [
+      "A",
+      "Incineration does not encourage responsible attitudes to waste disposal."
+     ],
+     [
+      "B",
+      "Recycling can sometimes create serious problems for the future."
+     ],
+     [
+      "C",
+      "Greater consumerism leads to higher levels of waste."
+     ],
+     [
+      "D",
+      "Proper systems are needed for the recycling of environmentally-friendly products."
+     ],
+     [
+      "E",
+      "Incineration of waste is now relatively harmless to the environment."
+     ],
+     [
+      "F",
+      "Efforts to reduce waste may affect profits for some types of companies."
+     ]
+    ],
+    "listTitle": "List of Opinions",
+    "qs": [
+     {
+      "n": 20,
+      "answer": "E",
+      "why": "Paragraph B: emissions from modern plants are now minuscule.",
+      "text": "Ted Michaels"
+     },
+     {
+      "n": 21,
+      "answer": "C",
+      "why": "Paragraph C: the more a country develops, the more it buys and throws away.",
+      "text": "Joergen Fenhann"
+     },
+     {
+      "n": 22,
+      "answer": "D",
+      "why": "Paragraph D: a recyclable bottle still needs proper collection and treatment.",
+      "text": "Joan Marc Simon"
+     },
+     {
+      "n": 23,
+      "answer": "F",
+      "why": "Paragraph E: if people buy less food, retailers lose money.",
+      "text": "Tim Burns"
+     }
+    ]
+   },
+   {
+    "type": "sumfill",
+    "instr": "Complete the summary below. Choose <b>ONE WORD ONLY</b> from the passage for each answer.",
+    "heading": "What recent history tells us about recycling",
+    "text": "Richard Fisher, a researcher from Cranfield University, points out that the pace of consumerism has increased more quickly than was predicted in the 1980s. There has, for example, been unexpected growth in waste from [[24]] products. He suggests that the need to protect the environment should be linked to basic values, and adds that it might be better if consumers had more influence over [[25]] and more direction was provided by [[26]].",
+    "qs": [
+     {
+      "n": 24,
+      "text": "",
+      "why": "Paragraph F: nobody expected so much electronic waste.",
+      "accept": [
+       "electronic"
+      ],
+      "show": "electronic"
+     },
+     {
+      "n": 25,
+      "text": "",
+      "why": "Paragraph F: whether business drives consumers \"or the other way around\".",
+      "accept": [
+       "business"
+      ],
+      "show": "business"
+     },
+     {
+      "n": 26,
+      "text": "",
+      "why": "Paragraph F: government should play a leadership role.",
+      "accept": [
+       "government"
+      ],
+      "show": "government"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "200 Years of Australian Landscapes at the Royal Academy in London",
+  "range": [
+   27,
+   36
+  ],
+  "passage": [
+   [
+    "1",
+    "For the casual viewer, the exhibition of landscapes, Australia, selected by the Royal Academy of Art, will be a spectacular guide through Australian art history. Included in the exhibition are a range of artists and styles, dating from the earliest days of colonial art and progressing through expressionism and modernism to the greats of the 20th century, culminating with the current generation of Australian artists. It is hardly surprising, then, that this results in a flexible, wide-ranging notion of landscape."
+   ],
+   [
+    "2",
+    "But this landmark exhibition gives rise to some questions, and perhaps problems, regarding Britain’s relationship with its former colony. By choosing a style of painting at which British artists excel, the Academy could be seen as inviting criticism that hints at a telling attitude towards Australian art by comparison. But it is the very theme of landscape that provides the strongest connection to Australian art from Britain. To consider it condescending is perhaps too strong, but for Joanna Mendelssohn, an Australian critic and Associate Professor at the University of NSW's College of Fine Arts (COFA), there is a suggestion that British artistic values have directed this exhibition, rather than allowing Australia the freedom to demonstrate its maturity."
+   ],
+   [
+    "3",
+    "What Mendelssohn found surprising about this exhibition was that the underlying rules for the selection of works seemed to have been so conservative. Since the landscape is a very strong British artistic theme, it appeared to her that when the British looked to the art of a former colony, there was a tendency for them to think that those colonies would continue to be like the British themselves. In reviewing Australia, the British insisted on looking at the genre of landscape painting."
+   ],
+   [
+    "4",
+    "Because of colonial ties, it was inevitable during Australian art’s formative years that it would reflect Britain’s devotion to the beloved landscape before its own character and idiosyncrasies took shape. And while Mendelssohn's concern over the exhibition’s conventional selection is valid, the Academy is nevertheless embracing the peculiarities of Australian art from the mid-19th century onward, albeit within the boundaries of landscape."
+   ],
+   [
+    "5",
+    "Australia is curated by Kathleen Soriano, director of exhibitions at the Royal Academy. “Certainly the influence of English, French, or German art is much more evident in the early periods, in the early 1800s to mid-1800s,” she says. “What I wanted to show was how Australian art develops a real distinctiveness, associated with the landscape and the light.”"
+   ],
+   [
+    "6",
+    "The fusion of tradition of the European kind with something more specifically Australian, and often personal, is crucial to the exhibition, and extends particularly to some of the more contemporary artists involved. Sydney-born video artist Shaun Gladwell is a good example of this. Gladwell’s most famous piece, which is featured in the exhibition, is Storm Sequence (2000), a video of Gladwell skateboarding on the Bondi seafront as one of Sydney’s signature brutal storms lingers offshore. It is his acknowledgment of landscape (or seascape) tradition, colored by Gladwell’s own individualism. “To exhibit my work in this show might make some sense because I was interested in Turner and the idea of atmosphere affecting vision, something I was really interested in around the time of Storm Sequence. I was thinking about this tradition of Romantic landscape, but I wanted to make it personal,” says Gladwell. But he didn't want to just embark on borrowing imagery from elsewhere. He wanted to bring it to his experience and his world through skateboarding and beach culture."
+   ],
+   [
+    "7",
+    "So while it may seem narrow for Britain to reduce Australian art to the genre of landscape, there can be little denying that British landscape painting is still relevant to a current generation of Australian practitioners, however indirectly."
+   ],
+   [
+    "8",
+    "Visitors to the exhibition encounter Australian Aboriginal art first, the idea being that these works warrant a prominent position because they were ‘first’. Over the last couple of decades, London has hosted many successful exhibitions of Aboriginal art in smaller spaces, but for Soriano, Australia represents an opportunity to place such art in a broader context, with new relationships to the art of the settlers and white Australia. ‘One of the reasons landscape makes sense as being the right theme was because Aboriginal art started in and on the landscape,’ she says. ‘[The exhibition] is a beautiful meshing of the two different kinds of art, that allowed me to bring them together comfortably and honestly within this theme. It was important for me to present Indigenous art to audiences, and I felt it was most authentic that it was seen as part of Australian art history, rather than a separate area with a world of its own.’"
+   ],
+   [
+    "9",
+    "Meanwhile, Australian critic Mendelssohn also points out that London is increasingly less important to today’s generation of artists, and this somewhat weakens the ceremony surrounding the exhibition in London. ‘China is the most important art market in the world,’ she says. ‘If you've made it in Shanghai, you’ve made it. The world has changed. My students in Australia, who come from all over the world, really want to see Venice Biennale and Art Basel, but they're less interested in going to London. When I was growing up, London was the destination, and then when I was at university all the smart young things wanted to go to New York,’ she added. ‘Now they want to go everywhere. There’s no such thing as the centre and the periphery like there used to be. It’s much more complicated.’"
+   ]
+  ],
+  "groups": [
+   {
+    "type": "radio",
+    "opts": [
+     "Yes",
+     "No",
+     "Not Given"
+    ],
+    "instr": "Do the following statements agree with the views of the writer? Choose <b>Yes</b>, <b>No</b> or <b>Not Given</b>.",
+    "qs": [
+     {
+      "n": 27,
+      "answer": "No",
+      "why": "Paragraph 1: the writer describes a flexible, wide-ranging notion of landscape.",
+      "text": "As expected, the artworks chosen for the exhibition reflect a narrow interpretation of landscape."
+     },
+     {
+      "n": 28,
+      "answer": "Not Given",
+      "why": "Nothing is said about Australians suggesting other subjects.",
+      "text": "The Academy rejected Australian suggestions for the subject of the exhibition."
+     },
+     {
+      "n": 29,
+      "answer": "Yes",
+      "why": "Paragraph 4: it was inevitable that early art reflected Britain's devotion to landscape.",
+      "text": "The colonial relationship meant that early Australian landscape painting followed the traditions of English landscape painting."
+     },
+     {
+      "n": 30,
+      "answer": "Yes",
+      "why": "Paragraph 4: the Academy is embracing the peculiarities of Australian art.",
+      "text": "The exhibition reflects the fact that Australian art developed its own particular qualities."
+     },
+     {
+      "n": 31,
+      "answer": "No",
+      "why": "Paragraph 7: British landscape painting is still relevant to current artists.",
+      "text": "Contemporary Australian artists have generally rejected British landscape traditions."
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.",
+    "qs": [
+     {
+      "n": 32,
+      "answer": "C",
+      "why": "Paragraph 2 questions Britain's attitude and suggests British values directed the show.",
+      "text": "What is the writer’s main point in the second paragraph?",
+      "options": [
+       "Australian landscape painting derives from the British tradition.",
+       "Australian landscape painting is more highly regarded than British.",
+       "Britain is still imposing its principles on Australian art.",
+       "British art cannot be compared to Australian art."
+      ]
+     },
+     {
+      "n": 33,
+      "answer": "B",
+      "why": "Paragraph 3: the selection rules seemed very conservative.",
+      "text": "What does Joanna Mendelssohn find surprising?",
+      "options": [
+       "Modern Australian landscape painting has great variety.",
+       "The guidelines for the choice of work were very traditional.",
+       "Landscape painting remains a popular subject for British artists.",
+       "The British find the Australian landscape unsuitable as a subject."
+      ]
+     },
+     {
+      "n": 34,
+      "answer": "A",
+      "why": "Paragraph 6: he gives the landscape tradition a personal treatment.",
+      "text": "Shaun Gladwell’s work is included in the exhibition because",
+      "options": [
+       "it adopts a subjective approach to depicting the landscape.",
+       "skateboarding is an inspiration to many Australian artists.",
+       "storms are a significant feature in the Australian landscape.",
+       "Bondi is an iconic Australian location."
+      ]
+     },
+     {
+      "n": 35,
+      "answer": "C",
+      "why": "Paragraph 8: she wanted it seen as part of Australian art history.",
+      "text": "What was the reason for Soriano including Aboriginal art in the exhibition?",
+      "options": [
+       "It is not well known in London art circles.",
+       "Aboriginal landscape painting influenced Australian settlers.",
+       "It is part of the Australian art tradition and not independent of it.",
+       "Modern Aboriginal painting deals with changes to the landscape."
+      ]
+     },
+     {
+      "n": 36,
+      "answer": "A",
+      "why": "Paragraph 9: London matters less to artists now.",
+      "text": "By referring to China, Mendelssohn is making the point that",
+      "options": [
+       "having an exhibition in London is not as important as it used to be.",
+       "young artists in Britain are not interested in Australian art.",
+       "art from Shanghai is more important than Australian art.",
+       "New York is still a preferred destination for young artists."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+
+const ALL = PARTS.flatMap((p, pi) => p.groups.flatMap(g => g.qs.map(q => Object.assign({}, q, { type: g.type, part: pi, group: g }))));
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[.,;:!?"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(q, given) {
+  const g = norm(given);
+  if (!g) return false;
+  if (q.type === 'fill' || q.type === 'sumfill') return q.accept.some(a => norm(a) === g);
+  return norm(q.answer) === g;
+}
+function shownAnswer(q) {
+  if (q.type === 'fill' || q.type === 'sumfill') return q.show;
+  if (q.type === 'mcq') return q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)];
+  if ((q.type === 'select' || q.type === 'summary') && q.group.list) { const hit = q.group.list.find(x => x[0] === q.answer); return q.answer + '. ' + (hit ? hit[1] : ''); }
+  return q.answer;
+}
+function bandFor(raw, total) {
+  const s = Math.round(raw / total * 40);
+  const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+  for (const [min, b] of t) if (s >= min) return b;
+  return 2;
+}
+function gradeAll(answers) {
+  return ALL.map(q => {
+    const given = answers[q.n] || '';
+    const state = !norm(given) ? 'blank' : (isCorrect(q, given) ? 'ok' : 'bad');
+    return { n: q.n, state, part: q.part };
+  });
+}
+//#core-end
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  function h(tag, props) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(kid => { if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid)); });
+    }
+    return e;
+  }
+
+  const answers = {};
+  let reviewing = false, confirmBlank = false, activePart = 0;
+  const TOTAL = ALL.length;
+  const paneP = $('#paneP'), paneQ = $('#paneQ'), qParts = $('#qparts');
+  const passBodies = [], passOrig = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* passages */
+  PARTS.forEach((p, pi) => {
+    const body = h('div', { class: 'pbody' });
+    p.passage.forEach(([id, text]) => body.append(h('div', { class: 'para', id: 'p' + pi + id }, h('span', { class: 'pl', text: id }), h('p', { text }))));
+    paneP.append(h('div', { class: 'ppart', id: 'pass' + pi, hidden: pi !== 0 },
+      h('h2', { text: p.title }),
+      h('p', { class: 'sub', text: 'You should spend about 20 minutes on Questions ' + p.range[0] + '–' + p.range[1] + ', which are based on Reading Passage ' + (pi + 1) + ' below.' }),
+      body));
+    passBodies[pi] = body; p.groups.filter(g => g.type === 'head').forEach(g => g.qs.forEach(q => body.querySelector('#p' + pi + q.para).before(h('div', { class: 'drop', id: 'blank' + q.n, 'data-n': q.n, tabindex: '0' })))); passOrig[pi] = body.innerHTML;
+  });
+
+  /* questions */
+  function setAnswer(n, v) {
+    answers[n] = v; confirmBlank = false;
+    $('#submit').textContent = 'Submit test';
+    refreshProgress();
+  }
+  PARTS.forEach((p, pi) => {
+    const wrap = h('div', { class: 'qpart', id: 'qp' + pi, hidden: pi !== 0 });
+    p.groups.forEach(g => {
+      const nums = g.qs.map(q => q.n);
+      const sec = h('section', { class: 'group' },
+        h('h3', { text: nums.length > 1 ? 'Questions ' + nums[0] + '–' + nums[nums.length - 1] : 'Question ' + nums[0] }),
+        h('p', { class: 'instr', html: g.instr }));
+      if (g.list && g.type !== 'head') {
+        sec.append(h('div', { class: 'lst' }, h('b', { text: g.listTitle || 'List of Headings' }),
+          g.list.map(([v, t]) => h('div', { class: 'li' }, h('span', { class: 'rn', text: v }), h('span', { text: t })))));
+      }
+      if (g.example) sec.append(h('div', { class: 'ex' }, h('span', { text: g.example.text }), h('b', { text: g.example.value }), h('em', { text: '(example)' })));
+      if (g.type === 'summary' || g.type === 'sumfill') {
+        const paras = g.text.split('\n\n').map(seg => { const para = h('p', { class: 'sumtext' });
+        seg.split(/\[\[(\d+)\]\]/).forEach((chunk, i) => {
+          if (i % 2 === 0) { if (chunk) para.append(chunk); return; }
+          const bn = +chunk;
+          const bsel = g.type === 'sumfill' ? h('input', { class: 'fill', type: 'text', id: 'q' + bn, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + bn, oninput: (e) => setAnswer(bn, e.target.value) }) : h('select', { class: 'sel', id: 'q' + bn, 'aria-label': 'Answer for question ' + bn, onchange: (e) => setAnswer(bn, e.target.value) },
+            h('option', { value: '', text: 'Choose' }),
+            g.values.map(v => h('option', { value: v, text: v + '. ' + ((g.list.find(x => x[0] === v) || [])[1] || '') })));
+          para.append(h('span', { class: 'blank', id: 'blank' + bn }, h('b', { class: 'qn', text: String(bn) }), bsel));
+        }); return para; });
+        sec.append(h('div', { class: 'sumbox' }, g.heading ? h('p', { class: 'sumhead', text: g.heading }) : null, paras));
+      }
+      if (g.type === 'head') sec.append(h('div', { class: 'heads' }, g.list.map(([v, t]) => h('div', { class: 'head', draggable: 'true', tabindex: '0', 'data-v': v }, h('b', { text: v }), ' ' + t))));
+      if (g.type === 'grid') sec.append(h('div', { class: 'gridwrap' }, h('table', { class: 'grid' },
+        h('tr', {}, h('th'), g.list.map(x => h('th', { text: x[0] }))),
+        g.qs.map(q => h('tr', { id: 'blank' + q.n }, h('td', {}, h('b', { class: 'qn', text: String(q.n) }), ' ' + q.text),
+          g.list.map(x => h('td', {}, h('input', { type: 'radio', name: 'q' + q.n, value: x[0], 'aria-label': q.text + ' ' + x[0], onchange: () => setAnswer(q.n, x[0]) }))))))));
+      g.qs.forEach(q => {
+        if (q.sub) sec.append(h('h4', { text: q.sub }));
+        if (['sumfill', 'head', 'grid'].includes(g.type)) {
+          sec.append(h('div', { class: 'q sumrev', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), h('div', { class: 'qbody' }, h('p', { class: 'stem', text: g.type === 'sumfill' ? 'Blank ' + q.n : q.text })), h('div', { class: 'fb' })));
+          return;
+        }
+        const body = h('div', { class: 'qbody' });
+        if (g.type === 'radio') {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          g.opts.forEach(o => {
+            opts.append(h('label', { class: 'opt', 'data-v': o },
+              h('input', { type: 'radio', name: 'q' + q.n, value: o, id: 'q' + q.n + '_' + o.replace(' ', ''), onchange: () => setAnswer(q.n, o) }),
+              h('span', { text: o })));
+          });
+          body.append(opts);
+        } else if (g.type === 'fill') {
+          const parts = q.text.split('___');
+          const input = h('input', { class: 'fill', type: 'text', id: 'q' + q.n, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Answer for question ' + q.n, oninput: (e) => setAnswer(q.n, e.target.value) });
+          if (parts.length === 1) { input.style.display = 'block'; input.style.marginTop = '8px'; body.append(h('p', { class: 'stem', text: q.text }), input); }
+          else body.append(h('p', { class: 'stem' }, parts[0], input, parts[1]));
+        } else if (g.type === 'select') {
+          const sel = h('select', { class: 'sel', id: 'q' + q.n, 'aria-label': 'Answer for question ' + q.n, onchange: (e) => setAnswer(q.n, e.target.value) },
+            h('option', { value: '', text: 'Choose' }), g.values.map(v => h('option', { value: v, text: v })));
+          if (g.inline) body.append(h('p', { class: 'stem inline' }, q.text, sel));
+          else body.append(h('p', { class: 'stem', text: q.text }), sel);
+        } else {
+          body.append(h('p', { class: 'stem', text: q.text }));
+          const opts = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Question ' + q.n });
+          q.options.forEach((t, i) => {
+            const L = 'ABCD'[i];
+            opts.append(h('label', { class: 'opt', 'data-v': L },
+              h('span', { class: 'ol', text: L }), h('input', { type: 'radio', name: 'q' + q.n, value: L, id: 'q' + q.n + '_' + L, onchange: () => setAnswer(q.n, L) }),
+              h('span', { text: t })));
+          });
+          body.append(opts);
+        }
+        sec.append(h('div', { class: 'q', id: 'item' + q.n, 'data-n': q.n }, h('span', { class: 'qn', text: String(q.n) }), body, h('div', { class: 'fb' })));
+      });
+      wrap.append(sec);
+    });
+    qParts.append(wrap);
+  });
+
+  /* heading drag and drop (also click heading, then box) */
+  let held = null;
+  function paintHeads() {
+    const used = [];
+    ALL.filter(q => q.type === 'head').forEach(q => {
+      const box = $('#blank' + q.n), v = answers[q.n]; box.textContent = '';
+      box.append(h('b', { class: 'qn', text: String(q.n) }), v ? ' ' + v + '. ' + q.group.list.find(x => x[0] === v)[1] : ' Drop heading here');
+      box.draggable = !!v && !reviewing;
+      if (v) { used.push(v); if (!reviewing) box.append(h('button', { type: 'button', class: 'rm', text: '×', 'aria-label': 'Remove heading' })); }
+    });
+    document.querySelectorAll('.head').forEach(e => { e.classList.toggle('used', used.includes(e.dataset.v)); e.classList.toggle('held', held === e.dataset.v); });
+  }
+  function place(n, v) {
+    ALL.filter(q => q.type === 'head' && answers[q.n] === v).forEach(q => setAnswer(q.n, ''));
+    setAnswer(n, v); held = null; paintHeads();
+  }
+  document.addEventListener('click', e => {
+    if (reviewing) return;
+    const head = e.target.closest('.head'), box = e.target.closest('.drop');
+    if (head) { held = head.classList.contains('used') ? null : head.dataset.v; paintHeads(); }
+    else if (box) { if (e.target.closest('.rm')) { setAnswer(+box.dataset.n, ''); paintHeads(); } else if (held) place(+box.dataset.n, held); }
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.head, .drop')) { e.preventDefault(); e.target.click(); } });
+  let from = null;
+  document.addEventListener('dragstart', e => {
+    const el = e.target.closest ? e.target.closest('.head, .drop') : null; if (!el || reviewing) return;
+    from = el.classList.contains('drop') ? +el.dataset.n : null;
+    e.dataTransfer.setData('text/plain', from ? answers[from] : el.dataset.v);
+  });
+  document.addEventListener('dragover', e => { if (e.target.closest && e.target.closest('.drop, .heads')) e.preventDefault(); });
+  document.addEventListener('drop', e => {
+    const t = e.target.closest ? e.target.closest('.drop, .heads') : null; if (!t || reviewing) return;
+    e.preventDefault();
+    const v = e.dataTransfer.getData('text/plain');
+    if (t.classList.contains('drop')) { if (q14(v)) place(+t.dataset.n, v); }
+    else if (from) { setAnswer(from, ''); paintHeads(); }
+  });
+  function q14(v) { return ALL.some(q => q.type === 'head' && q.group.list.some(x => x[0] === v)); }
+
+  /* tabs and navigator */
+  const tabs = [], groups = [], chips = {};
+  PARTS.forEach((p, pi) => {
+    const tab = h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': pi === 0 ? 'true' : 'false', onclick: () => showPart(pi) },
+      'Part ' + (pi + 1), h('small', { text: '0/' + (p.range[1] - p.range[0] + 1) }));
+    tabs.push(tab); $('#tabs').append(tab);
+    const grp = h('div', { class: 'ngroup' + (pi === 0 ? ' active' : '') }, h('button', { class: 'plabel', type: 'button', text: 'Part ' + (pi + 1), onclick: () => showPart(pi) }));
+    ALL.filter(q => q.part === pi).forEach(q => {
+      const c = h('button', { class: 'chip', type: 'button', text: String(q.n), 'aria-label': 'Go to question ' + q.n,
+        onclick: () => {
+          showPart(pi);
+          const el = $('#blank' + q.n) || $('#item' + q.n);
+          el.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+          const f = el.querySelector('input, select'); if (f) f.focus({ preventScroll: true });
+        } });
+      chips[q.n] = c; grp.append(c);
+    });
+    groups.push(grp); $('#nav').append(grp);
+  });
+
+  function showPart(i) {
+    activePart = i;
+    PARTS.forEach((p, pi) => {
+      $('#pass' + pi).hidden = pi !== i; $('#qp' + pi).hidden = pi !== i;
+      tabs[pi].setAttribute('aria-selected', String(pi === i));
+      groups[pi].classList.toggle('active', pi === i);
+    });
+    paneP.scrollTop = 0; paneQ.scrollTop = 0; $('#main').scrollTop = 0;
+    hidePop();
+  }
+
+  function partTotal(pi) { return PARTS[pi].range[1] - PARTS[pi].range[0] + 1; }
+  function refreshProgress() {
+    let done = 0; const per = PARTS.map(() => 0);
+    ALL.forEach(q => {
+      const has = norm(answers[q.n]) !== '';
+      if (has) { done++; per[q.part]++; }
+      if (!reviewing) chips[q.n].className = 'chip' + (has ? ' done' : '');
+    });
+    if (!reviewing) groups.forEach((g, pi) => { tabs[pi].querySelector('small').textContent = g.querySelector('.plabel').dataset.c = per[pi] + '/' + partTotal(pi); });
+    $('#count').textContent = done + ' of ' + TOTAL + ' answered';
+    return done;
+  }
+
+  /* timer */
+  const LIMIT = 60 * 60;
+  let remaining = LIMIT, tick = null, started = false;
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function paintTimer() {
+    const t = $('#timer'); t.textContent = fmt(remaining);
+    t.classList.toggle('low', remaining <= 600 && started && !reviewing);
+  }
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  function setTimerIcon(running) {
+    const b = $('#timerBtn');
+    b.innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    const label = running ? 'Pause timer' : (started ? 'Resume timer' : 'Start timer');
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function runTimer() {
+    stopTimer(); started = true;
+    tick = setInterval(() => {
+      remaining = Math.max(0, remaining - 1); paintTimer();
+      if (remaining === 0) { stopTimer(); submit(true); }
+    }, 1000);
+    setTimerIcon(true);
+  }
+  $('#timerBtn').addEventListener('click', () => {
+    if (reviewing) return;
+    if (tick) { stopTimer(); setTimerIcon(false); } else { runTimer(); }
+  });
+  paintTimer();
+
+  /* highlighter: select words in the passage, then pick Highlight or Clear from the popup */
+  const pop = h('div', { class: 'pop', id: 'pop', role: 'toolbar', 'aria-label': 'Text options', hidden: true },
+    h('button', { type: 'button', id: 'popHl' }, h('span', { class: 'sw' }), 'Highlight'),
+    h('button', { type: 'button', id: 'popClr' }, h('span', { class: 'x', 'aria-hidden': 'true', text: '✕' }), 'Clear'));
+  document.body.append(pop);
+  let lastRange = null, popTimer = null;
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  function hidePop() { pop.hidden = true; lastRange = null; }
+  function inSelectable(node) {
+    const el = node.nodeType === 1 ? node : node.parentNode;
+    return paneP.contains(el) || (paneQ.contains(el) && !el.closest('.result'));
+  }
+  function passageSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const r = sel.getRangeAt(0);
+    if (!inSelectable(r.commonAncestorContainer)) return null;
+    if (!r.toString().trim()) return null;
+    return r;
+  }
+  function placePop(r) {
+    const rect = r.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth, ht = pop.offsetHeight;
+    let top = coarse.matches ? rect.bottom + 14 : rect.top - ht - 8;
+    if (top < 8) top = rect.bottom + 8;
+    if (top + ht > window.innerHeight - 8) top = Math.max(8, rect.top - ht - 8);
+    let left = rect.left + rect.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function refreshPop() {
+    if (reviewing) { hidePop(); return; }
+    const r = passageSelection();
+    if (!r) { if (!pop.contains(document.activeElement)) hidePop(); return; }
+    lastRange = r.cloneRange();
+    placePop(r);
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(popTimer); popTimer = setTimeout(refreshPop, 140); });
+  window.addEventListener('scroll', () => { if (!pop.hidden) { const r = passageSelection() || lastRange; if (r) placePop(r); } }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden && lastRange) placePop(lastRange); });
+  pop.addEventListener('mousedown', (e) => e.preventDefault());
+
+  function passageTextNodes(range) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out = []; let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const par = n.parentNode;
+      if (par.closest('mark.hl')) continue;
+      const okPassage = par.closest('.para p');
+      const okQuestion = par.closest('#paneQ .group') && !par.closest('.qn, .fb, select, option, button');
+      if (!okPassage && !okQuestion) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function highlightRange(range) {
+    passageTextNodes(range).forEach(node => {
+      let s = 0, e = node.nodeValue.length;
+      if (node === range.startContainer) s = range.startOffset;
+      if (node === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const r = document.createRange(); r.setStart(node, s); r.setEnd(node, e);
+      const m = document.createElement('mark'); m.className = 'hl';
+      r.surroundContents(m);
+    });
+  }
+  function clearRange(range) {
+    document.querySelectorAll('#paneP mark.hl, #paneQ mark.hl').forEach(m => {
+      if (!range.intersectsNode(m)) return;
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+  }
+  function act(fn) {
+    const r = passageSelection() || lastRange;
+    if (r) { try { fn(r.cloneRange()); } catch (e) { /* selection no longer valid */ } }
+    const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    hidePop();
+  }
+  $('#popHl').addEventListener('click', () => act(highlightRange));
+  $('#popClr').addEventListener('click', () => act(clearRange));
+
+  /* text size */
+  function size(d) {
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--pfs'), 10) || 18;
+    document.documentElement.style.setProperty('--pfs', Math.min(28, Math.max(14, cur + 2 * d)) + 'px');
+  }
+  $('#smaller').addEventListener('click', () => size(-1));
+  $('#larger').addEventListener('click', () => size(1));
+
+  /* submit and review */
+  function submit(force) {
+    if (reviewing) return;
+    const done = refreshProgress();
+    if (!force && done < TOTAL && !confirmBlank) {
+      confirmBlank = true;
+      $('#submit').textContent = 'Submit with ' + (TOTAL - done) + ' blank';
+      return;
+    }
+    stopTimer(); reviewing = true; hidePop();
+    const res = gradeAll(answers);
+    let right = 0; const perPart = PARTS.map(() => 0);
+    res.forEach(r => {
+      const q = ALL.find(x => x.n === r.n);
+      if (r.state === 'ok') { right++; perPart[q.part]++; }
+      const item = $('#item' + r.n);
+      item.setAttribute('data-state', r.state);
+      const blankEl = $('#blank' + r.n);
+      if (blankEl) { blankEl.setAttribute('data-state', r.state); blankEl.querySelectorAll('select, input').forEach(i => { i.disabled = true; }); }
+      chips[r.n].className = 'chip ' + (r.state === 'ok' ? 'ok' : 'bad');
+      const fb = item.querySelector('.fb'); fb.textContent = '';
+      const mine = answers[q.n];
+      const head = r.state === 'ok' ? 'Correct.' : (r.state === 'blank' ? 'No answer.' : 'Your answer: ' + mine + '.');
+      fb.append(h('span', { class: 'ans', text: head + (r.state === 'ok' ? '' : ' Correct answer: ' + shownAnswer(q)) }), h('span', { class: 'why', text: q.why }));
+      item.querySelectorAll('.opt').forEach(o => {
+        if (o.getAttribute('data-v') === q.answer) o.classList.add('is-answer');
+        else if (r.state === 'bad' && o.getAttribute('data-v') === mine) o.classList.add('is-wrong');
+      });
+      item.querySelectorAll('input, select').forEach(i => { i.disabled = true; });
+    });
+    groups.forEach((g, pi) => { g.querySelector('.plabel').dataset.c = perPart[pi] + '/' + partTotal(pi); });
+    document.querySelectorAll('.grid input').forEach(i => {
+      const q = ALL.find(x => 'q' + x.n === i.name); i.disabled = true;
+      if (i.value === q.answer) i.parentNode.className = 'gok'; else if (i.checked) i.parentNode.className = 'gbad';
+    });
+    held = null; paintHeads();
+    const band = bandFor(right, TOTAL);
+    const used = started ? fmt(LIMIT - remaining) : '—';
+    const rs = $('#result'); rs.textContent = '';
+    rs.append(
+      h('div', { class: 'score' }, h('span', { class: 'big', text: right + '/' + TOTAL }), h('span', { class: 'band', text: 'Estimated band ' + band.toFixed(1) })),
+      h('p', { text: 'The band reads your raw score, scaled to 40 marks, against the usual Academic Reading table. Official conversion tables differ a little between test versions, so treat it as a guide. Use the Part buttons to review every question with its explanation.' }),
+      h('div', { class: 'rows' },
+        PARTS.map((p, pi) => h('div', {}, 'Part ' + (pi + 1), h('b', { text: perPart[pi] + ' of ' + partTotal(pi) }))),
+        h('div', {}, 'Time used', h('b', { text: used + ' of 60:00' }))));
+    document.body.classList.add('review'); paneQ.classList.add('review');
+    $('#submit').hidden = true; $('#retry').hidden = false;
+    $('#timerBtn').disabled = true; paintTimer();
+    paneQ.scrollTop = 0; rs.scrollIntoView({ block: 'start' }); rs.focus({ preventScroll: true });
+  }
+  $('#submit').addEventListener('click', () => submit(false));
+
+  $('#retry').addEventListener('click', () => {
+    reviewing = false; confirmBlank = false; started = false; remaining = LIMIT; stopTimer();
+    Object.keys(answers).forEach(k => delete answers[k]);
+    paneQ.classList.remove('review'); document.body.classList.remove('review');
+    document.querySelectorAll('.grid input').forEach(i => { i.disabled = false; i.checked = false; i.parentNode.className = ''; });
+    document.querySelectorAll('.q').forEach(it => { it.removeAttribute('data-state'); it.querySelector('.fb').textContent = ''; });
+    document.querySelectorAll('.blank').forEach(b => b.removeAttribute('data-state'));
+    document.querySelectorAll('.opt').forEach(o => o.classList.remove('is-answer', 'is-wrong'));
+    document.querySelectorAll('.q input, .q select, .blank select, .blank input').forEach(i => {
+      i.disabled = false;
+      if (i.type === 'radio') i.checked = false; else i.value = '';
+    });
+    passBodies.forEach((b, i) => { b.innerHTML = passOrig[i]; });
+    paneQ.querySelectorAll('mark.hl').forEach(m => { const par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+    $('#submit').hidden = false; $('#submit').textContent = 'Submit test'; $('#retry').hidden = true;
+    $('#timerBtn').disabled = false; setTimerIcon(false); hidePop();
+    held = null; paintHeads(); paintTimer(); refreshProgress(); showPart(0); window.scrollTo(0, 0);
+  });
+
+  /* full screen focus mode: Exit button and timer only. Starts the timer if it has not started. */
+  let usedFs = false;
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    hidePop();
+    if (on) {
+      if (!started && !reviewing && remaining > 0) runTimer();
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          usedFs = true;
+          const p = req.call(el);
+          if (p && p.catch) p.catch(() => { usedFs = false; });
+        } catch (e) { usedFs = false; }
+      }
+    } else {
+      usedFs = false;
+      if (inFs()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  $('#focusBtn').addEventListener('click', () => setFocus(true));
+  $('#exitBtn').addEventListener('click', () => setFocus(false));
+  function onFsChange() { if (usedFs && !inFs() && document.body.classList.contains('focus')) setFocus(false); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('focus')) setFocus(false); });
+
+  paintHeads(); refreshProgress();
+})();
+</script>
+</body>
+</html>
